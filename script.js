@@ -1,6 +1,3 @@
-Voici ton **`script.js`** complet corrigé : le `-` en début de fichier est retiré et le bouton affiche bien **`MODE JOUR`** (lorsque le thème sombre est actif) et **`MODE NUIT`** (lorsque le thème clair est actif).
-
-```javascript
 /* =========================================================
    DONNÉES DES CHRONIQUES & PLAYLISTS
    ========================================================= */
@@ -446,5 +443,3 @@ function initSingleArticlePage() {
 renderArticles();
 renderPlaylists();
 initSingleArticlePage();
-
-```
