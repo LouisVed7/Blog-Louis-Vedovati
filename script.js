@@ -373,6 +373,19 @@ document.querySelectorAll(".about-tab-btn").forEach(btn => {
     btn.classList.add("active");
     const targetPanel = document.getElementById(`tab-${btn.dataset.mainTab}`);
     if (targetPanel) targetPanel.classList.add("active");
+
+    if (btn.dataset.mainTab === "qui-se-cache") {
+      const hasActiveSub = document.querySelector(".subtab-btn.active");
+      if (!hasActiveSub) {
+        const firstSubBtn = document.querySelector('.subtab-btn[data-subtab="presentation"]');
+        const firstSubContent = document.getElementById("subtab-presentation");
+        if (firstSubBtn) {
+          firstSubBtn.classList.add("active");
+          firstSubBtn.setAttribute("aria-selected", "true");
+        }
+        if (firstSubContent) firstSubContent.classList.add("active");
+      }
+    }
   });
 });
 
