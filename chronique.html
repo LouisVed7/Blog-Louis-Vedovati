@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronique — SILLON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-left">
+      <a href="index.html" class="brand-logo">
+        <svg class="logo-mark" width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 2"/>
+          <circle cx="18" cy="18" r="4.5" fill="var(--accent)"/>
+          <circle cx="18" cy="18" r="1.5" fill="var(--bg)"/>
+        </svg>
+        <span class="brand-text">SILLON<span class="dot">.</span></span>
+      </a>
+      <span class="issue-tag">PAGE CHRONIQUE</span>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html#chroniques" class="nav-link">← Toutes les chroniques</a>
+      <a href="index.html#a-propos" class="nav-link">À propos</a>
+    </nav>
+
+    <div class="header-right">
+      <button id="themeToggle" class="theme-btn" aria-label="Basculer entre Mode Nuit et Mode Papier">
+        <span class="mode-indicator"></span>
+        <span id="themeLabel">MODE PAPIER</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="article-page-container">
+    <a href="index.html#chroniques" class="back-link">← Retour aux chroniques</a>
+
+    <article class="single-article">
+      <span class="article-cat-tag" id="singleCat">CHRONIQUE</span>
+      <h1 class="single-article-title" id="singleTitle">Chargement de la chronique...</h1>
+      <p class="single-article-subtitle" id="singleSubtitle"></p>
+      <div class="single-article-meta" id="singleMeta"></div>
+      <div class="single-article-cover" id="singleCover"></div>
+      <div class="single-article-body" id="singleBody"></div>
+
+      <div class="single-article-actions">
+        <button class="btn-primary" id="singlePlayBtn">▶ Écouter la capsule sonore associée</button>
+      </div>
+
+      <nav class="article-pager" aria-label="Navigation entre chroniques">
+        <a id="prevArticleLink" href="chronique.html?id=0" class="btn-secondary">← Chronique précédente</a>
+        <a id="nextArticleLink" href="chronique.html?id=1" class="btn-secondary">Chronique suivante →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a href="index.html" class="brand-logo">
+        <svg class="logo-mark" width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 2"/>
+          <circle cx="18" cy="18" r="4.5" fill="var(--accent)"/>
+          <circle cx="18" cy="18" r="1.5" fill="var(--bg)"/>
+        </svg>
+        <span class="brand-text">SILLON<span class="dot">.</span></span>
+      </a>
+      <p>BLOG INDÉPENDANT DE CHRONIQUES MUSICALES & ARCHIVES.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SILLON — LOUIS VEDOVATI</span>
+      <a href="index.html">ACCUEIL DU BLOG ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lecteur Audio Persistant -->
+  <div class="audio-dock" id="audioDock">
+    <div class="dock-track">
+      <div class="dock-disc" id="dockDisc"></div>
+      <div class="dock-info">
+        <span class="dock-label" id="dockCategory">SYNTHÈSE AMBIENT</span>
+        <strong class="dock-title" id="dockTitle">Études pour Béton & Mer — Klein / Vedovati</strong>
+      </div>
+    </div>
+
+    <div class="dock-controls">
+      <button class="dock-btn" id="prevTrackBtn" title="Piste précédente">⏮</button>
+      <button class="dock-btn play-main" id="dockPlayBtn" title="Lecture / Pause">▶</button>
+      <button class="dock-btn" id="nextTrackBtn" title="Piste suivante">⏭</button>
+    </div>
+
+    <div class="dock-progress-wrap">
+      <span class="time-code" id="currentTime">00:00</span>
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="time-code" id="totalTime">03:42</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
