@@ -733,6 +733,14 @@ a {
   font-size: 0.65rem;
 }
 
+.portrait-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--border);
+}
+
 .profile-role {
   font-family: var(--mono);
   font-size: 0.78rem;
