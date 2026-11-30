@@ -81,4 +81,338 @@
         </div>
 
         <div class="album-sleeve">
-          <div
+          <div class="sleeve-art">
+            <svg viewBox="0 0 300 300" class="sleeve-svg">
+              <defs>
+                <radialGradient id="sunGrad" cx="50%" cy="45%" r="50%">
+                  <stop offset="0%" stop-color="#E84C2B" stop-opacity="0.95"/>
+                  <stop offset="55%" stop-color="#8C2310" stop-opacity="0.6"/>
+                  <stop offset="100%" stop-color="#111113" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="300" height="300" fill="#141416"/>
+              <circle cx="150" cy="140" r="110" fill="url(#sunGrad)"/>
+              <line x1="20" y1="140" x2="280" y2="140" stroke="#F4F1EA" stroke-width="0.6" stroke-opacity="0.4"/>
+              <line x1="150" y1="20" x2="150" y2="280" stroke="#F4F1EA" stroke-width="0.6" stroke-opacity="0.4"/>
+              <circle cx="150" cy="140" r="65" fill="none" stroke="#F4F1EA" stroke-width="0.8" stroke-dasharray="3 3"/>
+            </svg>
+            <div class="sleeve-typography">
+              <span class="sleeve-top">SILLON — ARCHIVE SONORE</span>
+              <div class="sleeve-bottom">
+                <p class="sleeve-artist">KLEIN / VEDOVATI</p>
+                <p class="sleeve-album">ÉTUDES POUR BÉTON &amp; MER</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="visualizer-bar" id="visualizerBar">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="vinyl-caption">CLIQUEZ SUR LE VINYLE POUR LANCER L'AMBIANCE SONORE</p>
+    </div>
+  </section>
+
+  <!-- Section 01 : Chroniques -->
+  <section id="chroniques" class="section-block">
+    <div class="section-header">
+      <div>
+        <span class="section-num">01 / CHRONIQUES</span>
+        <h2 class="section-title">Derniers articles du blog</h2>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">Tout <span class="count">6</span></button>
+        <button class="filter-btn" data-filter="ambient">Ambient <span class="count">2</span></button>
+        <button class="filter-btn" data-filter="post-punk">Post-Punk <span class="count">2</span></button>
+        <button class="filter-btn" data-filter="jazz">Jazz Modal <span class="count">1</span></button>
+        <button class="filter-btn" data-filter="dub">Électro / Dub <span class="count">1</span></button>
+      </div>
+    </div>
+
+    <div class="articles-grid" id="articlesGrid"></div>
+  </section>
+
+  <!-- Section 02 : Sélections -->
+  <section id="playlists" class="section-block">
+    <div class="section-header">
+      <div>
+        <span class="section-num">02 / SÉLECTIONS</span>
+        <h2 class="section-title">Playlists &amp; Écoutes</h2>
+      </div>
+      <span class="section-sub">CARNETS D'ÉCOUTE THÉMATIQUES</span>
+    </div>
+    <div class="playlists-grid" id="playlistsGrid"></div>
+  </section>
+
+  <!-- Section 03 : Agenda -->
+  <section id="agenda" class="section-block">
+    <div class="section-header">
+      <div>
+        <span class="section-num">03 / AGENDA</span>
+        <h2 class="section-title">Concerts &amp; Rencontres</h2>
+      </div>
+      <div class="city-filters" id="cityFilters">
+        <button class="city-btn active" data-city="all">Toutes les villes</button>
+        <button class="city-btn" data-city="Nice">Nice</button>
+        <button class="city-btn" data-city="Paris">Paris</button>
+        <button class="city-btn" data-city="Marseille">Marseille</button>
+      </div>
+    </div>
+    <div class="agenda-list" id="agendaList"></div>
+  </section>
+
+  <!-- Section 04 : À propos -->
+  <section id="a-propos" class="section-block about-section">
+    <div class="section-header">
+      <div>
+        <span class="section-num">04 / À PROPOS</span>
+        <h2 class="section-title">À propos de la revue</h2>
+      </div>
+    </div>
+
+    <div class="main-about-tabs">
+      <button class="about-tab-btn active" data-main-tab="projet">
+        Le projet éditorial
+      </button>
+      <button class="about-tab-btn" data-main-tab="qui-se-cache">
+        Qui se cache derrière Sillon ?
+      </button>
+    </div>
+
+    <div id="tab-projet" class="about-panel active">
+      <p class="manifeste-lead">
+        <strong>SILLON</strong> publie des chroniques longues, des carnets d’écoute et des repères sur les scènes indépendantes. Chaque article dispose de sa propre page de lecture pour favoriser une attention calme, loin des flux rapides.
+      </p>
+    </div>
+
+    <div id="tab-qui-se-cache" class="about-panel">
+      <div class="subtabs-bar" role="tablist" aria-label="Sections de présentation">
+        <button class="subtab-btn" role="tab" aria-selected="false" data-subtab="presentation">
+          Présentation
+        </button>
+        <button class="subtab-btn" role="tab" aria-selected="false" data-subtab="pro">
+          Parcours pro
+        </button>
+        <button class="subtab-btn" role="tab" aria-selected="false" data-subtab="academique">
+          Parcours académique
+        </button>
+        <button class="subtab-btn" role="tab" aria-selected="false" data-subtab="hobbies">
+          Hobbies
+        </button>
+      </div>
+
+      <div id="subtab-presentation" class="subtab-content">
+        <div class="profile-grid">
+          <div class="portrait-box">
+            <div class="portrait-placeholder" id="portraitFrame">
+              <span class="portrait-tag">AUTOPORTRAIT</span>
+              <p>Ajoute ton image ici<br><code>images/autoportrait.jpg</code></p>
+            </div>
+          </div>
+
+          <div class="profile-text">
+            <h3>Louis Vedovati</h3>
+            <p class="profile-role">Fondateur &amp; rédacteur de SILLON — Normand d’origine, niçois d’adoption.</p>
+            <p>
+              Né le 22 juillet 2001 à Évreux en Normandie, je partage mon temps entre la recherche universitaire, la médiation culturelle, mes engagements associatifs et l’exploration des scènes musicales indépendantes.
+            </p>
+            <p>
+              Ma démarche repose sur une idée simple : <strong>relier</strong>. Relier l’écoute sensible à l’analyse critique, l’image à l’écriture, et les pratiques artistiques aux territoires dans lesquels elles prennent forme.
+            </p>
+            <div class="profile-actions">
+              <a href="autoportrait.html" class="btn-primary">Pour en savoir plus <span>→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="subtab-pro" class="subtab-content">
+        <h3>Parcours professionnel &amp; engagements</h3>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <span class="timeline-date">2026</span>
+            <div>
+              <h4>Assistant à maîtrise d’usage (AMU) — Nommos</h4>
+              <p>Stage au sein d’une agence d’architecture et d’urbanisme autour des usages, du territoire et de la fabrique des lieux partagés.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-date">Mai – Sept. 2026</span>
+            <div>
+              <h4>Chargé de valorisation et de médiation de la recherche — SIC.Lab Méditerranée</h4>
+              <p>Diagnostic des espaces de l’Université Côte d’Azur et contribution à la programmation du futur espace d’exposition de la recherche, aux côtés de Marine Thebault, Patrizia Laudati et Camille Beguin.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-date">2023 – 2024 &amp; Engagements</span>
+            <div>
+              <h4>Associations, médias &amp; culture</h4>
+              <p>Cofondateur et président d’<strong>ADELPHES</strong> (mai 2023 – août 2024), service civique chez <strong>DEL’ART</strong>, volontariat au <strong>CIDFF 06</strong>, écriture musicale pour <strong>Nouvelle Vague</strong>, librairie avec <strong>Les Parleuses</strong> et photographie pour <strong>Mars Au Musée</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="subtab-academique" class="subtab-content">
+        <h3>Parcours académique</h3>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <span class="timeline-date">Master 2</span>
+            <div>
+              <h4>Master Médias et Humanités Numériques — Université Côte d’Azur (Nice)</h4>
+              <p>Représentant de promotion et préparation d’un mémoire consacré à la silenciation de l’enfance queer et à la spatialisation du rejet dans l’espace public et médiatique français.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-date">Master 1</span>
+            <div>
+              <h4>Premier de promotion — Mention Très Bien &amp; Bourse d’excellence « Recherche » (EUR CREATES)</h4>
+              <p>Approfondissement des humanités numériques, des représentations médiatiques et des dynamiques territoriales.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-date">2020 – 2022</span>
+            <div>
+              <h4>Licence Sciences de l’Information et de la Communication (Nice) &amp; début en Sociologie (Nantes)</h4>
+              <p>Sorti major de promotion de la licence SIC avec mention Bien, après une première année de sociologie à Nantes qui a ancré mon intérêt durable pour les sciences humaines et la politique.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="subtab-hobbies" class="subtab-content">
+        <h3>Hobbies &amp; passions</h3>
+        <div class="hobbies-grid">
+          <div class="hobby-card">
+            <h4>Photographie &amp; arts visuels</h4>
+            <p>Découverte via une spécialité arts plastiques au lycée ; pratique photographique (argentique et numérique), galeries et expositions (dont <em>Éloge</em> à Nice en avril 2023).</p>
+          </div>
+          <div class="hobby-card">
+            <h4>Musiques indépendantes &amp; vinyles</h4>
+            <p>Chroniques, écoutes approfondies, fanzines et exploration des labels indépendants, de l’ambient aux musiques électroniques et expérimentales.</p>
+          </div>
+          <div class="hobby-card">
+            <h4>Écologie, nature &amp; vivant·es</h4>
+            <p>Végétarien, sensible à la nature, à la mise en commun des vivant·es et à l’aménagement de lieux accueillants et partagés.</p>
+          </div>
+          <div class="hobby-card">
+            <h4>Histoire sportive</h4>
+            <p>Onze ans et demi de football (sélections départementales et régionales) et quatre ans de handball (championnat de France à Vannes en 2014), avant de bifurquer vers l’art et la culture.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 05 : Espace Newsletter (juste avant le footer) -->
+  <section id="newsletter" class="section-block newsletter-section">
+    <div class="newsletter-box">
+      <div class="newsletter-copy">
+        <span class="section-num">05 / NEWSLETTER</span>
+        <h2 class="section-title">Recevoir le carnet de SILLON</h2>
+        <p>
+          Nouvelles chroniques, sélections d’écoute indépendantes et rendez-vous culturels directement dans votre boîte mail — sans algorithme ni spam.
+        </p>
+      </div>
+
+      <form class="newsletter-form" id="newsletterForm" novalidate>
+        <div class="newsletter-input-group">
+          <label for="newsletterEmail" class="sr-only">Adresse e-mail</label>
+          <input
+            type="email"
+            id="newsletterEmail"
+            name="email"
+            placeholder="votre.adresse@exemple.fr"
+            required
+          >
+          <button type="submit" class="btn-primary">S’abonner <span>→</span></button>
+        </div>
+        <p class="newsletter-feedback" id="newsletterFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Pied de page avec Mentions légales, Politique de confidentialité & Réseaux perso -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a href="index.html" class="brand-logo">
+        <svg class="logo-mark" width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 2"/>
+          <circle cx="18" cy="18" r="4.5" fill="var(--accent)"/>
+          <circle cx="18" cy="18" r="1.5" fill="var(--bg)"/>
+        </svg>
+        <span class="brand-text">SILLON<span class="dot">.</span></span>
+      </a>
+      <p>BLOG INDÉPENDANT DE CHRONIQUES MUSICALES &amp; ARCHIVES.</p>
+    </div>
+
+    <div class="footer-middle">
+      <div class="footer-socials">
+        <span class="footer-group-label">SUIVRE MON PARCOURS PERSO :</span>
+        <a
+          href="https://www.linkedin.com/in/louis-vedovati-45810b1bb/?isSelfProfile=true"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-pill"
+        >
+          LinkedIn ↗
+        </a>
+        <a
+          href="https://www.instagram.com/louisvedovati/?hl=fr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-pill"
+        >
+          Instagram ↗
+        </a>
+      </div>
+
+      <div class="footer-legal-links">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <span>•</span>
+        <a href="politique-confidentialite.html">Politique de confidentialité</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 SILLON — LOUIS VEDOVATI</span>
+      <div class="footer-links">
+        <a href="https://louisved7.github.io/louis-vedovati/">PORTFOLIO PRINCIPAL ↗</a>
+        <a href="#chroniques">CHRONIQUES ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lecteur Audio Persistant -->
+  <div class="audio-dock" id="audioDock">
+    <div class="dock-track">
+      <div class="dock-disc" id="dockDisc"></div>
+      <div class="dock-info">
+        <span class="dock-label" id="dockCategory">SYNTHÈSE AMBIENT</span>
+        <strong class="dock-title" id="dockTitle">Études pour Béton &amp; Mer — Klein / Vedovati</strong>
+      </div>
+    </div>
+
+    <div class="dock-controls">
+      <button class="dock-btn" id="prevTrackBtn" title="Piste précédente">⏮</button>
+      <button class="dock-btn play-main" id="dockPlayBtn" title="Lecture / Pause">▶</button>
+      <button class="dock-btn" id="nextTrackBtn" title="Piste suivante">⏭</button>
+    </div>
+
+    <div class="dock-progress-wrap">
+      <span class="time-code" id="currentTime">00:00</span>
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="time-code" id="totalTime">03:42</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
