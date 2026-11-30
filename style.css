@@ -1114,4 +1114,21 @@ body {
   .dock-progress-wrap {
     display: none;
   }
+   .profile-actions {
+  margin-top: 1.5rem;
+}
+
+.autoportrait-body p {
+  margin-bottom: 1.35rem;
+  font-size: 1.05rem;
+}
+
+.autoportrait-body p:first-of-type::first-letter {
+  font-family: var(--serif);
+  font-size: 3.5rem;
+  float: left;
+  line-height: 0.85;
+  margin-right: 0.7rem;
+  color: var(--accent);
+}
 }
