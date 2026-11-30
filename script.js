@@ -1,5 +1,5 @@
 /* =========================================================
-   DONNÉES ÉDITORIALES (CHRONIQUES, PLAYLISTS, AGENDA)
+   DONNÉES DES CHRONIQUES, PLAYLISTS & AGENDA
    ========================================================= */
 const articlesData = [
   {
@@ -8,16 +8,16 @@ const articlesData = [
     categoryLabel: "AMBIENT & FIELD RECORDING",
     artist: "KLEIN / VEDOVATI",
     title: "Études pour Béton & Mer",
-    subtitle: "Enregistrements de terrain sur la digue du port de Nice et nappes analogiques.",
+    subtitle: "Enregistrements de terrain sur le littoral et nappes analogiques.",
     label: "AUTO-ÉDITION / SILLON",
     year: "2026",
     readTime: "8 MIN",
     freq: [110, 164.81, 220, 329.63],
     gradient: "linear-gradient(135deg, #1b1d24 0%, #8c2310 55%, #e84c2b 100%)",
     content: [
-      "Enregistrer la Méditerranée la nuit demande d'accepter l'imperfection du vent et le grondement sourd des ferries au loin. Plutôt que de filtrer ces fréquences parasites, ce disque en fait sa matière première.",
-      "À l'aide d'un enregistreur portable et d'un synthétiseur semi-modulaire, chaque pièce cartographie un lieu précis du littoral : le ressac contre les galets, la résonance métallique d'une passerelle désaffectée, le silence électrique d'un port à trois heures du matin.",
-      "Loin de l'ambient décoratif conçu pour l'endormissement, ces quatre mouvements revendiquent une écoute active, presque architecturale, où le paysage sonore devient un espace politique partagé."
+      "Enregistrer la côte la nuit demande d'accepter l'imperfection du vent, le clapotis contre les rochers et le bourdonnement lointain des moteurs. Plutôt que de lisser ces bruits, ce projet en fait le socle même de la composition.",
+      "À l'aide d'un micro de terrain et d'un synthétiseur analogique, chaque pièce met en relation un lieu précis et une texture harmonique lente.",
+      "L'écoute devient alors une façon d'habiter autrement l'espace urbain et maritime, en prêtant attention à ce qui passe d'ordinaire inaperçu."
     ]
   },
   {
@@ -26,16 +26,15 @@ const articlesData = [
     categoryLabel: "POST-PUNK & COLDWAVE",
     artist: "BÉTON BRUT",
     title: "Lignes de Fuite",
-    subtitle: "Boîtes à rythmes froides et textes parlés depuis les friches industrielles.",
+    subtitle: "Boîtes à rythmes sèches et textes parlés au ras du réel.",
     label: "DISQUES DU SOUS-SOL",
     year: "2026",
     readTime: "5 MIN",
     freq: [98, 146.83, 196, 293.66],
     gradient: "linear-gradient(135deg, #111113 0%, #3a3a40 60%, #7d7970 100%)",
     content: [
-      "Depuis trois ans, une scène post-punk francophone s'affranchit des codes anglo-saxons pour renouer avec une poésie urbaine sèche et frontale.",
-      "Sur Lignes de Fuite, la basse saturée porte des récits du quotidien : la précarité étudiante, la gentrification des centres-villes et le besoin urgent de lieux autogérés.",
-      "Pressé à 500 exemplaires sur vinyle recyclé, l'album prouve que l'urgence politique et l'exigence formelle trouvent encore leur meilleur refuge dans l'indépendance totale."
+      "Une nouvelle vague de projets indépendants revendique une esthétique post-punk directe, sans fioritures, portée par des lignes de basse tendues et une parole poétique.",
+      "L'album capte les tensions de la vie étudiante et urbaine, tout en affirmant l'importance des espaces culturels accessibles et indépendants."
     ]
   },
   {
@@ -44,16 +43,15 @@ const articlesData = [
     categoryLabel: "JAZZ MODAL & SPIRITUEL",
     artist: "QUARTET HORIZON",
     title: "Mémoires d'Évreux à Gênes",
-    subtitle: "Contrebasse acoustique, saxophone ténor et improvisations libres.",
+    subtitle: "Contrebasse, cuivres et improvisations ouvertes.",
     label: "ARCHIVE LIBRE",
     year: "2025",
     readTime: "6 MIN",
     freq: [130.81, 196, 246.94, 329.63],
     gradient: "linear-gradient(135deg, #1f2421 0%, #3c5a47 55%, #b89f6d 100%)",
     content: [
-      "Enregistré en prise directe dans une ancienne chapelle désaffectée, ce premier album du Quartet Horizon privilégie le souffle et l'espace entre les notes.",
-      "Chaque morceau s'étire sur plus de dix minutes, laissant aux thèmes modaux le temps de se déployer sans jamais céder à la démonstration technique.",
-      "Un disque qui dialogue autant avec le catalogue historique du label ECM qu'avec les musiques populaires méditerranéennes."
+      "Enregistré dans une salle à l'acoustique vivante, ce disque laisse respirer chaque silence entre deux phrases musicales.",
+      "Entre filiation jazz modal et échos méditerranéens, l'ensemble privilégie l'écoute collective plutôt que la virtuosité."
     ]
   },
   {
@@ -62,15 +60,15 @@ const articlesData = [
     categoryLabel: "ÉLECTRONIQUE & DUB",
     artist: "SUB-LITTORAL",
     title: "Basses Fréquences",
-    subtitle: "Culture sound-system et chambres d'écho analogiques.",
+    subtitle: "Réverbérations analogiques et basses profondes.",
     label: "KILOHERTZ RECORDS",
     year: "2026",
     readTime: "4 MIN",
     freq: [82.41, 123.47, 164.81, 246.94],
     gradient: "linear-gradient(135deg, #0d1321 0%, #1d2d44 55%, #e84c2b 100%)",
     content: [
-      "Le dub n'est pas un genre figé dans la Jamaïque des années 1970 : c'est une méthode de déconstruction du son par l'espace et la réverbération.",
-      "Sub-Littoral applique cette grammaire aux musiques électroniques contemporaines, sculptant des infra-basses physiques pensées pour l'écoute collective."
+      "Le dub offre une leçon durable sur la profondeur de champ : ce qui compte n'est pas seulement la note jouée, mais la façon dont elle résonne dans l'espace.",
+      "Sub-Littoral transpose cette approche à l'électronique contemporaine avec un sens aigu des timbres graves."
     ]
   },
   {
@@ -79,15 +77,15 @@ const articlesData = [
     categoryLabel: "AMBIENT & ARCHIVES",
     artist: "CLARA VANCE",
     title: "Bandes Magnétiques 1984",
-    subtitle: "Restauration d'archives sonores inédites enregistrées sur magnétophone quatre pistes.",
+    subtitle: "Boucles de cassettes et chaleur de bande.",
     label: "ARCHIVES SONORES",
     year: "2025",
     readTime: "7 MIN",
     freq: [146.83, 220, 261.63, 392],
     gradient: "linear-gradient(135deg, #2b2118 0%, #6f4e37 55%, #d9b99b 100%)",
     content: [
-      "Retrouvées dans un grenier normand, ces cassettes enregistrées au milieu des années 1980 révèlent une expérimentatrice solitaire fascinée par les boucles de bande.",
-      "Le souffle du ruban magnétique fait partie intégrante de la composition, offrant une chaleur organique impossible à reproduire numériquement."
+      "Les enregistrements sur bande gardent la trace physique du temps et de la manipulation manuelle.",
+      "Ces pièces retrouvées rappellent la richesse des expérimentations réalisées hors des studios commerciaux."
     ]
   },
   {
@@ -96,66 +94,58 @@ const articlesData = [
     categoryLabel: "POST-PUNK & EXPÉRIMENTAL",
     artist: "NOUVELLE VAGUE NOIRE",
     title: "Signal Faible",
-    subtitle: "Guitare préparée, synthétiseurs FM et tension rythmique.",
+    subtitle: "Guitares tranchantes et pulsations mécaniques.",
     label: "INDÉPENDANT",
     year: "2026",
     readTime: "5 MIN",
     freq: [110, 130.81, 164.81, 220],
     gradient: "linear-gradient(135deg, #18181a 0%, #4a1c1c 60%, #c93b2b 100%)",
     content: [
-      "Un manifeste sonore minimaliste où chaque instrument occupe une bande de fréquence chirurgicale.",
-      "Signal Faible confirme la vitalité des micro-labels européens qui publient hors des circuits commerciaux traditionnels."
+      "Un format court et tendu qui mise sur l'énergie brute et la clarté des arrangements.",
+      "Un repère parmi les sorties récentes de la scène indépendante."
     ]
   }
 ];
 
 const playlistsData = [
-  {
-    num: "MIX 01",
-    title: "Insomnie Méditerranéenne",
-    desc: "60 minutes d'ambient, de field recording nocturne et de piano préparé.",
-    duration: "58:14",
-    articleIndex: 0
-  },
-  {
-    num: "MIX 02",
-    title: "Usines & Béton Froid",
-    desc: "Sélection post-punk, coldwave européenne et boîtes à rythmes analogiques.",
-    duration: "44:30",
-    articleIndex: 1
-  },
-  {
-    num: "MIX 03",
-    title: "Souffle & Bois",
-    desc: "Jazz modal contemporain, improvisations acoustiques et musiques spirituelles.",
-    duration: "63:05",
-    articleIndex: 2
-  }
+  { num: "MIX 01", title: "Insomnie Méditerranéenne", desc: "Ambient, paysages sonores et nappes lentes.", duration: "58:14", articleIndex: 0 },
+  { num: "MIX 02", title: "Usines & Béton Froid", desc: "Post-punk, tensions rythmiques et guitares sèches.", duration: "44:30", articleIndex: 1 },
+  { num: "MIX 03", title: "Souffle & Bois", desc: "Improvisations acoustiques et jazz modal.", duration: "63:05", articleIndex: 2 }
 ];
 
 const agendaData = [
-  { date: "12 DÉC. 2026", event: "Écoute collective & débat : L'espace sonore urbain", venue: "Villa Arson — Nice", city: "Nice", status: "ENTRÉE LIBRE" },
+  { date: "12 DÉC. 2026", event: "Écoute collective & discussion : Espace sonore & ville", venue: "Villa Arson — Nice", city: "Nice", status: "ENTRÉE LIBRE" },
   { date: "19 DÉC. 2026", event: "Béton Brut + Signal Faible (Live)", venue: "Le Stockfish — Nice", city: "Nice", status: "8€ / ÉTUDIANT 5€" },
-  { date: "14 JAN. 2027", event: "Nuit Ambient & Archives Magnétiques", venue: "La Station — Gare des Mines", city: "Paris", status: "COMPLET" },
-  { date: "28 JAN. 2027", event: "Sub-Littoral Sound System", venue: "Friche la Belle de Mai", city: "Marseille", status: "PRÉVENTES" }
+  { date: "14 JAN. 2027", event: "Séance d'écoute & archives sonores", venue: "La Station — Gare des Mines", city: "Paris", status: "COMPLET" },
+  { date: "28 JAN. 2027", event: "Soirée Basses & Électronique Indépendante", venue: "Friche la Belle de Mai", city: "Marseille", status: "PRÉVENTES" }
 ];
 
 /* =========================================================
-   GESTION DU THÈME (MODE NUIT / MODE PAPIER)
+   THÈME (MODE NUIT / MODE PAPIER)
    ========================================================= */
 const themeToggle = document.getElementById("themeToggle");
 const themeLabel = document.getElementById("themeLabel");
 
-themeToggle.addEventListener("click", () => {
-  const html = document.documentElement;
-  const current = html.getAttribute("data-theme");
-  const next = current === "dark" ? "paper" : "dark";
-  html.setAttribute("data-theme", next);
-  themeLabel.textContent = next === "dark" ? "MODE PAPIER" : "MODE NUIT";
-});
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("sillon-theme", theme);
+  if (themeLabel) {
+    themeLabel.textContent = theme === "dark" ? "MODE PAPIER" : "MODE NUIT";
+  }
+}
+
+const savedTheme = localStorage.getItem("sillon-theme") || "dark";
+applyTheme(savedTheme);
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    applyTheme(current === "dark" ? "paper" : "dark");
+  });
+}
 
 /* =========================================================
-   SYNTHÉTISEUR AMBIENT (WEB AUDIO API) & LECTEUR
+   LECTEUR AUDIO & SYNTHÉTISEUR
    ========================================================= */
 let audioCtx = null;
 let activeOscillators = [];
@@ -185,7 +175,7 @@ function startAmbientSynth(freqs) {
 
   const masterGain = audioCtx.createGain();
   masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-  masterGain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 1.5);
+  masterGain.gain.exponentialRampToValueAtTime(0.07, audioCtx.currentTime + 1.4);
   masterGain.connect(audioCtx.destination);
 
   freqs.forEach((f, idx) => {
@@ -193,7 +183,7 @@ function startAmbientSynth(freqs) {
     const oscGain = audioCtx.createGain();
     osc.type = idx % 2 === 0 ? "sine" : "triangle";
     osc.frequency.setValueAtTime(f, audioCtx.currentTime);
-    oscGain.gain.setValueAtTime(0.25 / (idx + 1), audioCtx.currentTime);
+    oscGain.gain.setValueAtTime(0.22 / (idx + 1), audioCtx.currentTime);
     osc.connect(oscGain);
     oscGain.connect(masterGain);
     osc.start();
@@ -204,8 +194,10 @@ function startAmbientSynth(freqs) {
 function stopAmbientSynth() {
   activeOscillators.forEach(({ osc, masterGain }) => {
     try {
-      masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
-      setTimeout(() => osc.stop(), 420);
+      if (audioCtx) {
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+      }
+      setTimeout(() => osc.stop(), 380);
     } catch (e) {}
   });
   activeOscillators = [];
@@ -223,15 +215,15 @@ function playTrack(index) {
   isPlaying = true;
   progressSeconds = 0;
 
-  dockCategory.textContent = track.categoryLabel;
-  dockTitle.textContent = `${track.title} — ${track.artist}`;
-  dockPlayBtn.textContent = "❚❚";
-  dockDisc.classList.add("spinning");
+  if (dockCategory) dockCategory.textContent = track.categoryLabel;
+  if (dockTitle) dockTitle.textContent = `${track.title} — ${track.artist}`;
+  if (dockPlayBtn) dockPlayBtn.textContent = "❚❚";
+  if (dockDisc) dockDisc.classList.add("spinning");
 
-  vinylContainer.classList.add("playing");
-  visualizerBar.classList.add("active");
-  heroPlayIcon.textContent = "❚❚";
-  heroPlayText.textContent = "Pause (Synthèse sonore active)";
+  if (vinylContainer) vinylContainer.classList.add("playing");
+  if (visualizerBar) visualizerBar.classList.add("active");
+  if (heroPlayIcon) heroPlayIcon.textContent = "❚❚";
+  if (heroPlayText) heroPlayText.textContent = "Pause (Lecture active)";
 
   startAmbientSynth(track.freq);
 
@@ -239,8 +231,8 @@ function playTrack(index) {
   progressInterval = setInterval(() => {
     if (!isPlaying) return;
     progressSeconds = (progressSeconds + 1) % totalDurationSeconds;
-    currentTimeEl.textContent = formatTime(progressSeconds);
-    progressFill.style.width = `${(progressSeconds / totalDurationSeconds) * 100}%`;
+    if (currentTimeEl) currentTimeEl.textContent = formatTime(progressSeconds);
+    if (progressFill) progressFill.style.width = `${(progressSeconds / totalDurationSeconds) * 100}%`;
   }, 1000);
 }
 
@@ -248,45 +240,54 @@ function togglePlay() {
   if (isPlaying) {
     isPlaying = false;
     stopAmbientSynth();
-    dockPlayBtn.textContent = "▶";
-    dockDisc.classList.remove("spinning");
-    vinylContainer.classList.remove("playing");
-    visualizerBar.classList.remove("active");
-    heroPlayIcon.textContent = "▶";
-    heroPlayText.textContent = "Écouter la capsule sonore (Ambient)";
+    if (dockPlayBtn) dockPlayBtn.textContent = "▶";
+    if (dockDisc) dockDisc.classList.remove("spinning");
+    if (vinylContainer) vinylContainer.classList.remove("playing");
+    if (visualizerBar) visualizerBar.classList.remove("active");
+    if (heroPlayIcon) heroPlayIcon.textContent = "▶";
+    if (heroPlayText) heroPlayText.textContent = "Écouter la nappe sonore";
   } else {
     playTrack(currentTrackIndex);
   }
 }
 
-vinylContainer.addEventListener("click", togglePlay);
-heroPlayBtn.addEventListener("click", togglePlay);
-dockPlayBtn.addEventListener("click", togglePlay);
+if (vinylContainer) vinylContainer.addEventListener("click", togglePlay);
+if (heroPlayBtn) heroPlayBtn.addEventListener("click", togglePlay);
+if (dockPlayBtn) dockPlayBtn.addEventListener("click", togglePlay);
 
-document.getElementById("prevTrackBtn").addEventListener("click", () => {
-  const prev = (currentTrackIndex - 1 + articlesData.length) % articlesData.length;
-  playTrack(prev);
-});
+const prevTrackBtn = document.getElementById("prevTrackBtn");
+const nextTrackBtn = document.getElementById("nextTrackBtn");
+const progressBar = document.getElementById("progressBar");
 
-document.getElementById("nextTrackBtn").addEventListener("click", () => {
-  const next = (currentTrackIndex + 1) % articlesData.length;
-  playTrack(next);
-});
+if (prevTrackBtn) {
+  prevTrackBtn.addEventListener("click", () => {
+    playTrack((currentTrackIndex - 1 + articlesData.length) % articlesData.length);
+  });
+}
 
-document.getElementById("progressBar").addEventListener("click", (e) => {
-  const rect = e.currentTarget.getBoundingClientRect();
-  const ratio = (e.clientX - rect.left) / rect.width;
-  progressSeconds = Math.floor(ratio * totalDurationSeconds);
-  currentTimeEl.textContent = formatTime(progressSeconds);
-  progressFill.style.width = `${ratio * 100}%`;
-});
+if (nextTrackBtn) {
+  nextTrackBtn.addEventListener("click", () => {
+    playTrack((currentTrackIndex + 1) % articlesData.length);
+  });
+}
+
+if (progressBar) {
+  progressBar.addEventListener("click", (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = (e.clientX - rect.left) / rect.width;
+    progressSeconds = Math.floor(ratio * totalDurationSeconds);
+    if (currentTimeEl) currentTimeEl.textContent = formatTime(progressSeconds);
+    if (progressFill) progressFill.style.width = `${ratio * 100}%`;
+  });
+}
 
 /* =========================================================
-   RENDU DES CHRONIQUES & FILTRES
+   RENDU SUR INDEX.HTML (CHRONIQUES -> PAGES DÉDIÉES)
    ========================================================= */
 const articlesGrid = document.getElementById("articlesGrid");
 
 function renderArticles(filter = "all") {
+  if (!articlesGrid) return;
   const filtered = filter === "all"
     ? articlesData
     : articlesData.filter(a => a.category === filter);
@@ -295,7 +296,7 @@ function renderArticles(filter = "all") {
     <article class="article-card">
       <div class="card-cover" style="background: ${article.gradient};">
         <span class="card-badge">${article.categoryLabel}</span>
-        <button class="card-play-overlay" onclick="playTrack(${article.id})" title="Écouter l'ambiance sonore">▶</button>
+        <button class="card-play-overlay" onclick="playTrack(${article.id})" title="Écouter l'extrait">▶</button>
       </div>
       <div class="card-body">
         <p class="card-meta">${article.artist} • ${article.label} (${article.year})</p>
@@ -303,7 +304,7 @@ function renderArticles(filter = "all") {
         <p class="card-excerpt">${article.subtitle}</p>
         <div class="card-footer">
           <span>LECTURE : ${article.readTime}</span>
-          <button class="read-link" onclick="openArticleModal(${article.id})">Lire la chronique ↗</button>
+          <a href="chronique.html?id=${article.id}" class="read-page-link">Lire la page →</a>
         </div>
       </div>
     </article>
@@ -318,11 +319,9 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
   });
 });
 
-/* =========================================================
-   RENDU DES PLAYLISTS & AGENDA
-   ========================================================= */
 function renderPlaylists() {
   const grid = document.getElementById("playlistsGrid");
+  if (!grid) return;
   grid.innerHTML = playlistsData.map(pl => `
     <div class="playlist-card">
       <div>
@@ -330,15 +329,14 @@ function renderPlaylists() {
         <h3 class="playlist-title">${pl.title}</h3>
         <p class="playlist-desc">${pl.desc}</p>
       </div>
-      <button class="btn-secondary" onclick="playTrack(${pl.articleIndex})">
-        ▶ Lancer la sélection
-      </button>
+      <button class="btn-secondary" onclick="playTrack(${pl.articleIndex})">▶ Lancer l'écoute</button>
     </div>
   `).join("");
 }
 
 function renderAgenda(city = "all") {
   const list = document.getElementById("agendaList");
+  if (!list) return;
   const filtered = city === "all"
     ? agendaData
     : agendaData.filter(item => item.city === city);
@@ -365,58 +363,76 @@ document.querySelectorAll(".city-btn").forEach(btn => {
 });
 
 /* =========================================================
-   MODALE DE LECTURE D'ARTICLE
+   ONGLETS & SOUS-ONGLETS DE LA SECTION "À PROPOS"
    ========================================================= */
-const articleModal = document.getElementById("articleModal");
-let modalArticleIndex = 0;
+document.querySelectorAll(".about-tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".about-tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".about-panel").forEach(p => p.classList.remove("active"));
 
-function openArticleModal(index) {
-  modalArticleIndex = index;
-  const article = articlesData[index];
-
-  document.getElementById("modalCat").textContent = article.categoryLabel;
-  document.getElementById("modalCover").style.background = article.gradient;
-  document.getElementById("modalTitle").textContent = `${article.artist} — ${article.title}`;
-  document.getElementById("modalSubtitle").textContent = article.subtitle;
-  document.getElementById("modalMeta").textContent = `LABEL : ${article.label} • ANNÉE : ${article.year} • TEMPS DE LECTURE : ${article.readTime}`;
-  document.getElementById("modalContent").innerHTML = article.content.map(p => `<p>${p}</p>`).join("");
-
-  articleModal.classList.add("open");
-  articleModal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function closeArticleModal() {
-  articleModal.classList.remove("open");
-  articleModal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-document.getElementById("closeModalBtn").addEventListener("click", closeArticleModal);
-
-articleModal.addEventListener("click", (e) => {
-  if (e.target === articleModal) closeArticleModal();
+    btn.classList.add("active");
+    const targetPanel = document.getElementById(`tab-${btn.dataset.mainTab}`);
+    if (targetPanel) targetPanel.classList.add("active");
+  });
 });
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && articleModal.classList.contains("open")) {
-    closeArticleModal();
+document.querySelectorAll(".subtab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".subtab-btn").forEach(b => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    document.querySelectorAll(".subtab-content").forEach(c => c.classList.remove("active"));
+
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    const targetSub = document.getElementById(`subtab-${btn.dataset.subtab}`);
+    if (targetSub) targetSub.classList.add("active");
+  });
+});
+
+/* =========================================================
+   RENDU SUR CHRONIQUE.HTML (PAGE DÉDIÉE À UN ARTICLE)
+   ========================================================= */
+function initSingleArticlePage() {
+  const titleEl = document.getElementById("singleTitle");
+  if (!titleEl) return;
+
+  const params = new URLSearchParams(window.location.search);
+  let id = parseInt(params.get("id"), 10);
+  if (isNaN(id) || id < 0 || id >= articlesData.length) id = 0;
+
+  const article = articlesData[id];
+  document.title = `${article.title} — SILLON`;
+
+  document.getElementById("singleCat").textContent = article.categoryLabel;
+  titleEl.textContent = `${article.artist} — ${article.title}`;
+  document.getElementById("singleSubtitle").textContent = article.subtitle;
+  document.getElementById("singleMeta").textContent =
+    `LABEL : ${article.label} • ANNÉE : ${article.year} • LECTURE : ${article.readTime}`;
+  document.getElementById("singleCover").style.background = article.gradient;
+  document.getElementById("singleBody").innerHTML =
+    article.content.map(p => `<p>${p}</p>`).join("");
+
+  const prevId = (id - 1 + articlesData.length) % articlesData.length;
+  const nextId = (id + 1) % articlesData.length;
+
+  const prevLink = document.getElementById("prevArticleLink");
+  const nextLink = document.getElementById("nextArticleLink");
+  if (prevLink) {
+    prevLink.href = `chronique.html?id=${prevId}`;
+    prevLink.textContent = `← ${articlesData[prevId].title}`;
   }
-});
+  if (nextLink) {
+    nextLink.href = `chronique.html?id=${nextId}`;
+    nextLink.textContent = `${articlesData[nextId].title} →`;
+  }
 
-document.getElementById("modalPlayArticle").addEventListener("click", () => {
-  playTrack(modalArticleIndex);
-});
-
-document.getElementById("modalPrevArticle").addEventListener("click", () => {
-  const prev = (modalArticleIndex - 1 + articlesData.length) % articlesData.length;
-  openArticleModal(prev);
-});
-
-document.getElementById("modalNextArticle").addEventListener("click", () => {
-  const next = (modalArticleIndex + 1) % articlesData.length;
-  openArticleModal(next);
-});
+  const singlePlayBtn = document.getElementById("singlePlayBtn");
+  if (singlePlayBtn) {
+    singlePlayBtn.addEventListener("click", () => playTrack(id));
+  }
+}
 
 /* =========================================================
    INITIALISATION
@@ -424,3 +440,4 @@ document.getElementById("modalNextArticle").addEventListener("click", () => {
 renderArticles();
 renderPlaylists();
 renderAgenda();
+initSingleArticlePage();
