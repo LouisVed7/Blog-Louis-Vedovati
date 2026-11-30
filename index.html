@@ -30,7 +30,6 @@
     <nav class="main-nav" aria-label="Navigation principale">
       <a href="#chroniques" class="nav-link active">Chroniques</a>
       <a href="#playlists" class="nav-link">Sélections</a>
-      <a href="#agenda" class="nav-link">Agenda</a>
       <a href="#a-propos" class="nav-link">À propos</a>
       <a href="#newsletter" class="nav-link">Newsletter</a>
     </nav>
@@ -148,28 +147,11 @@
     <div class="playlists-grid" id="playlistsGrid"></div>
   </section>
 
-  <!-- Section 03 : Agenda -->
-  <section id="agenda" class="section-block">
-    <div class="section-header">
-      <div>
-        <span class="section-num">03 / AGENDA</span>
-        <h2 class="section-title">Concerts &amp; Rencontres</h2>
-      </div>
-      <div class="city-filters" id="cityFilters">
-        <button class="city-btn active" data-city="all">Toutes les villes</button>
-        <button class="city-btn" data-city="Nice">Nice</button>
-        <button class="city-btn" data-city="Paris">Paris</button>
-        <button class="city-btn" data-city="Marseille">Marseille</button>
-      </div>
-    </div>
-    <div class="agenda-list" id="agendaList"></div>
-  </section>
-
-  <!-- Section 04 : À propos -->
+  <!-- Section 03 : À propos -->
   <section id="a-propos" class="section-block about-section">
     <div class="section-header">
       <div>
-        <span class="section-num">04 / À PROPOS</span>
+        <span class="section-num">03 / À PROPOS</span>
         <h2 class="section-title">À propos de la revue</h2>
       </div>
     </div>
@@ -308,82 +290,103 @@
     </div>
   </section>
 
-  <!-- Section 05 : Espace Newsletter (juste avant le footer) -->
+  <!-- Section 04 : Espace Newsletter (juste avant le footer) -->
   <section id="newsletter" class="section-block newsletter-section">
-    <div class="newsletter-box">
+    <div class="newsletter-card">
       <div class="newsletter-copy">
-        <span class="section-num">05 / NEWSLETTER</span>
+        <span class="section-num">04 / NEWSLETTER</span>
         <h2 class="section-title">Recevoir le carnet de SILLON</h2>
         <p>
-          Nouvelles chroniques, sélections d’écoute indépendantes et rendez-vous culturels directement dans votre boîte mail — sans algorithme ni spam.
+          Chroniques récentes, sélections sonores et notes de lecture indépendantes — envoyées sans algorithme ni bruit.
         </p>
       </div>
 
       <form class="newsletter-form" id="newsletterForm" novalidate>
-        <div class="newsletter-input-group">
-          <label for="newsletterEmail" class="sr-only">Adresse e-mail</label>
+        <div class="newsletter-row">
           <input
             type="email"
             id="newsletterEmail"
             name="email"
-            placeholder="votre.adresse@exemple.fr"
+            aria-label="Votre adresse e-mail"
+            placeholder="votre@adresse.fr"
             required
           >
           <button type="submit" class="btn-primary">S’abonner <span>→</span></button>
         </div>
+        <span class="newsletter-note">Désinscription possible à tout moment • Respect de votre vie privée.</span>
         <p class="newsletter-feedback" id="newsletterFeedback" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
 
-  <!-- Pied de page avec Mentions légales, Politique de confidentialité & Réseaux perso -->
+  <!-- Pied de page éditorial -->
   <footer class="site-footer">
-    <div class="footer-top">
-      <a href="index.html" class="brand-logo">
-        <svg class="logo-mark" width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 2"/>
-          <circle cx="18" cy="18" r="4.5" fill="var(--accent)"/>
-          <circle cx="18" cy="18" r="1.5" fill="var(--bg)"/>
-        </svg>
-        <span class="brand-text">SILLON<span class="dot">.</span></span>
-      </a>
-      <p>BLOG INDÉPENDANT DE CHRONIQUES MUSICALES &amp; ARCHIVES.</p>
-    </div>
-
-    <div class="footer-middle">
-      <div class="footer-socials">
-        <span class="footer-group-label">SUIVRE MON PARCOURS PERSO :</span>
-        <a
-          href="https://www.linkedin.com/in/louis-vedovati-45810b1bb/?isSelfProfile=true"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="social-pill"
-        >
-          LinkedIn ↗
+    <div class="footer-grid">
+      <div class="footer-col-brand">
+        <a href="index.html" class="brand-logo">
+          <svg class="logo-mark" width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 2"/>
+            <circle cx="18" cy="18" r="4.5" fill="var(--accent)"/>
+            <circle cx="18" cy="18" r="1.5" fill="var(--bg)"/>
+          </svg>
+          <span class="brand-text">SILLON<span class="dot">.</span></span>
         </a>
-        <a
-          href="https://www.instagram.com/louisvedovati/?hl=fr"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="social-pill"
-        >
-          Instagram ↗
-        </a>
+        <p class="footer-tagline">REVUE &amp; BLOG INDÉPENDANT DE CRITIQUE MUSICALE ET D’ARCHIVES SONORES.</p>
       </div>
 
-      <div class="footer-legal-links">
-        <a href="mentions-legales.html">Mentions légales</a>
-        <span>•</span>
-        <a href="politique-confidentialite.html">Politique de confidentialité</a>
+      <div class="footer-col">
+        <span class="footer-heading">RÉSEAUX PERSO</span>
+        <ul class="footer-list">
+          <li>
+            <a
+              href="https://www.linkedin.com/in/louis-vedovati-45810b1bb/?isSelfProfile=true"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link-item"
+            >
+              <span>LinkedIn</span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.instagram.com/louisvedovati/?hl=fr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link-item"
+            >
+              <span>Instagram</span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-heading">INFORMATIONS LÉGALES</span>
+        <ul class="footer-list">
+          <li>
+            <a href="mentions-legales.html" class="footer-link-item">
+              <span>Mentions légales</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="politique-confidentialite.html" class="footer-link-item">
+              <span>Politique de confidentialité</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
       <span>© 2026 SILLON — LOUIS VEDOVATI</span>
-      <div class="footer-links">
+      <div class="footer-bottom-links">
         <a href="https://louisved7.github.io/louis-vedovati/">PORTFOLIO PRINCIPAL ↗</a>
-        <a href="#chroniques">CHRONIQUES ↑</a>
+        <a href="#chroniques">HAUT DE PAGE ↑</a>
       </div>
     </div>
   </footer>
