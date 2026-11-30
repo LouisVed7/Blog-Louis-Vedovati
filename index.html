@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SILLON — Blog Musical & Archives Sonores</title>
+  <title>SILLON — Blog Musical &amp; Archives Sonores</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
         </svg>
         <span class="brand-text">SILLON<span class="dot">.</span></span>
       </a>
-      <span class="issue-tag">BLOG & ARCHIVES — 2026</span>
+      <span class="issue-tag">BLOG &amp; ARCHIVES — 2026</span>
     </div>
 
     <nav class="main-nav" aria-label="Navigation principale">
@@ -47,7 +47,7 @@
     <div class="hero-editorial">
       <div class="kicker">
         <span class="badge-live">ÉDITION EN COURS</span>
-        <span>CRITIQUES, CARNET D'ÉCOUTE & RÉCITS</span>
+        <span>CRITIQUES, CARNET D'ÉCOUTE &amp; RÉCITS</span>
       </div>
       <h1 class="hero-title">
         L’architecture du silence : comment le <em>field recording</em> redessine l’écoute indépendante.
@@ -99,7 +99,7 @@
               <span class="sleeve-top">SILLON — ARCHIVE SONORE</span>
               <div class="sleeve-bottom">
                 <p class="sleeve-artist">KLEIN / VEDOVATI</p>
-                <p class="sleeve-album">ÉTUDES POUR BÉTON & MER</p>
+                <p class="sleeve-album">ÉTUDES POUR BÉTON &amp; MER</p>
               </div>
             </div>
           </div>
@@ -116,7 +116,7 @@
     </div>
   </section>
 
-  <!-- Section 01 : Chroniques (renvoient vers chronique.html?id=...) -->
+  <!-- Section 01 : Chroniques -->
   <section id="chroniques" class="section-block">
     <div class="section-header">
       <div>
@@ -140,7 +140,7 @@
     <div class="section-header">
       <div>
         <span class="section-num">02 / SÉLECTIONS</span>
-        <h2 class="section-title">Playlists & Écoutes</h2>
+        <h2 class="section-title">Playlists &amp; Écoutes</h2>
       </div>
       <span class="section-sub">CARNETS D'ÉCOUTE THÉMATIQUES</span>
     </div>
@@ -152,7 +152,7 @@
     <div class="section-header">
       <div>
         <span class="section-num">03 / AGENDA</span>
-        <h2 class="section-title">Concerts & Rencontres</h2>
+        <h2 class="section-title">Concerts &amp; Rencontres</h2>
       </div>
       <div class="city-filters" id="cityFilters">
         <button class="city-btn active" data-city="all">Toutes les villes</button>
@@ -164,7 +164,7 @@
     <div class="agenda-list" id="agendaList"></div>
   </section>
 
-  <!-- Section 04 : À propos -> Onglet "Qui se cache derrière Sillon ?" + 4 sous-onglets -->
+  <!-- Section 04 : À propos -->
   <section id="a-propos" class="section-block about-section">
     <div class="section-header">
       <div>
@@ -173,21 +173,27 @@
       </div>
     </div>
 
-    <!-- Onglet principal de la rubrique À propos -->
+    <!-- Onglets principaux : Le projet éditorial en premier -->
     <div class="main-about-tabs">
-      <button class="about-tab-btn active" data-main-tab="qui-se-cache">
-        Qui se cache derrière Sillon ?
-      </button>
-      <button class="about-tab-btn" data-main-tab="projet">
+      <button class="about-tab-btn active" data-main-tab="projet">
         Le projet éditorial
+      </button>
+      <button class="about-tab-btn" data-main-tab="qui-se-cache">
+        Qui se cache derrière Sillon ?
       </button>
     </div>
 
+    <!-- Contenu de l'onglet "Le projet éditorial" (actif par défaut) -->
+    <div id="tab-projet" class="about-panel active">
+      <p class="manifeste-lead">
+        <strong>SILLON</strong> publie des chroniques longues, des carnets d’écoute et des repères sur les scènes indépendantes. Chaque article dispose de sa propre page de lecture pour favoriser une attention calme, loin des flux rapides.
+      </p>
+    </div>
+
     <!-- Contenu de l'onglet "Qui se cache derrière Sillon ?" -->
-    <div id="tab-qui-se-cache" class="about-panel active">
-      <!-- Sous-onglets demandés -->
+    <div id="tab-qui-se-cache" class="about-panel">
       <div class="subtabs-bar" role="tablist" aria-label="Sections de présentation">
-        <button class="subtab-btn active" role="tab" aria-selected="true" data-subtab="presentation">
+        <button class="subtab-btn" role="tab" aria-selected="false" data-subtab="presentation">
           Présentation
         </button>
         <button class="subtab-btn" role="tab" aria-selected="false" data-subtab="pro">
@@ -201,11 +207,10 @@
         </button>
       </div>
 
-      <!-- Sous-onglet 1 : Présentation + emplacement autoportrait -->
-      <div id="subtab-presentation" class="subtab-content active">
+      <!-- Sous-onglet 1 : Présentation + bouton "Pour en savoir plus" -->
+      <div id="subtab-presentation" class="subtab-content">
         <div class="profile-grid">
           <div class="portrait-box">
-            <!-- Remplace la balise <img src="..."> ci-dessous par le chemin de ton autoportrait (ex: images/autoportrait.jpg) -->
             <div class="portrait-placeholder" id="portraitFrame">
               <span class="portrait-tag">AUTOPORTRAIT</span>
               <p>Ajoute ton image ici<br><code>images/autoportrait.jpg</code></p>
@@ -214,20 +219,23 @@
 
           <div class="profile-text">
             <h3>Louis Vedovati</h3>
-            <p class="profile-role">Fondateur & rédacteur de SILLON — Normand d’origine, niçois d’adoption.</p>
+            <p class="profile-role">Fondateur &amp; rédacteur de SILLON — Normand d’origine, niçois d’adoption.</p>
             <p>
               Né le 22 juillet 2001 à Évreux en Normandie, je partage mon temps entre la recherche universitaire, la médiation culturelle, mes engagements associatifs et l’exploration des scènes musicales indépendantes.
             </p>
             <p>
               Ma démarche repose sur une idée simple : <strong>relier</strong>. Relier l’écoute sensible à l’analyse critique, l’image à l’écriture, et les pratiques artistiques aux territoires dans lesquels elles prennent forme.
             </p>
+            <div class="profile-actions">
+              <a href="autoportrait.html" class="btn-primary">Pour en savoir plus <span>→</span></a>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Sous-onglet 2 : Parcours pro -->
       <div id="subtab-pro" class="subtab-content">
-        <h3>Parcours professionnel & engagements</h3>
+        <h3>Parcours professionnel &amp; engagements</h3>
         <div class="timeline-list">
           <div class="timeline-item">
             <span class="timeline-date">2026</span>
@@ -244,9 +252,9 @@
             </div>
           </div>
           <div class="timeline-item">
-            <span class="timeline-date">2023 – 2024 & Engagements</span>
+            <span class="timeline-date">2023 – 2024 &amp; Engagements</span>
             <div>
-              <h4>Associations, médias & culture</h4>
+              <h4>Associations, médias &amp; culture</h4>
               <p>Cofondateur et président d’<strong>ADELPHES</strong> (mai 2023 – août 2024), service civique chez <strong>DEL’ART</strong>, volontariat au <strong>CIDFF 06</strong>, écriture musicale pour <strong>Nouvelle Vague</strong>, librairie avec <strong>Les Parleuses</strong> et photographie pour <strong>Mars Au Musée</strong>.</p>
             </div>
           </div>
@@ -267,14 +275,14 @@
           <div class="timeline-item">
             <span class="timeline-date">Master 1</span>
             <div>
-              <h4>Premier de promotion — Mention Très Bien & Bourse d’excellence « Recherche » (EUR CREATES)</h4>
+              <h4>Premier de promotion — Mention Très Bien &amp; Bourse d’excellence « Recherche » (EUR CREATES)</h4>
               <p>Approfondissement des humanités numériques, des représentations médiatiques et des dynamiques territoriales.</p>
             </div>
           </div>
           <div class="timeline-item">
             <span class="timeline-date">2020 – 2022</span>
             <div>
-              <h4>Licence Sciences de l’Information et de la Communication (Nice) & début en Sociologie (Nantes)</h4>
+              <h4>Licence Sciences de l’Information et de la Communication (Nice) &amp; début en Sociologie (Nantes)</h4>
               <p>Sorti major de promotion de la licence SIC avec mention Bien, après une première année de sociologie à Nantes qui a ancré mon intérêt durable pour les sciences humaines et la politique.</p>
             </div>
           </div>
@@ -283,18 +291,18 @@
 
       <!-- Sous-onglet 4 : Hobbies -->
       <div id="subtab-hobbies" class="subtab-content">
-        <h3>Hobbies & passions</h3>
+        <h3>Hobbies &amp; passions</h3>
         <div class="hobbies-grid">
           <div class="hobby-card">
-            <h4>Photographie & arts visuels</h4>
+            <h4>Photographie &amp; arts visuels</h4>
             <p>Découverte via une spécialité arts plastiques au lycée ; pratique photographique (argentique et numérique), galeries et expositions (dont <em>Éloge</em> à Nice en avril 2023).</p>
           </div>
           <div class="hobby-card">
-            <h4>Musiques indépendantes & vinyles</h4>
+            <h4>Musiques indépendantes &amp; vinyles</h4>
             <p>Chroniques, écoutes approfondies, fanzines et exploration des labels indépendants, de l’ambient aux musiques électroniques et expérimentales.</p>
           </div>
           <div class="hobby-card">
-            <h4>Écologie, nature & vivant·es</h4>
+            <h4>Écologie, nature &amp; vivant·es</h4>
             <p>Végétarien, sensible à la nature, à la mise en commun des vivant·es et à l’aménagement de lieux accueillants et partagés.</p>
           </div>
           <div class="hobby-card">
@@ -303,13 +311,6 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Contenu de l'onglet "Le projet éditorial" -->
-    <div id="tab-projet" class="about-panel">
-      <p class="manifeste-lead">
-        <strong>SILLON</strong> publie des chroniques longues, des carnets d’écoute et des repères sur les scènes indépendantes. Chaque article dispose de sa propre page de lecture pour favoriser une attention calme, loin des flux rapides.
-      </p>
     </div>
   </section>
 
@@ -325,7 +326,7 @@
         </svg>
         <span class="brand-text">SILLON<span class="dot">.</span></span>
       </a>
-      <p>BLOG INDÉPENDANT DE CHRONIQUES MUSICALES & ARCHIVES.</p>
+      <p>BLOG INDÉPENDANT DE CHRONIQUES MUSICALES &amp; ARCHIVES.</p>
     </div>
     <div class="footer-bottom">
       <span>© 2026 SILLON — LOUIS VEDOVATI</span>
@@ -342,7 +343,7 @@
       <div class="dock-disc" id="dockDisc"></div>
       <div class="dock-info">
         <span class="dock-label" id="dockCategory">SYNTHÈSE AMBIENT</span>
-        <strong class="dock-title" id="dockTitle">Études pour Béton & Mer — Klein / Vedovati</strong>
+        <strong class="dock-title" id="dockTitle">Études pour Béton &amp; Mer — Klein / Vedovati</strong>
       </div>
     </div>
 
@@ -360,10 +361,6 @@
       <span class="time-code" id="totalTime">03:42</span>
     </div>
   </div>
-
-  <script src="script.js"></script>
-</body>
-</html>
 
   <script src="script.js"></script>
 </body>
