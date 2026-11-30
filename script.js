@@ -1,3 +1,6 @@
+Voici ton **`script.js`** complet corrigé : le `-` en début de fichier est retiré et le bouton affiche bien **`MODE JOUR`** (lorsque le thème sombre est actif) et **`MODE NUIT`** (lorsque le thème clair est actif).
+
+```javascript
 /* =========================================================
    DONNÉES DES CHRONIQUES & PLAYLISTS
    ========================================================= */
@@ -114,7 +117,7 @@ const playlistsData = [
 ];
 
 /* =========================================================
-   THÈME (MODE NUIT / MODE PAPIER)
+   THÈME (MODE NUIT / MODE JOUR)
    ========================================================= */
 const themeToggle = document.getElementById("themeToggle");
 const themeLabel = document.getElementById("themeLabel");
@@ -123,7 +126,7 @@ function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem("sillon-theme", theme);
   if (themeLabel) {
-    themeLabel.textContent = theme === "dark" ? "MODE PAPIER" : "MODE NUIT";
+    themeLabel.textContent = theme === "dark" ? "MODE JOUR" : "MODE NUIT";
   }
 }
 
@@ -443,3 +446,5 @@ function initSingleArticlePage() {
 renderArticles();
 renderPlaylists();
 initSingleArticlePage();
+
+```
