@@ -29,14 +29,14 @@
     <nav class="main-nav" aria-label="Navigation principale">
       <a href="index.html#chroniques" class="nav-link">Chroniques</a>
       <a href="index.html#playlists" class="nav-link">Sélections</a>
-      <a href="index.html#agenda" class="nav-link">Agenda</a>
       <a href="index.html#a-propos" class="nav-link active">À propos</a>
+      <a href="index.html#newsletter" class="nav-link">Newsletter</a>
     </nav>
 
     <div class="header-right">
-      <button id="themeToggle" class="theme-btn" aria-label="Basculer entre Mode Nuit et Mode Papier">
+      <button id="themeToggle" class="theme-btn" aria-label="Basculer entre Mode Nuit et Mode Jour">
         <span class="mode-indicator"></span>
-        <span id="themeLabel">MODE PAPIER</span>
+        <span id="themeLabel">MODE JOUR</span>
       </button>
     </div>
   </header>
@@ -72,22 +72,75 @@
     </article>
   </main>
 
+  <!-- Pied de page éditorial -->
   <footer class="site-footer">
-    <div class="footer-top">
-      <a href="index.html" class="brand-logo">
-        <svg class="logo-mark" width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 2"/>
-          <circle cx="18" cy="18" r="4.5" fill="var(--accent)"/>
-          <circle cx="18" cy="18" r="1.5" fill="var(--bg)"/>
-        </svg>
-        <span class="brand-text">SILLON<span class="dot">.</span></span>
-      </a>
-      <p>BLOG INDÉPENDANT DE CHRONIQUES MUSICALES &amp; ARCHIVES.</p>
+    <div class="footer-grid">
+      <div class="footer-col-brand">
+        <a href="index.html" class="brand-logo">
+          <svg class="logo-mark" width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 2"/>
+            <circle cx="18" cy="18" r="4.5" fill="var(--accent)"/>
+            <circle cx="18" cy="18" r="1.5" fill="var(--bg)"/>
+          </svg>
+          <span class="brand-text">SILLON<span class="dot">.</span></span>
+        </a>
+        <p class="footer-tagline">BLOG INDÉPENDANT DE CRITIQUE MUSICALE.</p>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-heading">RÉSEAUX PERSO</span>
+        <ul class="footer-list">
+          <li>
+            <a
+              href="https://www.linkedin.com/in/louis-vedovati-45810b1bb/?isSelfProfile=true"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link-item"
+            >
+              <span>LinkedIn</span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.instagram.com/louisvedovati/?hl=fr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link-item"
+            >
+              <span>Instagram</span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-heading">INFORMATIONS LÉGALES</span>
+        <ul class="footer-list">
+          <li>
+            <a href="mentions-legales.html" class="footer-link-item">
+              <span>Mentions légales</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="politique-confidentialite.html" class="footer-link-item">
+              <span>Politique de confidentialité</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
+
     <div class="footer-bottom">
       <span>© 2026 SILLON — LOUIS VEDOVATI</span>
-      <a href="index.html">ACCUEIL DU BLOG ↑</a>
+      <div class="footer-bottom-links">
+        <a href="https://louisved7.github.io/louis-vedovati/">PORTFOLIO PRINCIPAL ↗</a>
+        <a href="index.html">ACCUEIL ↑</a>
+      </div>
     </div>
   </footer>
 
