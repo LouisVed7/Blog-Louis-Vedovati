@@ -454,3 +454,28 @@ renderArticles();
 renderPlaylists();
 renderAgenda();
 initSingleArticlePage();
+
+/* =========================================================
+   FORMULAIRE NEWSLETTER
+   ========================================================= */
+const newsletterForm = document.getElementById("newsletterForm");
+const newsletterEmail = document.getElementById("newsletterEmail");
+const newsletterFeedback = document.getElementById("newsletterFeedback");
+
+if (newsletterForm && newsletterEmail && newsletterFeedback) {
+  newsletterForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = newsletterEmail.value.trim();
+    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!isValidEmail) {
+      newsletterFeedback.textContent = "Merci de saisir une adresse e-mail valide.";
+      newsletterEmail.focus();
+      return;
+    }
+
+    localStorage.setItem("sillon-newsletter-email", email);
+    newsletterFeedback.textContent = `Inscription enregistrée pour ${email}.`;
+    newsletterEmail.value = "";
+  });
+}
