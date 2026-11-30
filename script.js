@@ -1,5 +1,5 @@
-/* =========================================================
-   DONNÉES DES CHRONIQUES, PLAYLISTS & AGENDA
+-/* =========================================================
+   DONNÉES DES CHRONIQUES & PLAYLISTS
    ========================================================= */
 const articlesData = [
   {
@@ -111,13 +111,6 @@ const playlistsData = [
   { num: "MIX 01", title: "Insomnie Méditerranéenne", desc: "Ambient, paysages sonores et nappes lentes.", duration: "58:14", articleIndex: 0 },
   { num: "MIX 02", title: "Usines & Béton Froid", desc: "Post-punk, tensions rythmiques et guitares sèches.", duration: "44:30", articleIndex: 1 },
   { num: "MIX 03", title: "Souffle & Bois", desc: "Improvisations acoustiques et jazz modal.", duration: "63:05", articleIndex: 2 }
-];
-
-const agendaData = [
-  { date: "12 DÉC. 2026", event: "Écoute collective & discussion : Espace sonore & ville", venue: "Villa Arson — Nice", city: "Nice", status: "ENTRÉE LIBRE" },
-  { date: "19 DÉC. 2026", event: "Béton Brut + Signal Faible (Live)", venue: "Le Stockfish — Nice", city: "Nice", status: "8€ / ÉTUDIANT 5€" },
-  { date: "14 JAN. 2027", event: "Séance d'écoute & archives sonores", venue: "La Station — Gare des Mines", city: "Paris", status: "COMPLET" },
-  { date: "28 JAN. 2027", event: "Soirée Basses & Électronique Indépendante", venue: "Friche la Belle de Mai", city: "Marseille", status: "PRÉVENTES" }
 ];
 
 /* =========================================================
@@ -282,7 +275,7 @@ if (progressBar) {
 }
 
 /* =========================================================
-   RENDU SUR INDEX.HTML (CHRONIQUES -> PAGES DÉDIÉES)
+   RENDU SUR INDEX.HTML (CHRONIQUES & PLAYLISTS)
    ========================================================= */
 const articlesGrid = document.getElementById("articlesGrid");
 
@@ -334,34 +327,6 @@ function renderPlaylists() {
   `).join("");
 }
 
-function renderAgenda(city = "all") {
-  const list = document.getElementById("agendaList");
-  if (!list) return;
-  const filtered = city === "all"
-    ? agendaData
-    : agendaData.filter(item => item.city === city);
-
-  list.innerHTML = filtered.map(item => `
-    <div class="agenda-row">
-      <span class="agenda-date">${item.date}</span>
-      <div class="agenda-event">
-        <strong>${item.event}</strong>
-        <span>${item.city}</span>
-      </div>
-      <span class="agenda-venue">${item.venue}</span>
-      <span class="agenda-status">${item.status}</span>
-    </div>
-  `).join("");
-}
-
-document.querySelectorAll(".city-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".city-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderAgenda(btn.dataset.city);
-  });
-});
-
 /* =========================================================
    ONGLETS & SOUS-ONGLETS DE LA SECTION "À PROPOS"
    ========================================================= */
@@ -403,6 +368,31 @@ document.querySelectorAll(".subtab-btn").forEach(btn => {
     if (targetSub) targetSub.classList.add("active");
   });
 });
+
+/* =========================================================
+   FORMULAIRE NEWSLETTER
+   ========================================================= */
+const newsletterForm = document.getElementById("newsletterForm");
+const newsletterEmail = document.getElementById("newsletterEmail");
+const newsletterFeedback = document.getElementById("newsletterFeedback");
+
+if (newsletterForm && newsletterEmail && newsletterFeedback) {
+  newsletterForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = newsletterEmail.value.trim();
+    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!isValidEmail) {
+      newsletterFeedback.textContent = "Merci de saisir une adresse e-mail valide.";
+      newsletterEmail.focus();
+      return;
+    }
+
+    localStorage.setItem("sillon-newsletter-email", email);
+    newsletterFeedback.textContent = `Inscription enregistrée pour ${email}.`;
+    newsletterEmail.value = "";
+  });
+}
 
 /* =========================================================
    RENDU SUR CHRONIQUE.HTML (PAGE DÉDIÉE À UN ARTICLE)
@@ -452,30 +442,4 @@ function initSingleArticlePage() {
    ========================================================= */
 renderArticles();
 renderPlaylists();
-renderAgenda();
 initSingleArticlePage();
-
-/* =========================================================
-   FORMULAIRE NEWSLETTER
-   ========================================================= */
-const newsletterForm = document.getElementById("newsletterForm");
-const newsletterEmail = document.getElementById("newsletterEmail");
-const newsletterFeedback = document.getElementById("newsletterFeedback");
-
-if (newsletterForm && newsletterEmail && newsletterFeedback) {
-  newsletterForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = newsletterEmail.value.trim();
-    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-    if (!isValidEmail) {
-      newsletterFeedback.textContent = "Merci de saisir une adresse e-mail valide.";
-      newsletterEmail.focus();
-      return;
-    }
-
-    localStorage.setItem("sillon-newsletter-email", email);
-    newsletterFeedback.textContent = `Inscription enregistrée pour ${email}.`;
-    newsletterEmail.value = "";
-  });
-}
