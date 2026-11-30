@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SILLON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Grain analogique -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- En-tête éditorial -->
+  <header class="site-header">
+    <div class="header-left">
+      <a href="#" class="brand-logo">SILLON<span class="dot">.</span></a>
+      <span class="issue-tag">N° 014 — AUTOMNE/HIVER 2026</span>
+    </div>
+
+    <nav class="main-nav">
+      <a href="#chroniques" class="nav-link active">Chroniques</a>
+      <a href="#playlists" class="nav-link">Sélections</a>
+      <a href="#agenda" class="nav-link">Agenda Live</a>
+      <a href="#manifeste" class="nav-link">À propos</a>
+    </nav>
+
+    <div class="header-right">
+      <button id="themeToggle" class="theme-btn" aria-label="Basculer entre Mode Nuit et Mode Papier">
+        <span class="mode-indicator"></span>
+        <span id="themeLabel">MODE PAPIER</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Section Hero : Dossier à la une + Vinyle interactif -->
+  <section class="hero-grid">
+    <div class="hero-editorial">
+      <div class="kicker">
+        <span class="badge-live">DOSSIER CENTRAL</span>
+        <span>ESTHÉTIQUES SOUTERRAINES & SCÈNES INDÉPENDANTES</span>
+      </div>
+      <h1 class="hero-title">
+        L’architecture du silence : comment le <em>field recording</em> redessine la musique électronique européenne.
+      </h1>
+      <p class="hero-lead">
+        Des ports industriels de la Méditerranée aux friches ferroviaires de Berlin, une nouvelle génération d’artistes indépendants délaisse les synthétiseurs au profit des acoustiques brutes et des bandes magnétiques.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="openArticleModal(0)">
+          Lire l’essai complet <span>↗</span>
+        </button>
+        <button class="btn-secondary" id="heroPlayBtn">
+          <span class="play-icon" id="heroPlayIcon">▶</span>
+          <span id="heroPlayText">Écouter la capsule sonore (Ambient)</span>
+        </button>
+      </div>
+      <div class="hero-meta">
+        <span>PAR LOUIS VEDOVATI</span>
+        <span>•</span>
+        <span>LECTURE : 8 MIN</span>
+        <span>•</span>
+        <span>ARCHIVE SONORE N°089</span>
+      </div>
+    </div>
+
+    <!-- Objet Vinyle Interactif -->
+    <div class="hero-vinyl-stage">
+      <div class="vinyl-container" id="vinylContainer" title="Cliquer pour lancer ou arrêter le disque">
+        <!-- Le disque vinyle qui coulisse -->
+        <div class="vinyl-disc" id="vinylDisc">
+          <div class="vinyl-grooves"></div>
+          <div class="vinyl-label">
+            <span class="label-cat">SLN-014</span>
+            <span class="label-title">MÉDITERRANÉE<br>NOCTURNE</span>
+            <span class="label-rpm">33⅓ RPM</span>
+          </div>
+          <div class="vinyl-spindle"></div>
+        </div>
+
+        <!-- La pochette d'album -->
+        <div class="album-sleeve">
+          <div class="sleeve-art">
+            <svg viewBox="0 0 300 300" class="sleeve-svg">
+              <defs>
+                <radialGradient id="sunGrad" cx="50%" cy="45%" r="50%">
+                  <stop offset="0%" stop-color="#E84C2B" stop-opacity="0.95"/>
+                  <stop offset="55%" stop-color="#8C2310" stop-opacity="0.6"/>
+                  <stop offset="100%" stop-color="#111113" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="300" height="300" fill="#141416"/>
+              <circle cx="150" cy="140" r="110" fill="url(#sunGrad)"/>
+              <line x1="20" y1="140" x2="280" y2="140" stroke="#F4F1EA" stroke-width="0.6" stroke-opacity="0.4"/>
+              <line x1="150" y1="20" x2="150" y2="280" stroke="#F4F1EA" stroke-width="0.6" stroke-opacity="0.4"/>
+              <circle cx="150" cy="140" r="65" fill="none" stroke="#F4F1EA" stroke-width="0.8" stroke-dasharray="3 3"/>
+            </svg>
+            <div class="sleeve-typography">
+              <span class="sleeve-top">ÉDITION LIMITÉE — PRESSING 180G</span>
+              <div class="sleeve-bottom">
+                <p class="sleeve-artist">KLEIN / VEDOVATI</p>
+                <p class="sleeve-album">ÉTUDES POUR BÉTON & MER</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visualiseur de fréquences -->
+      <div class="visualizer-bar" id="visualizerBar">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="vinyl-caption">CLIQUEZ SUR LA POCHETTE POUR ACTIVER LE SYNTHÉTISEUR AMBIENT</p>
+    </div>
+  </section>
+
+  <!-- Section Chroniques & Critiques -->
+  <section id="chroniques" class="section-block">
+    <div class="section-header">
+      <div>
+        <span class="section-num">01 / CRITIQUE</span>
+        <h2 class="section-title">Chroniques & Sorties Indépendantes</h2>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">Tout <span class="count" id="count-all">6</span></button>
+        <button class="filter-btn" data-filter="ambient">Ambient <span class="count" id="count-ambient">2</span></button>
+        <button class="filter-btn" data-filter="post-punk">Post-Punk <span class="count" id="count-post-punk">2</span></button>
+        <button class="filter-btn" data-filter="jazz">Jazz Modal <span class="count" id="count-jazz">1</span></button>
+        <button class="filter-btn" data-filter="dub">Électronique / Dub <span class="count" id="count-dub">1</span></button>
+      </div>
+    </div>
+
+    <div class="articles-grid" id="articlesGrid">
+      <!-- Injecté dynamiquement par script.js -->
+    </div>
+  </section>
+
+  <!-- Section Sélections / Playlists -->
+  <section id="playlists" class="section-block">
+    <div class="section-header">
+      <div>
+        <span class="section-num">02 / ARCHIVES</span>
+        <h2 class="section-title">Bandes Magnétiques & Sélections</h2>
+      </div>
+      <span class="section-sub">MIXES CURATÉS PAR LA RÉDACTION</span>
+    </div>
+
+    <div class="playlists-grid" id="playlistsGrid">
+      <!-- Injecté dynamiquement par script.js -->
+    </div>
+  </section>
+
+  <!-- Section Agenda Concerts -->
+  <section id="agenda" class="section-block">
+    <div class="section-header">
+      <div>
+        <span class="section-num">03 / SCÈNES</span>
+        <h2 class="section-title">Agenda Live & Écoutes Collectives</h2>
+      </div>
+      <div class="city-filters" id="cityFilters">
+        <button class="city-btn active" data-city="all">Toutes les villes</button>
+        <button class="city-btn" data-city="Nice">Nice</button>
+        <button class="city-btn" data-city="Paris">Paris</button>
+        <button class="city-btn" data-city="Marseille">Marseille</button>
+      </div>
+    </div>
+
+    <div class="agenda-list" id="agendaList">
+      <!-- Injecté dynamiquement par script.js -->
+    </div>
+  </section>
+
+  <!-- Section Manifeste -->
+  <section id="manifeste" class="section-block manifeste-box">
+    <div class="manifeste-grid">
+      <div>
+        <span class="section-num">04 / LIGNE ÉDITORIALE</span>
+        <h2 class="section-title">Pourquoi SILLON ?</h2>
+      </div>
+      <div class="manifeste-text">
+        <p>
+          <strong>SILLON</strong> est un espace de critique musicale indépendant dédié aux formes sonores qui échappent aux algorithmes de recommandation. Nous défendons l’écoute lente, les labels artisanaux, les presses vinyles indépendantes et le dialogue entre musique, territoire et sciences humaines.
+        </p>
+        <p class="manifeste-sign">— Rédaction & curation : Louis Vedovati, Nice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pied de page -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">SILLON<span class="dot">.</span></div>
+      <p>REVUE INDÉPENDANTE DE CRITIQUE MUSICALE & ARCHIVES SONORES.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SILLON — TOUS DROITS RÉSERVÉS</span>
+      <div class="footer-links">
+        <a href="https://louisved7.github.io/louis-vedovati/">PORTFOLIO PRINCIPAL ↗</a>
+        <a href="#chroniques">HAUT DE PAGE ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lecteur Audio Persistant en bas d'écran -->
+  <div class="audio-dock" id="audioDock">
+    <div class="dock-track">
+      <div class="dock-disc" id="dockDisc"></div>
+      <div class="dock-info">
+        <span class="dock-label" id="dockCategory">SYNTHÈSE AMBIENT</span>
+        <strong class="dock-title" id="dockTitle">Méditerranée Nocturne — Klein / Vedovati</strong>
+      </div>
+    </div>
+
+    <div class="dock-controls">
+      <button class="dock-btn" id="prevTrackBtn" title="Piste précédente">⏮</button>
+      <button class="dock-btn play-main" id="dockPlayBtn" title="Lecture / Pause">▶</button>
+      <button class="dock-btn" id="nextTrackBtn" title="Piste suivante">⏭</button>
+    </div>
+
+    <div class="dock-progress-wrap">
+      <span class="time-code" id="currentTime">00:00</span>
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="time-code" id="totalTime">03:42</span>
+    </div>
+  </div>
+
+  <!-- Modale de lecture d'article -->
+  <div class="modal-backdrop" id="articleModal" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span class="modal-cat" id="modalCat">AMBIENT</span>
+        <button class="modal-close" id="closeModalBtn">FERMER [ESC]</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-cover" id="modalCover"></div>
+        <h2 class="modal-title" id="modalTitle">Titre de l'article</h2>
+        <p class="modal-subtitle" id="modalSubtitle">Sous-titre</p>
+        <div class="modal-meta" id="modalMeta"></div>
+        <div class="modal-content" id="modalContent"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modalPrevArticle">← Chronique précédente</button>
+        <button class="btn-primary" id="modalPlayArticle">▶ Écouter l'extrait associé</button>
+        <button class="btn-secondary" id="modalNextArticle">Chronique suivante →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
