@@ -1,14 +1,6 @@
-const RITES_META = {
-  title: "Rites",
-  artist: "Electric Circus",
-  label: "Killer Groove Records",
-  year: 2026,
-  readingTime: "4 MIN",
-  addedDate: "19 DÉCEMBRE 2026",
-  youtubeUrl: "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=lXFDBxASHCju_qRn"
-};
+const RITES_YOUTUBE_URL =
+  "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=lXFDBxASHCju_qRn";
 
-// Thème Jour / Nuit
 const themeToggle = document.getElementById("themeToggle");
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
@@ -18,7 +10,6 @@ if (themeToggle) {
   });
 }
 
-// Filtres chroniques (sans Post-Punk)
 const filterButtons = document.querySelectorAll(".filters button");
 const ritesCard = document.getElementById("chronicleRites");
 filterButtons.forEach((btn) => {
@@ -33,7 +24,6 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// Onglets À propos
 const aboutPanel = document.getElementById("aboutPanel");
 document.querySelectorAll(".tabs button").forEach((tab) => {
   tab.addEventListener("click", () => {
@@ -41,12 +31,11 @@ document.querySelectorAll(".tabs button").forEach((tab) => {
     tab.classList.add("is-active");
     if (!aboutPanel) return;
     aboutPanel.innerHTML = tab.dataset.tab === "manifesto"
-      ? `<p><strong>SILLON</strong> défend une critique musicale lente, attentive aux contextes géographiques, aux pressages indépendants et aux frictions entre archives et création contemporaine.</p><p class="about-muted">Chaque chronique s'accompagne d'une proposition d'écoute synthétique pour penser la texture, l'espace et la durée.</p>`
+      ? `<p><strong>SILLON</strong> défend une critique musicale lente, attentive aux contextes géographiques, aux pressages indépendants et aux frictions entre archives et création contemporaine.</p><p class="about-muted">Chaque chronique s'accompagne d'une proposition d'écoute synthétique pour penser la texture, l'espace et la durée plutôt que la simple consommation.</p>`
       : `<p>Projet éditorial et de recherche sonore animé par <strong>Louis Vedovati</strong>, entre archives vinyles, field recording et écriture critique.</p>`;
   });
 });
 
-// Modale Rites (sans bloquer le bouton Play YouTube)
 const dialog = document.getElementById("ritesDialog");
 const openDialog = () => dialog?.showModal();
 document.getElementById("vinylRig")?.addEventListener("click", openDialog);
@@ -59,18 +48,16 @@ document.getElementById("closeDialog")?.addEventListener("click", () => dialog?.
 
 const playBtn = document.getElementById("ritesYoutubePlay");
 if (playBtn) {
-  playBtn.href = RITES_META.youtubeUrl;
+  playBtn.href = RITES_YOUTUBE_URL;
   playBtn.addEventListener("click", (e) => e.stopPropagation());
 }
 
-// Newsletter locale
 document.getElementById("newsletterForm")?.addEventListener("submit", (e) => {
   e.preventDefault();
   alert("Inscription enregistrée localement pour cette maquette.");
   e.target.reset();
 });
 
-// Visualiseur analogique canvas réactif
 const stage = document.getElementById("waveStage");
 const canvas = document.getElementById("waveCanvas");
 let isPlaying = false;
@@ -94,9 +81,7 @@ if (stage && canvas) {
     const r = stage.getBoundingClientRect();
     pointer = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, active: true };
   });
-  stage.addEventListener("pointerleave", () => {
-    pointer.active = false;
-  });
+  stage.addEventListener("pointerleave", () => { pointer.active = false; });
 
   function draw() {
     const w = stage.clientWidth;
@@ -141,7 +126,6 @@ if (stage && canvas) {
   draw();
 }
 
-// Nappe sonore Web Audio optionnelle
 let audioCtx = null;
 const synthBtn = document.getElementById("synthToggle");
 if (synthBtn) {
