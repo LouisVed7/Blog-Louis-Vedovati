@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SILLON — Blog Musical</title>
+  <title>SILLON — Revue &amp; archives sonores</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,15 +22,13 @@
         </svg>
         <span class="brand-text">SILLON<span class="dot">.</span></span>
       </a>
-      <span class="issue-tag">REVUE INDÉPENDANTE — VOL. 04</span>
+      <span class="issue-tag">REVUE INDÉPENDANTE</span>
     </div>
 
     <nav class="main-nav" aria-label="Navigation principale">
       <a href="#chroniques" class="nav-link active">Chroniques</a>
       <a href="#playlists" class="nav-link">Sélections</a>
-      <a href="#carte-sonore" class="nav-link">Carte sonore</a>
       <a href="#a-propos" class="nav-link">À propos</a>
-      <a href="autoportrait.html" class="nav-link">Autoportrait</a>
     </nav>
 
     <button id="themeToggle" class="theme-btn" type="button" aria-label="Changer de thème">
@@ -131,41 +129,12 @@
       <div id="playlistsGrid" class="playlists-grid"></div>
     </section>
 
-    <section id="carte-sonore" class="section-block">
-      <div class="section-header">
-        <div>
-          <span class="section-num">02B / CARTE SONORE</span>
-          <h2 class="section-title">Territoires à l’écoute</h2>
-        </div>
-        <span class="section-sub">CLIQUEZ SUR UN REPÈRE POUR CHANGER LA NAPPE</span>
-      </div>
-
-      <div class="soundmap-box">
-        <div class="soundmap-stations" role="tablist" aria-label="Lieux d'écoute">
-          <button class="station-btn active" data-station="0" type="button">Nice — Littoral</button>
-          <button class="station-btn" data-station="2" type="button">Évreux / Gênes — Mémoires</button>
-          <button class="station-btn" data-station="3" type="button">Côte — Sub-Littoral</button>
-          <button class="station-btn" data-station="4" type="button">Archives — 1984</button>
-        </div>
-
-        <div class="soundmap-panel" id="soundmapPanel">
-          <p class="soundmap-meta" id="soundmapMeta">FRÉQUENCES ACTIVES • AMBIENT &amp; FIELD RECORDING</p>
-          <h3 class="soundmap-title" id="soundmapTitle">Études pour Béton &amp; Mer</h3>
-          <p class="soundmap-desc" id="soundmapDesc">
-            Enregistrements de terrain sur le littoral et nappes analogiques.
-          </p>
-          <button class="btn-secondary" id="soundmapPlayBtn" type="button">▶ Lancer cette écoute</button>
-        </div>
-      </div>
-    </section>
-
     <section id="a-propos" class="section-block">
       <div class="section-header">
         <div>
           <span class="section-num">03 / À PROPOS</span>
           <h2 class="section-title">Manifeste &amp; autoportrait</h2>
         </div>
-        <span class="section-sub">RECHERCHE, ARCHITECTURE &amp; ÉCRITURE</span>
       </div>
 
       <div class="main-about-tabs">
@@ -325,7 +294,7 @@
         <ul class="footer-list">
           <li><a href="#chroniques" class="footer-link-item">Chroniques <span class="arrow">↗</span></a></li>
           <li><a href="#playlists" class="footer-link-item">Sélections <span class="arrow">↗</span></a></li>
-          <li><a href="autoportrait.html" class="footer-link-item">Autoportrait <span class="arrow">↗</span></a></li>
+          <li><a href="#a-propos" class="footer-link-item">À propos <span class="arrow">↗</span></a></li>
         </ul>
       </div>
 
@@ -334,6 +303,14 @@
         <ul class="footer-list">
           <li><a href="mentions-legales.html" class="footer-link-item">Mentions légales <span class="arrow">↗</span></a></li>
           <li><a href="politique-confidentialite.html" class="footer-link-item">Confidentialité <span class="arrow">↗</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="footer-heading">RÉSEAUX</span>
+        <ul class="footer-list">
+          <li><a href="https://www.instagram.com/TON_COMPTE/" target="_blank" rel="noopener noreferrer" class="footer-link-item">Instagram <span class="arrow">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/TON_PROFIL/" target="_blank" rel="noopener noreferrer" class="footer-link-item">LinkedIn <span class="arrow">↗</span></a></li>
         </ul>
       </div>
     </div>
@@ -371,7 +348,6 @@
     </div>
   </aside>
 
-  <div id="sillonCursor" class="sillon-cursor" aria-hidden="true"></div>
   <script src="script.js"></script>
 </body>
 </html>
