@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SILLON — Le blog des musiques indépendantes</title>
+  <title>SILLON</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body id="top">
@@ -56,7 +56,7 @@
             <div class="vinyl-disc" aria-hidden="true"></div>
             <img
               class="vinyl-sleeve"
-              src="assets/rites-cover.jpg"
+              src="REPLACE_CIRCUS_COVER"
               alt="Pochette de Rites — Electric Circus"
             />
           </div>
@@ -79,16 +79,9 @@
         <div class="chronicle-banner" id="ritesBannerTrigger">
           <span class="chronicle-badge">Jazz &amp; Funk</span>
 
-          <div class="chronicle-banner-copy">
-            <p class="artist">Electric Circus</p>
-            <h3>Rites</h3>
-            <p>Nouvel album · 27.11.2026</p>
-            <p>Killer Groove Records</p>
-          </div>
-
           <img
-            class="chronicle-banner-cover"
-            src="assets/bandeau_rites_860x412@2x.jpg"
+            class="chronicle-banner-full"
+            src="images/bandeau_electric_circus_rites_v2.jpg"
             alt="Bandeau Rites — Electric Circus"
           />
 
@@ -104,6 +97,7 @@
 
         <div class="chronicle-body">
           <p class="chronicle-meta">Electric Circus · Killer Groove Records (2026)</p>
+          <h3 class="chronicle-title">Rites</h3>
           <p class="chronicle-summary">
             Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.
           </p>
@@ -121,7 +115,7 @@
         <span class="vinyl-caption">1 Album, 1 musique</span>
       </div>
       <div class="selection-card">
-        <img src="assets/bandeau_electric_circus_rites_v2.jpg" alt="Butter Chicken — Rites" />
+        <img src="images.circus.jpg" alt="Butter Chicken — Rites" />
         <div class="chronicle-meta">Album Rites · Durée 03:45</div>
         <h3 class="selection-title">Butter Chicken</h3>
         <p class="selection-desc">Electric Circus — morceau favori extrait de Rites.</p>
@@ -237,6 +231,27 @@
       <button type="button" class="btn btn-secondary" id="closeDialog">Fermer</button>
     </div>
   </dialog>
+
+  <template id="teamTabTemplate">
+    <div class="subtabs" role="tablist">
+      <button type="button" class="is-active" data-subtab="presentation">Présentation</button>
+      <button type="button" data-subtab="pro">Parcours pro</button>
+      <button type="button" data-subtab="academic">Parcours académique</button>
+      <button type="button" data-subtab="hobbies">Hobbies</button>
+    </div>
+    <div class="about-profile" id="aboutSubpanel">
+      <img src="images/louis.jpeg" alt="Portrait de Louis Vedovati" />
+      <div>
+        <h3>Louis Vedovati</h3>
+        <p class="about-role" id="aboutRole">Chercheur en médias, écriture musicale &amp; aménagements d'usage.</p>
+        <p id="aboutText">
+          À la croisée des sciences de l'information, de la culture indépendante et de l'observation des territoires,
+          je conçois SILLON comme un carnet de travail ouvert.
+        </p>
+        <a href="#chroniques" class="btn btn-primary">Pour en savoir plus →</a>
+      </div>
+    </div>
+  </template>
 
   <script src="script.js"></script>
 </body>
