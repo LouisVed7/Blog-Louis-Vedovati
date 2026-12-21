@@ -440,7 +440,7 @@ function initSingleArticlePage() {
 }
 
 /* =========================================================
-   INTERACTIONS : 3D, CURSEUR, SCROLL & CARTE SONORE
+   INTERACTIONS : 3D, SCROLL & NAVIGATION
    ========================================================= */
 document.addEventListener("mousemove", (e) => {
   const cover = e.target.closest(".card-cover");
@@ -458,25 +458,6 @@ document.addEventListener("mouseout", (e) => {
   if (cover) cover.style.transform = "perspective(700px) rotateY(0deg) rotateX(0deg) scale(1)";
 });
 
-const cursorEl = document.getElementById("sillonCursor");
-
-if (cursorEl) {
-  document.addEventListener("mousemove", (e) => {
-    cursorEl.style.left = `${e.clientX}px`;
-    cursorEl.style.top = `${e.clientY}px`;
-
-    if (e.target.closest("#vinylContainer")) {
-      cursorEl.textContent = isPlaying ? "PAUSE" : "ÉCOUTER";
-      cursorEl.classList.add("visible");
-    } else if (e.target.closest(".article-card")) {
-      cursorEl.textContent = "LIRE →";
-      cursorEl.classList.add("visible");
-    } else {
-      cursorEl.classList.remove("visible");
-    }
-  });
-}
-
 const readProgress = document.getElementById("readProgress");
 if (readProgress) {
   window.addEventListener("scroll", () => {
@@ -487,44 +468,16 @@ if (readProgress) {
   });
 }
 
-const stationButtons = document.querySelectorAll(".station-btn");
-const soundmapMeta = document.getElementById("soundmapMeta");
-const soundmapTitle = document.getElementById("soundmapTitle");
-const soundmapDesc = document.getElementById("soundmapDesc");
-const soundmapPlayBtn = document.getElementById("soundmapPlayBtn");
-
-let selectedStationIndex = 0;
-
-function updateSoundmapPanel(index) {
-  const article = articlesData[index];
-  if (!article) return;
-  selectedStationIndex = index;
-
-  if (soundmapMeta) {
-    soundmapMeta.textContent = `${article.categoryLabel} • ${article.artist} (${article.year})`;
-  }
-  if (soundmapTitle) soundmapTitle.textContent = article.title;
-  if (soundmapDesc) soundmapDesc.textContent = article.subtitle;
-}
-
-stationButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    stationButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    const idx = parseInt(btn.dataset.station, 10);
-    updateSoundmapPanel(idx);
-    playTrack(idx);
+const navLinks = document.querySelectorAll(".main-nav .nav-link");
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    const href = link.getAttribute("href") || "";
+    if (href.startsWith("#")) {
+      navLinks.forEach((l) => l.classList.remove("active"));
+      link.classList.add("active");
+    }
   });
 });
-
-if (soundmapPlayBtn) {
-  soundmapPlayBtn.addEventListener("click", () => {
-    playTrack(selectedStationIndex);
-  });
-}
-
-updateSoundmapPanel(0);
 
 /* =========================================================
    INITIALISATION
