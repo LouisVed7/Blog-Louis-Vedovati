@@ -4,97 +4,13 @@
 const YOUTUBE_RITES_PLAYLIST =
   "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=oft8Pw0M7p_fmc2z";
 
+const BANDCAMP_RITES_URL = "https://electriccircus3.bandcamp.com/album/rites";
+
 const articlesData = [
   {
-    id: 0,
-    category: "ambient",
-    categoryLabel: "AMBIENT & FIELD RECORDING",
-    artist: "KLEIN / VEDOVATI",
-    title: "Études pour Béton & Mer",
-    subtitle: "Enregistrements de terrain sur le littoral et nappes analogiques.",
-    label: "AUTO-ÉDITION / SILLON",
-    year: "2026",
-    readTime: "8 MIN",
-    freq: [110, 164.81, 220, 329.63],
-    gradient: "linear-gradient(135deg, #1b1d24 0%, #8c2310 55%, #e84c2b 100%)",
-    content: [
-      "Enregistrer la côte la nuit demande d'accepter l'imperfection du vent, le clapotis contre les rochers et le bourdonnement lointain des moteurs. Plutôt que de lisser ces bruits, ce projet en fait le socle même de la composition.",
-      "À l'aide d'un micro de terrain et d'un synthétiseur analogique, chaque pièce met en relation un lieu précis et une texture harmonique lente.",
-      "L'écoute devient alors une façon d'habiter autrement l'espace urbain et maritime, en prêtant attention à ce qui passe d'ordinaire inaperçu."
-    ]
-  },
-  {
-    id: 1,
-    category: "post-punk",
-    categoryLabel: "POST-PUNK & COLDWAVE",
-    artist: "BÉTON BRUT",
-    title: "Lignes de Fuite",
-    subtitle: "Boîtes à rythmes sèches et textes parlés au ras du réel.",
-    label: "DISQUES DU SOUS-SOL",
-    year: "2026",
-    readTime: "5 MIN",
-    freq: [98, 146.83, 196, 293.66],
-    gradient: "linear-gradient(135deg, #111113 0%, #3a3a40 60%, #7d7970 100%)",
-    content: [
-      "Une nouvelle vague de projets indépendants revendique une esthétique post-punk directe, sans fioritures, portée par des lignes de basse tendues et une parole poétique.",
-      "L'album capte les tensions de la vie étudiante et urbaine, tout en affirmant l'importance des espaces culturels accessibles et indépendants."
-    ]
-  },
-  {
-    id: 2,
-    category: "jazz",
-    categoryLabel: "JAZZ MODAL & SPIRITUEL",
-    artist: "QUARTET HORIZON",
-    title: "Mémoires d'Évreux à Gênes",
-    subtitle: "Contrebasse, cuivres et improvisations ouvertes.",
-    label: "ARCHIVE LIBRE",
-    year: "2025",
-    readTime: "6 MIN",
-    freq: [130.81, 196, 246.94, 329.63],
-    gradient: "linear-gradient(135deg, #1f2421 0%, #3c5a47 55%, #b89f6d 100%)",
-    content: [
-      "Enregistré dans une salle à l'acoustique vivante, ce disque laisse respirer chaque silence entre deux phrases musicales.",
-      "Entre filiation jazz modal et échos méditerranéens, l'ensemble privilégie l'écoute collective plutôt que la virtuosité."
-    ]
-  },
-  {
-    id: 3,
-    category: "dub",
-    categoryLabel: "ÉLECTRONIQUE & DUB",
-    artist: "SUB-LITTORAL",
-    title: "Basses Fréquences",
-    subtitle: "Réverbérations analogiques et basses profondes.",
-    label: "KILOHERTZ RECORDS",
-    year: "2026",
-    readTime: "4 MIN",
-    freq: [82.41, 123.47, 164.81, 246.94],
-    gradient: "linear-gradient(135deg, #0d1321 0%, #1d2d44 55%, #e84c2b 100%)",
-    content: [
-      "Le dub offre une leçon durable sur la profondeur de champ : ce qui compte n'est pas seulement la note jouée, mais la façon dont elle résonne dans l'espace.",
-      "Sub-Littoral transpose cette approche à l'électronique contemporaine avec un sens aigu des timbres graves."
-    ]
-  },
-  {
-    id: 4,
-    category: "ambient",
-    categoryLabel: "AMBIENT & ARCHIVES",
-    artist: "CLARA VANCE",
-    title: "Bandes Magnétiques 1984",
-    subtitle: "Boucles de cassettes et chaleur de bande.",
-    label: "ARCHIVES SONORES",
-    year: "2025",
-    readTime: "7 MIN",
-    freq: [146.83, 220, 261.63, 392],
-    gradient: "linear-gradient(135deg, #2b2118 0%, #6f4e37 55%, #d9b99b 100%)",
-    content: [
-      "Les enregistrements sur bande gardent la trace physique du temps et de la manipulation manuelle.",
-      "Ces pièces retrouvées rappellent la richesse des expérimentations réalisées hors des studios commerciaux."
-    ]
-  },
-  {
     id: 5,
-    category: "dub",
-    categoryLabel: "JAZZ-FUNK & AFROBEAT",
+    categories: ["jazz", "funk"],
+    categoryLabel: "JAZZ & FUNK",
     artist: "ELECTRIC CIRCUS",
     title: "Rites",
     subtitle: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
@@ -102,13 +18,15 @@ const articlesData = [
     year: "2026",
     readTime: "4 MIN",
     freq: [98, 146.83, 196, 261.63],
+    coverImage: "images/circus.jpg",
+    bannerImage: "images/bandeau_electric_circus_rites_v2.jpg",
     gradient: "linear-gradient(135deg, #161418 0%, #7a2819 55%, #d99b26 100%)",
     youtubeUrl: YOUTUBE_RITES_PLAYLIST,
     content: [
       "Avec Rites, le quintet turinois Electric Circus livre une sortie de fin d'année qui tombe exactement dans l'axe de SILLON : un disque indépendant, pensé comme une traversée instrumentale plutôt que comme une suite de singles calibrés.",
       "Publié le 27 novembre 2026 chez Killer Groove Records, ce deuxième album prolonge l'histoire du groupe — déjà marquée par Canicola (2018) et des explorations liées aux musiques d'Afrique de l'Ouest — en assumant pleinement une écriture cinématographique.",
       "De Smasher à High Fever ou Ogres, la tension repose sur l'équilibre entre la matière brute et le cadre : claviers tournoyants, pulsations jazz-funk seventies, afrobeat et échos dub qui creusent la profondeur de champ.",
-      "Sur Peter comme sur le final avec Azazel, Rites mise sur la circulation entre textures organiques et synthés vintage, offrant une écoute continue qui tient autant du disque de salon que de la bande originale imaginaire."
+      `Sur Peter comme sur le final avec Azazel, Rites mise sur la circulation entre textures organiques et synthés vintage, offrant une écoute continue qui tient autant du disque de salon que de la bande originale imaginaire. L'album est disponible sur <a href="${BANDCAMP_RITES_URL}" target="_blank" rel="noopener noreferrer">Bandcamp</a>.`
     ]
   }
 ];
@@ -154,7 +72,7 @@ if (themeToggle) {
 let audioCtx = null;
 let activeOscillators = [];
 let isPlaying = false;
-let currentTrackIndex = 5;
+let currentTrackIndex = 0;
 
 const visualizerBar = document.getElementById("visualizerBar");
 const heroPlayBtn = document.getElementById("heroPlayBtn");
@@ -198,8 +116,9 @@ function stopAmbientSynth() {
 }
 
 function playTrack(index) {
-  currentTrackIndex = index;
-  const track = articlesData[index];
+  const foundIdx = articlesData.findIndex(a => a.id === index);
+  currentTrackIndex = foundIdx >= 0 ? foundIdx : 0;
+  const track = articlesData[currentTrackIndex];
   if (!track) return;
   isPlaying = true;
 
@@ -218,27 +137,71 @@ function togglePlay() {
     if (heroPlayIcon) heroPlayIcon.textContent = "▶";
     if (heroPlayText) heroPlayText.textContent = "Écouter la nappe sonore";
   } else {
-    playTrack(currentTrackIndex);
+    playTrack(articlesData[currentTrackIndex]?.id ?? 5);
   }
 }
 
 if (heroPlayBtn) heroPlayBtn.addEventListener("click", togglePlay);
 
 /* =========================================================
-   RENDU SUR INDEX.HTML (CHRONIQUES VIDES & FAVORIS D'ALBUMS)
+   RENDU SUR INDEX.HTML (CHRONIQUES & FAVORIS D'ALBUMS)
    ========================================================= */
 const articlesGrid = document.getElementById("articlesGrid");
+let activeFilter = "all";
 
-function renderArticles() {
+function articleMatchesFilter(article, filter) {
+  if (filter === "all") return true;
+  const cats = Array.isArray(article.categories) ? article.categories : [article.category];
+  return cats.includes(filter);
+}
+
+function updateFilterCounts() {
+  const labels = {
+    all: "Tout",
+    "post-punk": "Post-Punk",
+    jazz: "Jazz",
+    funk: "Funk"
+  };
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    const filter = btn.dataset.filter;
+    const count = articlesData.filter(a => articleMatchesFilter(a, filter)).length;
+    if (labels[filter]) {
+      btn.textContent = `${labels[filter]} (${count})`;
+    }
+  });
+}
+
+function renderArticles(filter = activeFilter) {
+  activeFilter = filter;
+  updateFilterCounts();
   if (!articlesGrid) return;
-  articlesGrid.innerHTML = "";
+
+  const filtered = articlesData.filter(a => articleMatchesFilter(a, filter));
+  articlesGrid.innerHTML = filtered.map(article => `
+    <article class="article-card">
+      <div class="card-cover" style="background: ${article.gradient};">
+        <span class="card-badge">${article.categoryLabel}</span>
+        <button class="card-play-overlay" type="button" aria-label="Écouter la nappe de ${article.title}" onclick="playTrack(${article.id})">▶</button>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">${article.artist} • ${article.label} (${article.year})</div>
+        <h3 class="card-title">${article.title}</h3>
+        <p class="card-excerpt">${article.subtitle}</p>
+        <div class="card-footer">
+          <span>LECTURE : ${article.readTime}</span>
+          <a href="chronique.html?id=${article.id}" class="read-page-link">Lire la page →</a>
+        </div>
+      </div>
+    </article>
+  `).join("");
 }
 
 document.querySelectorAll(".filter-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    renderArticles();
+    renderArticles(btn.dataset.filter);
   });
 });
 
@@ -333,10 +296,11 @@ function initSingleArticlePage() {
   if (!titleEl) return;
 
   const params = new URLSearchParams(window.location.search);
-  let id = parseInt(params.get("id"), 10);
-  if (isNaN(id) || id < 0 || id >= articlesData.length) id = 5;
+  const requestedId = parseInt(params.get("id"), 10);
+  let idx = articlesData.findIndex(a => a.id === requestedId);
+  if (idx < 0) idx = 0;
 
-  const article = articlesData[id];
+  const article = articlesData[idx];
   document.title = `${article.title} — SILLON`;
 
   document.getElementById("singleCat").textContent = article.categoryLabel;
@@ -344,22 +308,33 @@ function initSingleArticlePage() {
   document.getElementById("singleSubtitle").textContent = article.subtitle;
   document.getElementById("singleMeta").textContent =
     `LABEL : ${article.label} • ANNÉE : ${article.year} • LECTURE : ${article.readTime}`;
-  document.getElementById("singleCover").style.background = article.gradient;
+
+  const coverEl = document.getElementById("singleCover");
+  if (coverEl) {
+    if (article.bannerImage) {
+      coverEl.style.background = "none";
+      coverEl.innerHTML = `<img src="${article.bannerImage}" alt="Bandeau de ${article.title} par ${article.artist}" class="single-cover-img">`;
+    } else {
+      coverEl.innerHTML = "";
+      coverEl.style.background = article.gradient;
+    }
+  }
+
   document.getElementById("singleBody").innerHTML =
     article.content.map(p => `<p>${p}</p>`).join("");
 
-  const prevId = (id - 1 + articlesData.length) % articlesData.length;
-  const nextId = (id + 1) % articlesData.length;
+  const prevIdx = (idx - 1 + articlesData.length) % articlesData.length;
+  const nextIdx = (idx + 1) % articlesData.length;
 
   const prevLink = document.getElementById("prevArticleLink");
   const nextLink = document.getElementById("nextArticleLink");
   if (prevLink) {
-    prevLink.href = `chronique.html?id=${prevId}`;
-    prevLink.textContent = `← ${articlesData[prevId].title}`;
+    prevLink.href = `chronique.html?id=${articlesData[prevIdx].id}`;
+    prevLink.textContent = `← ${articlesData[prevIdx].title}`;
   }
   if (nextLink) {
-    nextLink.href = `chronique.html?id=${nextId}`;
-    nextLink.textContent = `${articlesData[nextId].title} →`;
+    nextLink.href = `chronique.html?id=${articlesData[nextIdx].id}`;
+    nextLink.textContent = `${articlesData[nextIdx].title} →`;
   }
 
   const singlePlayLink = document.getElementById("singlePlayLink");
@@ -372,7 +347,7 @@ function initSingleArticlePage() {
       singlePlayLink.href = "#";
       singlePlayLink.onclick = (e) => {
         e.preventDefault();
-        playTrack(id);
+        playTrack(article.id);
       };
     }
   }
