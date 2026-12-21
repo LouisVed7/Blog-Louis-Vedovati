@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SILLON — Revue &amp; archives sonores</title>
+  <title>SILLON — Le blog des musiques indépendantes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
         </svg>
         <span class="brand-text">SILLON<span class="dot">.</span></span>
       </a>
-      <span class="issue-tag">REVUE INDÉPENDANTE</span>
+      <span class="issue-tag">LE BLOG DES MUSIQUES INDÉPENDANTES</span>
     </div>
 
     <nav class="main-nav" aria-label="Navigation principale">
@@ -69,13 +69,6 @@
           </div>
           <div class="album-sleeve">
             <img src="images/circus.jpg" alt="Pochette de l'album Rites par Electric Circus" class="sleeve-art">
-            <div class="sleeve-typography">
-              <span class="sleeve-top">DERNIÈRE CHRONIQUE // 05</span>
-              <div>
-                <div class="sleeve-artist">ELECTRIC CIRCUS</div>
-                <div class="sleeve-album">Rites</div>
-              </div>
-            </div>
           </div>
         </a>
 
@@ -92,14 +85,13 @@
       <div class="section-header">
         <div>
           <span class="section-num">01 / CHRONIQUES</span>
-          <h2 class="section-title">Dernières écoutes</h2>
         </div>
         <div class="filter-bar" role="group" aria-label="Filtrer les chroniques">
-          <button class="filter-btn active" data-filter="all" type="button">Tout (6)</button>
-          <button class="filter-btn" data-filter="ambient" type="button">Ambient (2)</button>
-          <button class="filter-btn" data-filter="post-punk" type="button">Post-Punk (1)</button>
-          <button class="filter-btn" data-filter="jazz" type="button">Jazz Modal (1)</button>
-          <button class="filter-btn" data-filter="dub" type="button">Électro / Dub (2)</button>
+          <button class="filter-btn active" data-filter="all" type="button">Tout (0)</button>
+          <button class="filter-btn" data-filter="ambient" type="button">Ambient (0)</button>
+          <button class="filter-btn" data-filter="post-punk" type="button">Post-Punk (0)</button>
+          <button class="filter-btn" data-filter="jazz" type="button">Jazz Modal (0)</button>
+          <button class="filter-btn" data-filter="dub" type="button">Électro / Dub (0)</button>
         </div>
       </div>
 
@@ -110,9 +102,8 @@
       <div class="section-header">
         <div>
           <span class="section-num">02 / SÉLECTIONS</span>
-          <h2 class="section-title">Favoris d’albums</h2>
         </div>
-        <span class="section-sub">MORCEAUX CHOISIS</span>
+        <span class="section-sub">1 Album, 1 musique</span>
       </div>
 
       <div id="playlistsGrid" class="playlists-grid"></div>
@@ -122,7 +113,6 @@
       <div class="section-header">
         <div>
           <span class="section-num">03 / À PROPOS</span>
-          <h2 class="section-title">Manifeste &amp; autoportrait</h2>
         </div>
       </div>
 
@@ -257,7 +247,7 @@
           <span class="brand-text">SILLON<span class="dot">.</span></span>
         </a>
         <p class="footer-tagline">
-          Revue &amp; archives sonores indépendantes animées par Louis Vedovati.
+          Le blog des musiques indépendantes animées par Louis Vedovati.
         </p>
       </div>
 
@@ -295,30 +285,6 @@
       </div>
     </div>
   </footer>
-
-  <aside class="audio-dock" aria-label="Lecteur audio persistant">
-    <div class="dock-track">
-      <div id="dockDisc" class="dock-disc"></div>
-      <div class="dock-info">
-        <span id="dockCategory" class="dock-label">JAZZ-FUNK &amp; AFROBEAT</span>
-        <span id="dockTitle" class="dock-title">Rites — ELECTRIC CIRCUS</span>
-      </div>
-    </div>
-
-    <div class="dock-controls">
-      <button id="prevTrackBtn" class="dock-btn" type="button" aria-label="Piste précédente">⏮</button>
-      <button id="dockPlayBtn" class="dock-btn play-main" type="button" aria-label="Lecture ou pause">▶</button>
-      <button id="nextTrackBtn" class="dock-btn" type="button" aria-label="Piste suivante">⏭</button>
-    </div>
-
-    <div class="dock-progress-wrap">
-      <span id="currentTime" class="time-code">00:00</span>
-      <div id="progressBar" class="progress-bar" role="slider" aria-label="Position de lecture">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
-      <span class="time-code">03:42</span>
-    </div>
-  </aside>
 
   <script src="script.js"></script>
 </body>
