@@ -27,9 +27,7 @@ html[data-theme="dark"] {
   --ink-btn-text: #131211;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 html, body {
   margin: 0;
@@ -42,16 +40,13 @@ html, body {
   scroll-behavior: smooth;
 }
 
-a {
-  color: inherit;
-}
+a { color: inherit; }
 
 .container {
   width: min(1160px, calc(100% - 2.5rem));
   margin: 0 auto;
 }
 
-/* Header sticky */
 .site-header {
   position: sticky;
   top: 0;
@@ -87,8 +82,7 @@ a {
   height: 24px;
   border-radius: 999px;
   border: 1.5px solid var(--text);
-  background:
-    radial-gradient(circle at center, var(--accent) 0 22%, transparent 23% 48%, var(--border) 49% 52%, transparent 53%);
+  background: radial-gradient(circle at center, var(--accent) 0 22%, transparent 23% 48%, var(--border) 49% 52%, transparent 53%);
 }
 
 .site-nav {
@@ -107,9 +101,7 @@ a {
   color: var(--muted);
 }
 
-.site-nav a:hover {
-  color: var(--accent);
-}
+.site-nav a:hover { color: var(--accent); }
 
 .theme-toggle {
   appearance: none;
@@ -135,7 +127,6 @@ a {
   background: var(--accent);
 }
 
-/* Bandeau visualiseur analogique pleine largeur (sans labels) */
 .sillon-wave-intro {
   position: relative;
   width: 100%;
@@ -177,10 +168,8 @@ a {
   color: var(--text);
   user-select: none;
   padding: 0 1.25rem;
-  text-shadow: 0 1px 24px color-mix(in srgb, var(--bg) 65%, transparent);
 }
 
-/* Hero 2 colonnes */
 .hero {
   border-bottom: 1px solid var(--border);
   padding: 4rem 0;
@@ -219,10 +208,7 @@ a {
   font-weight: 500;
 }
 
-.hero h1 em {
-  color: var(--accent);
-  font-style: italic;
-}
+.hero h1 em { color: var(--accent); font-style: italic; }
 
 .hero-lead {
   margin: 0 0 2rem;
@@ -231,11 +217,7 @@ a {
   max-width: 52ch;
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
 
 .btn {
   appearance: none;
@@ -258,18 +240,9 @@ a {
   border-color: var(--ink-btn);
 }
 
-.btn-secondary {
-  background: transparent;
-  color: var(--text);
-}
+.btn-secondary { background: transparent; color: var(--text); }
 
-/* Pochette + vinyle coulissant/tournant */
-.vinyl-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
-}
+.vinyl-stage { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
 
 .vinyl-rig {
   position: relative;
@@ -282,17 +255,14 @@ a {
   position: absolute;
   inset: 6%;
   border-radius: 999px;
-  background:
-    radial-gradient(circle at center, var(--accent) 0 15%, #161514 16% 100%);
+  background: radial-gradient(circle at center, var(--accent) 0 15%, #161514 16% 100%);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
   transform: translateX(0) rotate(0deg);
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .vinyl-rig:hover .vinyl-disc,
-.vinyl-rig.is-open .vinyl-disc {
-  transform: translateX(24%) rotate(220deg);
-}
+.vinyl-rig.is-open .vinyl-disc { transform: translateX(24%) rotate(220deg); }
 
 .vinyl-sleeve {
   position: relative;
@@ -311,11 +281,7 @@ a {
   color: var(--muted);
 }
 
-/* Sections */
-.section {
-  padding: 4rem 0;
-  border-bottom: 1px solid var(--border);
-}
+.section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
 
 .section-head {
   display: flex;
@@ -334,11 +300,7 @@ a {
   color: var(--accent);
 }
 
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 .filters button {
   appearance: none;
@@ -351,12 +313,8 @@ a {
   cursor: pointer;
 }
 
-.filters button.is-active {
-  border-color: var(--accent);
-  color: var(--accent);
-}
+.filters button.is-active { border-color: var(--accent); color: var(--accent); }
 
-/* Carte + bandeau chronique Rites */
 .chronicle-card {
   max-width: 780px;
   background: var(--surface);
@@ -440,9 +398,7 @@ a {
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
 }
 
-.chronicle-body {
-  padding: 1.5rem 1.75rem 1.6rem;
-}
+.chronicle-body { padding: 1.5rem 1.75rem 1.6rem; }
 
 .chronicle-meta {
   margin: 0 0 0.5rem;
@@ -473,13 +429,8 @@ a {
   text-transform: uppercase;
 }
 
-.read-link {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 600;
-}
+.read-link { color: var(--accent); text-decoration: none; font-weight: 600; }
 
-/* Sélections */
 .selection-card {
   max-width: 340px;
   background: var(--surface);
@@ -495,21 +446,10 @@ a {
   margin-bottom: 0.9rem;
 }
 
-.selection-title {
-  margin: 0.25rem 0;
-}
+.selection-title { margin: 0.25rem 0; }
+.selection-desc { margin: 0 0 0.9rem; color: var(--muted); }
 
-.selection-desc {
-  margin: 0 0 0.9rem;
-  color: var(--muted);
-}
-
-/* À propos */
-.tabs {
-  display: flex;
-  gap: 0.6rem;
-  margin-bottom: 1.1rem;
-}
+.tabs { display: flex; gap: 0.6rem; margin-bottom: 1.1rem; }
 
 .tabs button {
   appearance: none;
@@ -534,17 +474,9 @@ a {
   padding: 1.4rem 1.6rem;
 }
 
-.about-panel p {
-  margin: 0 0 0.5rem;
-}
+.about-panel p { margin: 0 0 0.5rem; }
+.about-muted { margin: 0; color: var(--muted); }
 
-.about-panel p:last-child,
-.about-muted {
-  margin-bottom: 0;
-  color: var(--muted);
-}
-
-/* Newsletter */
 .newsletter-box {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -562,15 +494,9 @@ a {
   font-weight: 500;
 }
 
-.newsletter-desc {
-  margin: 0;
-  color: var(--muted);
-}
-
-.newsletter-form {
-  display: flex;
-  gap: 0.6rem;
-}
+.newsletter-desc { margin: 0; color: var(--muted); }
+.newsletter-note { margin: 0.5rem 0 0; font-size: 0.78rem; color: var(--muted); }
+.newsletter-form { display: flex; gap: 0.6rem; }
 
 .newsletter-form input {
   flex: 1;
@@ -592,10 +518,7 @@ a {
   cursor: pointer;
 }
 
-/* Footer */
-.site-footer {
-  padding: 3rem 0 2rem;
-}
+.site-footer { padding: 3rem 0 2rem; }
 
 .footer-grid {
   display: grid;
@@ -605,15 +528,8 @@ a {
   border-bottom: 1px solid var(--border);
 }
 
-.footer-brand {
-  margin-bottom: 0.5rem;
-}
-
-.footer-desc {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
+.footer-brand { margin-bottom: 0.5rem; }
+.footer-desc { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
 .site-footer h3 {
   margin: 0 0 0.8rem;
@@ -624,17 +540,8 @@ a {
   color: var(--muted);
 }
 
-.site-footer ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.55rem;
-}
-
-.site-footer li a {
-  text-decoration: none;
-}
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.site-footer li a { text-decoration: none; }
 
 .footer-bottom {
   padding-top: 1.2rem;
@@ -645,7 +552,6 @@ a {
   color: var(--muted);
 }
 
-/* Modale de lecture */
 dialog.reader-dialog {
   width: min(720px, calc(100% - 2rem));
   border: 1px solid var(--border);
@@ -654,32 +560,11 @@ dialog.reader-dialog {
   padding: 2rem;
 }
 
-.dialog-title {
-  font-family: var(--serif);
-  font-size: 2rem;
-  margin: 0.4rem 0 0.75rem;
-}
-
-.dialog-desc {
-  color: var(--muted);
-}
-
-.dialog-actions {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
+.dialog-title { font-family: var(--serif); font-size: 2rem; margin: 0.4rem 0 0.75rem; }
+.dialog-desc { color: var(--muted); }
+.dialog-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
 
 @media (max-width: 860px) {
-  .hero-grid,
-  .chronicle-banner,
-  .newsletter-box,
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .chronicle-banner {
-    padding-top: 3.5rem;
-    padding-bottom: 4.75rem;
-  }
+  .hero-grid, .chronicle-banner, .newsletter-box, .footer-grid { grid-template-columns: 1fr; }
+  .chronicle-banner { padding-top: 3.5rem; padding-bottom: 4.75rem; }
 }
