@@ -1,6 +1,25 @@
 const RITES_YOUTUBE_URL =
   "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=lXFDBxASHCju_qRn";
 
+const ABOUT_SUBTABS = {
+  presentation: {
+    role: "Chercheur en médias, écriture musicale & aménagements d'usage.",
+    text: "À la croisée des sciences de l'information, de la culture indépendante et de l'observation des territoires, je conçois SILLON comme un carnet de travail ouvert."
+  },
+  pro: {
+    role: "Parcours professionnel",
+    text: "Médiation culturelle, édition, écriture et projets autour des musiques indépendantes."
+  },
+  academic: {
+    role: "Parcours académique",
+    text: "Sciences de l'information et de la communication, analyse des usages et des médias."
+  },
+  hobbies: {
+    role: "Hobbies",
+    text: "Chine de vinyles, écoutes longues, archives et photographie."
+  }
+};
+
 const themeToggle = document.getElementById("themeToggle");
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
@@ -25,14 +44,36 @@ filterButtons.forEach((btn) => {
 });
 
 const aboutPanel = document.getElementById("aboutPanel");
+const teamTemplate = document.getElementById("teamTabTemplate");
+
+function bindSubtabs() {
+  const subtabs = aboutPanel?.querySelectorAll(".subtabs button") || [];
+  subtabs.forEach((sub) => {
+    sub.addEventListener("click", () => {
+      subtabs.forEach((b) => b.classList.remove("is-active"));
+      sub.classList.add("is-active");
+      const entry = ABOUT_SUBTABS[sub.dataset.subtab];
+      if (!entry) return;
+      const roleEl = document.getElementById("aboutRole");
+      const textEl = document.getElementById("aboutText");
+      if (roleEl) roleEl.textContent = entry.role;
+      if (textEl) textEl.textContent = entry.text;
+    });
+  });
+}
+
 document.querySelectorAll(".tabs button").forEach((tab) => {
   tab.addEventListener("click", () => {
     document.querySelectorAll(".tabs button").forEach((t) => t.classList.remove("is-active"));
     tab.classList.add("is-active");
     if (!aboutPanel) return;
-    aboutPanel.innerHTML = tab.dataset.tab === "manifesto"
-      ? `<p><strong>SILLON</strong> défend une critique musicale lente, attentive aux contextes géographiques, aux pressages indépendants et aux frictions entre archives et création contemporaine.</p><p class="about-muted">Chaque chronique s'accompagne d'une proposition d'écoute synthétique pour penser la texture, l'espace et la durée plutôt que la simple consommation.</p>`
-      : `<p>Projet éditorial et de recherche sonore animé par <strong>Louis Vedovati</strong>, entre archives vinyles, field recording et écriture critique.</p>`;
+
+    if (tab.dataset.tab === "manifesto") {
+      aboutPanel.innerHTML = `<p><strong>SILLON</strong> défend une critique musicale lente, attentive aux contextes géographiques, aux pressages indépendants et aux frictions entre archives et création contemporaine.</p><p class="about-muted">Chaque chronique s'accompagne d'une proposition d'écoute synthétique pour penser la texture, l'espace et la durée plutôt que la simple consommation.</p>`;
+    } else if (teamTemplate) {
+      aboutPanel.replaceChildren(teamTemplate.content.cloneNode(true));
+      bindSubtabs();
+    }
   });
 });
 
