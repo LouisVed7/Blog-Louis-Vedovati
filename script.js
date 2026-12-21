@@ -1,6 +1,9 @@
 /* =========================================================
-   DONNÉES DES CHRONIQUES & PLAYLISTS
+   DONNÉES DES CHRONIQUES & FAVORIS D'ALBUMS
    ========================================================= */
+const YOUTUBE_RITES_PLAYLIST =
+  "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=oft8Pw0M7p_fmc2z";
+
 const articlesData = [
   {
     id: 0,
@@ -100,6 +103,7 @@ const articlesData = [
     readTime: "4 MIN",
     freq: [98, 146.83, 196, 261.63],
     gradient: "linear-gradient(135deg, #161418 0%, #7a2819 55%, #d99b26 100%)",
+    youtubeUrl: YOUTUBE_RITES_PLAYLIST,
     content: [
       "Avec Rites, le quintet turinois Electric Circus livre une sortie de fin d'année qui tombe exactement dans l'axe de SILLON : un disque indépendant, pensé comme une traversée instrumentale plutôt que comme une suite de singles calibrés.",
       "Publié le 27 novembre 2026 chez Killer Groove Records, ce deuxième album prolonge l'histoire du groupe — déjà marquée par Canicola (2018) et des explorations liées aux musiques d'Afrique de l'Ouest — en assumant pleinement une écriture cinématographique.",
@@ -109,10 +113,15 @@ const articlesData = [
   }
 ];
 
-const playlistsData = [
-  { num: "MIX 01", title: "Insomnie Méditerranéenne", desc: "Ambient, paysages sonores et nappes lentes.", duration: "58:14", articleIndex: 0 },
-  { num: "MIX 02", title: "Usines & Béton Froid", desc: "Post-punk, tensions rythmiques et guitares sèches.", duration: "44:30", articleIndex: 1 },
-  { num: "MIX 03", title: "Souffle & Bois", desc: "Improvisations acoustiques et jazz modal.", duration: "63:05", articleIndex: 2 }
+const favoriteTracksData = [
+  {
+    num: "ALBUM RITES",
+    title: "Butter Chicken",
+    desc: "Electric Circus — morceau favori extrait de Rites.",
+    duration: "03:45",
+    cover: "images/circus.jpg",
+    youtubeUrl: "https://youtu.be/Pt7_6qMivCU?si=g_XS0mqtS7F_GO8z"
+  }
 ];
 
 /* =========================================================
@@ -145,12 +154,11 @@ if (themeToggle) {
 let audioCtx = null;
 let activeOscillators = [];
 let isPlaying = false;
-let currentTrackIndex = 0;
+let currentTrackIndex = 5;
 let progressInterval = null;
 let progressSeconds = 0;
 const totalDurationSeconds = 222;
 
-const vinylContainer = document.getElementById("vinylContainer");
 const visualizerBar = document.getElementById("visualizerBar");
 const heroPlayBtn = document.getElementById("heroPlayBtn");
 const heroPlayIcon = document.getElementById("heroPlayIcon");
@@ -215,7 +223,6 @@ function playTrack(index) {
   if (dockPlayBtn) dockPlayBtn.textContent = "❚❚";
   if (dockDisc) dockDisc.classList.add("spinning");
 
-  if (vinylContainer) vinylContainer.classList.add("playing");
   if (visualizerBar) visualizerBar.classList.add("active");
   if (heroPlayIcon) heroPlayIcon.textContent = "❚❚";
   if (heroPlayText) heroPlayText.textContent = "Pause (Lecture active)";
@@ -237,7 +244,6 @@ function togglePlay() {
     stopAmbientSynth();
     if (dockPlayBtn) dockPlayBtn.textContent = "▶";
     if (dockDisc) dockDisc.classList.remove("spinning");
-    if (vinylContainer) vinylContainer.classList.remove("playing");
     if (visualizerBar) visualizerBar.classList.remove("active");
     if (heroPlayIcon) heroPlayIcon.textContent = "▶";
     if (heroPlayText) heroPlayText.textContent = "Écouter la nappe sonore";
@@ -246,7 +252,6 @@ function togglePlay() {
   }
 }
 
-if (vinylContainer) vinylContainer.addEventListener("click", togglePlay);
 if (heroPlayBtn) heroPlayBtn.addEventListener("click", togglePlay);
 if (dockPlayBtn) dockPlayBtn.addEventListener("click", togglePlay);
 
@@ -277,7 +282,7 @@ if (progressBar) {
 }
 
 /* =========================================================
-   RENDU SUR INDEX.HTML (CHRONIQUES & PLAYLISTS)
+   RENDU SUR INDEX.HTML (CHRONIQUES & FAVORIS D'ALBUMS)
    ========================================================= */
 const articlesGrid = document.getElementById("articlesGrid");
 
@@ -317,14 +322,15 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
 function renderPlaylists() {
   const grid = document.getElementById("playlistsGrid");
   if (!grid) return;
-  grid.innerHTML = playlistsData.map(pl => `
+  grid.innerHTML = favoriteTracksData.map(track => `
     <div class="playlist-card">
       <div>
-        <span class="playlist-num">${pl.num} — DURÉE ${pl.duration}</span>
-        <h3 class="playlist-title">${pl.title}</h3>
-        <p class="playlist-desc">${pl.desc}</p>
+        <img src="${track.cover}" alt="Pochette de ${track.title}" class="playlist-cover">
+        <span class="playlist-num">${track.num} — DURÉE ${track.duration}</span>
+        <h3 class="playlist-title">${track.title}</h3>
+        <p class="playlist-desc">${track.desc}</p>
       </div>
-      <button class="btn-secondary" onclick="playTrack(${pl.articleIndex})">▶ Lancer l'écoute</button>
+      <a href="${track.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary">▶ Lancer l'écoute</a>
     </div>
   `).join("");
 }
@@ -405,7 +411,7 @@ function initSingleArticlePage() {
 
   const params = new URLSearchParams(window.location.search);
   let id = parseInt(params.get("id"), 10);
-  if (isNaN(id) || id < 0 || id >= articlesData.length) id = 0;
+  if (isNaN(id) || id < 0 || id >= articlesData.length) id = 5;
 
   const article = articlesData[id];
   document.title = `${article.title} — SILLON`;
@@ -433,9 +439,19 @@ function initSingleArticlePage() {
     nextLink.textContent = `${articlesData[nextId].title} →`;
   }
 
-  const singlePlayBtn = document.getElementById("singlePlayBtn");
-  if (singlePlayBtn) {
-    singlePlayBtn.addEventListener("click", () => playTrack(id));
+  const singlePlayLink = document.getElementById("singlePlayLink");
+  if (singlePlayLink) {
+    if (article.youtubeUrl) {
+      singlePlayLink.href = article.youtubeUrl;
+      singlePlayLink.onclick = null;
+    } else {
+      singlePlayLink.removeAttribute("target");
+      singlePlayLink.href = "#";
+      singlePlayLink.onclick = (e) => {
+        e.preventDefault();
+        playTrack(id);
+      };
+    }
   }
 }
 
