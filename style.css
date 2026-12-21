@@ -16,6 +16,9 @@
   --vinyl-size: 300px;
   --vinyl-hover-x: 42px;
   --vinyl-play-x: 110px;
+  --vinyl-surface: radial-gradient(circle, #f6f4ef 0%, #e7e2d8 68%, #f2efe9 100%);
+  --vinyl-groove: rgba(20, 20, 19, 0.09);
+  --vinyl-border: rgba(255, 255, 255, 0.25);
 }
 
 [data-theme="paper"] {
@@ -27,6 +30,9 @@
   --border: rgba(20, 20, 19, 0.16);
   --accent: #D63B1A;
   --accent-soft: rgba(214, 59, 26, 0.12);
+  --vinyl-surface: radial-gradient(circle, #1c1c1f 0%, #0b0b0c 70%, #19191c 100%);
+  --vinyl-groove: rgba(255, 255, 255, 0.05);
+  --vinyl-border: rgba(20, 20, 19, 0.18);
 }
 
 /* =========================================================
@@ -50,7 +56,7 @@ body {
   font-family: var(--sans);
   line-height: 1.65;
   transition: background-color 0.35s ease, color 0.35s ease;
-  padding-bottom: 90px;
+  padding-bottom: 0;
   overflow-x: hidden;
 }
 
@@ -317,35 +323,6 @@ a {
   display: block;
 }
 
-.sleeve-typography {
-  position: absolute;
-  inset: 0;
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: #F4F1EA;
-  font-family: var(--mono);
-}
-
-.sleeve-top {
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  opacity: 0.8;
-}
-
-.sleeve-artist {
-  font-size: 0.72rem;
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.sleeve-album {
-  font-family: var(--serif);
-  font-size: 1.4rem;
-  line-height: 1.1;
-}
-
 .vinyl-disc {
   position: absolute;
   top: 7px;
@@ -353,8 +330,8 @@ a {
   width: calc(var(--vinyl-size) - 14px);
   height: calc(var(--vinyl-size) - 14px);
   border-radius: 50%;
-  background: radial-gradient(circle, #1c1c1f 0%, #0b0b0c 70%, #19191c 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--vinyl-surface);
+  border: 1px solid var(--vinyl-border);
   z-index: 1;
   display: flex;
   align-items: center;
@@ -384,7 +361,7 @@ a {
     circle at center,
     transparent 0px,
     transparent 3px,
-    rgba(255, 255, 255, 0.04) 4px
+    var(--vinyl-groove) 4px
   );
 }
 
@@ -617,7 +594,7 @@ a {
    ========================================================= */
 .playlists-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 340px));
   gap: 1.5rem;
 }
 
@@ -1011,113 +988,10 @@ a {
 }
 
 /* =========================================================
-   LECTEUR AUDIO PERSISTANT
+   LECTEUR AUDIO PERSISTANT (MASQUÉ)
    ========================================================= */
 .audio-dock {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 74px;
-  background: var(--bg-elevated);
-  border-top: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: 1.2fr auto 1.2fr;
-  align-items: center;
-  padding: 0 4vw;
-  gap: 2rem;
-  z-index: 200;
-}
-
-.dock-track {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  min-width: 0;
-}
-
-.dock-disc {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--accent) 0%, var(--accent) 28%, #111 30%, #111 100%);
-  flex-shrink: 0;
-}
-
-.dock-disc.spinning {
-  animation: spinSimple 4s linear infinite;
-}
-
-@keyframes spinSimple {
-  to { transform: rotate(360deg); }
-}
-
-.dock-info {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.dock-label {
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  color: var(--accent);
-}
-
-.dock-title {
-  font-size: 0.88rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.dock-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.dock-btn {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.dock-btn.play-main {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  width: 42px;
-  height: 42px;
-}
-
-.dock-progress-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.time-code {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  color: var(--text-muted);
-}
-
-.progress-bar {
-  flex: 1;
-  height: 4px;
-  background: var(--border);
-  cursor: pointer;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--accent);
+  display: none;
 }
 
 /* =========================================================
@@ -1149,18 +1023,14 @@ a {
   .main-nav {
     display: none;
   }
-
-  .audio-dock {
-    grid-template-columns: 1fr auto;
-  }
-
-  .dock-progress-wrap {
-    display: none;
-  }
 }
 
 @media (max-width: 520px) {
   .newsletter-row {
     flex-direction: column;
+  }
+
+  .playlists-grid {
+    grid-template-columns: 1fr;
   }
 }
