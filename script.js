@@ -12,9 +12,8 @@ const ARTICLES = [
     readTime: 4,
     date: "19 décembre 2026",
     coverImage: "images/bandeau_rites_860x412@2x.jpg",
-    detailImage: "images/bandeau_rites_860x412@2x.jpg",
+    detailImage: "images/bandeau_electric_circus_rites_v2.jpg",
     playUrl: "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=oft8Pw0M7p_fmc2z",
-    bandcampUrl: "https://electriccircus.bandcamp.com",
     excerpt: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
     body: [
       "Avec Rites, Electric Circus prolonge une écriture collective où les cuivres et les claviers analogiques dialoguent avec une rythmique sèche, taillée pour l’écoute attentive.",
@@ -56,9 +55,77 @@ themeToggle?.addEventListener("click", () => {
   applyTheme(current === "dark" ? "paper" : "dark");
 });
 
+/* Bandeau interactif d'onde sonore */
+const waveStage = document.getElementById("waveStage");
+const waveCanvas = document.getElementById("waveCanvas");
+let isSynthPlaying = false;
+
+if (waveStage && waveCanvas) {
+  const ctx = waveCanvas.getContext("2d");
+  let pointer = { x: 0.5, y: 0.5, active: false };
+  let t = 0;
+
+  const resize = () => {
+    const rect = waveStage.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    waveCanvas.width = Math.round(rect.width * dpr);
+    waveCanvas.height = Math.round(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  window.addEventListener("resize", resize);
+  resize();
+
+  waveStage.addEventListener("pointermove", (e) => {
+    const r = waveStage.getBoundingClientRect();
+    pointer = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, active: true };
+  });
+  waveStage.addEventListener("pointerleave", () => { pointer.active = false; });
+
+  function drawWave() {
+    const w = waveStage.clientWidth;
+    const h = waveStage.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    const styles = getComputedStyle(document.documentElement);
+    const accent = styles.getPropertyValue("--accent").trim() || "#E84C2B";
+    const line = styles.getPropertyValue("--border").trim() || "rgba(242,239,233,0.18)";
+
+    const bars = Math.max(40, Math.floor(w / 14));
+    const focusX = pointer.x * w;
+    const ampBase = (0.35 + (1 - pointer.y) * 0.65) * (isSynthPlaying ? 1.35 : 1);
+
+    for (let i = 0; i < bars; i++) {
+      const x = (i / (bars - 1)) * w;
+      const dist = Math.abs(x - focusX) / Math.max(160, w * 0.25);
+      const boost = pointer.active ? Math.max(0, 1 - dist) * 1.35 : 0;
+      const wave = Math.sin(t * 1.6 + i * 0.22) * 0.5 + 0.5;
+      const barH = (12 + wave * 68 * ampBase) * (1 + boost);
+
+      ctx.fillStyle = boost > 0.35 ? accent : line;
+      ctx.globalAlpha = boost > 0.35 ? 0.85 : 0.5;
+      ctx.fillRect(x - 2, h / 2 - barH / 2, 4, barH);
+    }
+
+    ctx.globalAlpha = 0.9;
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 8) {
+      const nx = x / w;
+      const y = h / 2 + Math.sin(nx * Math.PI * 4 + t * 2.1) * (14 + (1 - pointer.y) * 26);
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    t += 0.025;
+    requestAnimationFrame(drawWave);
+  }
+  drawWave();
+}
+
 /* Nappe sonore (Web Audio API) */
 let audioCtx = null;
-let isSynthPlaying = false;
 const heroPlayBtn = document.getElementById("heroPlayBtn");
 const heroPlayIcon = document.getElementById("heroPlayIcon");
 const heroPlayText = document.getElementById("heroPlayText");
@@ -102,11 +169,13 @@ let activeFilter = "all";
 function updateFilterCounts() {
   const counts = {
     all: ARTICLES.length,
+    "post-punk": ARTICLES.filter((a) => a.tags.includes("post-punk")).length,
     jazz: ARTICLES.filter((a) => a.tags.includes("jazz")).length,
     funk: ARTICLES.filter((a) => a.tags.includes("funk")).length
   };
   const labels = {
     all: "Tout",
+    "post-punk": "Post-Punk",
     jazz: "Jazz",
     funk: "Funk"
   };
@@ -128,7 +197,7 @@ function renderArticles() {
     <article class="article-card">
       <div class="card-cover">
         <span class="card-badge">${article.badge}</span>
-        <img src="${article.coverImage}" alt="${article.title} — ${article.artist}" class="card-cover-img">
+        <img src="${article.coverImage}" alt="${article.title} — ${article.artist}">
         <a href="${article.playUrl}" target="_blank" rel="noopener noreferrer" class="card-play-overlay" aria-label="Écouter ${article.title}">▶</a>
       </div>
       <div class="card-body">
@@ -226,18 +295,13 @@ if (singleTitle) {
   const coverEl = document.getElementById("singleCover");
   const bodyEl = document.getElementById("singleBody");
   const playLinkEl = document.getElementById("singlePlayLink");
-  const bandcampEl = document.getElementById("singleBandcampLink");
 
   if (catEl) catEl.textContent = article.badge;
   singleTitle.textContent = `${article.artist} — ${article.title}`;
   if (subEl) subEl.textContent = article.subtitle;
   if (metaEl) metaEl.textContent = `${article.label} (${article.year}) · LECTURE : ${article.readTime} MIN · AJOUT : ${article.date.toUpperCase()}`;
-  if (coverEl) {
-    coverEl.classList.add("single-article-banner");
-    coverEl.innerHTML = `<img src="${article.detailImage}" alt="Bandeau ${article.artist} — ${article.title}">`;
-  }
+  if (coverEl) coverEl.innerHTML = `<img src="${article.detailImage}" alt="Bandeau ${article.artist} — ${article.title}">`;
   if (playLinkEl) playLinkEl.href = article.playUrl;
-  if (bandcampEl) bandcampEl.href = article.bandcampUrl;
   if (bodyEl) bodyEl.innerHTML = article.body.map((p) => `<p>${p}</p>`).join("");
 }
 
