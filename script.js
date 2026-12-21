@@ -155,20 +155,11 @@ let audioCtx = null;
 let activeOscillators = [];
 let isPlaying = false;
 let currentTrackIndex = 5;
-let progressInterval = null;
-let progressSeconds = 0;
-const totalDurationSeconds = 222;
 
 const visualizerBar = document.getElementById("visualizerBar");
 const heroPlayBtn = document.getElementById("heroPlayBtn");
 const heroPlayIcon = document.getElementById("heroPlayIcon");
 const heroPlayText = document.getElementById("heroPlayText");
-const dockPlayBtn = document.getElementById("dockPlayBtn");
-const dockDisc = document.getElementById("dockDisc");
-const dockTitle = document.getElementById("dockTitle");
-const dockCategory = document.getElementById("dockCategory");
-const progressFill = document.getElementById("progressFill");
-const currentTimeEl = document.getElementById("currentTime");
 
 function startAmbientSynth(freqs) {
   stopAmbientSynth();
@@ -206,44 +197,23 @@ function stopAmbientSynth() {
   activeOscillators = [];
 }
 
-function formatTime(sec) {
-  const m = String(Math.floor(sec / 60)).padStart(2, "0");
-  const s = String(sec % 60).padStart(2, "0");
-  return `${m}:${s}`;
-}
-
 function playTrack(index) {
   currentTrackIndex = index;
   const track = articlesData[index];
+  if (!track) return;
   isPlaying = true;
-  progressSeconds = 0;
-
-  if (dockCategory) dockCategory.textContent = track.categoryLabel;
-  if (dockTitle) dockTitle.textContent = `${track.title} — ${track.artist}`;
-  if (dockPlayBtn) dockPlayBtn.textContent = "❚❚";
-  if (dockDisc) dockDisc.classList.add("spinning");
 
   if (visualizerBar) visualizerBar.classList.add("active");
   if (heroPlayIcon) heroPlayIcon.textContent = "❚❚";
   if (heroPlayText) heroPlayText.textContent = "Pause (Lecture active)";
 
   startAmbientSynth(track.freq);
-
-  clearInterval(progressInterval);
-  progressInterval = setInterval(() => {
-    if (!isPlaying) return;
-    progressSeconds = (progressSeconds + 1) % totalDurationSeconds;
-    if (currentTimeEl) currentTimeEl.textContent = formatTime(progressSeconds);
-    if (progressFill) progressFill.style.width = `${(progressSeconds / totalDurationSeconds) * 100}%`;
-  }, 1000);
 }
 
 function togglePlay() {
   if (isPlaying) {
     isPlaying = false;
     stopAmbientSynth();
-    if (dockPlayBtn) dockPlayBtn.textContent = "▶";
-    if (dockDisc) dockDisc.classList.remove("spinning");
     if (visualizerBar) visualizerBar.classList.remove("active");
     if (heroPlayIcon) heroPlayIcon.textContent = "▶";
     if (heroPlayText) heroPlayText.textContent = "Écouter la nappe sonore";
@@ -253,69 +223,22 @@ function togglePlay() {
 }
 
 if (heroPlayBtn) heroPlayBtn.addEventListener("click", togglePlay);
-if (dockPlayBtn) dockPlayBtn.addEventListener("click", togglePlay);
-
-const prevTrackBtn = document.getElementById("prevTrackBtn");
-const nextTrackBtn = document.getElementById("nextTrackBtn");
-const progressBar = document.getElementById("progressBar");
-
-if (prevTrackBtn) {
-  prevTrackBtn.addEventListener("click", () => {
-    playTrack((currentTrackIndex - 1 + articlesData.length) % articlesData.length);
-  });
-}
-
-if (nextTrackBtn) {
-  nextTrackBtn.addEventListener("click", () => {
-    playTrack((currentTrackIndex + 1) % articlesData.length);
-  });
-}
-
-if (progressBar) {
-  progressBar.addEventListener("click", (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const ratio = (e.clientX - rect.left) / rect.width;
-    progressSeconds = Math.floor(ratio * totalDurationSeconds);
-    if (currentTimeEl) currentTimeEl.textContent = formatTime(progressSeconds);
-    if (progressFill) progressFill.style.width = `${ratio * 100}%`;
-  });
-}
 
 /* =========================================================
-   RENDU SUR INDEX.HTML (CHRONIQUES & FAVORIS D'ALBUMS)
+   RENDU SUR INDEX.HTML (CHRONIQUES VIDES & FAVORIS D'ALBUMS)
    ========================================================= */
 const articlesGrid = document.getElementById("articlesGrid");
 
-function renderArticles(filter = "all") {
+function renderArticles() {
   if (!articlesGrid) return;
-  const filtered = filter === "all"
-    ? articlesData
-    : articlesData.filter(a => a.category === filter);
-
-  articlesGrid.innerHTML = filtered.map(article => `
-    <article class="article-card">
-      <div class="card-cover" style="background: ${article.gradient};">
-        <span class="card-badge">${article.categoryLabel}</span>
-        <button class="card-play-overlay" onclick="playTrack(${article.id})" title="Écouter l'extrait">▶</button>
-      </div>
-      <div class="card-body">
-        <p class="card-meta">${article.artist} • ${article.label} (${article.year})</p>
-        <h3 class="card-title">${article.title}</h3>
-        <p class="card-excerpt">${article.subtitle}</p>
-        <div class="card-footer">
-          <span>LECTURE : ${article.readTime}</span>
-          <a href="chronique.html?id=${article.id}" class="read-page-link">Lire la page →</a>
-        </div>
-      </div>
-    </article>
-  `).join("");
+  articlesGrid.innerHTML = "";
 }
 
 document.querySelectorAll(".filter-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    renderArticles(btn.dataset.filter);
+    renderArticles();
   });
 });
 
@@ -456,24 +379,8 @@ function initSingleArticlePage() {
 }
 
 /* =========================================================
-   INTERACTIONS : 3D, SCROLL & NAVIGATION
+   SCROLL & NAVIGATION
    ========================================================= */
-document.addEventListener("mousemove", (e) => {
-  const cover = e.target.closest(".card-cover");
-  if (!cover) return;
-
-  const rect = cover.getBoundingClientRect();
-  const x = (e.clientX - rect.left) / rect.width - 0.5;
-  const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-  cover.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.02)`;
-});
-
-document.addEventListener("mouseout", (e) => {
-  const cover = e.target.closest(".card-cover");
-  if (cover) cover.style.transform = "perspective(700px) rotateY(0deg) rotateX(0deg) scale(1)";
-});
-
 const readProgress = document.getElementById("readProgress");
 if (readProgress) {
   window.addEventListener("scroll", () => {
