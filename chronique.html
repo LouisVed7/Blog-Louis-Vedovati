@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chronique — SILLON</title>
+  <title>Rites — Electric Circus · SILLON</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -25,11 +25,11 @@
       </a>
     </div>
 
-    <nav class="main-nav" aria-label="Navigation principale">
-      <a href="#chroniques" class="nav-link active">Chroniques</a>
-      <a href="#playlists" class="nav-link">Sélections</a>
-      <a href="#a-propos" class="nav-link">À propos</a>
-      <a href="#newsletter" class="nav-link">Newsletter</a>
+    <nav class="main-nav">
+      <a href="index.html#chroniques" class="nav-link active">Chroniques</a>
+      <a href="index.html#playlists" class="nav-link">Sélections</a>
+      <a href="index.html#a-propos" class="nav-link">À propos</a>
+      <a href="index.html#newsletter" class="nav-link">Newsletter</a>
     </nav>
 
     <button id="themeToggle" class="theme-btn" type="button" aria-label="Changer de thème">
@@ -41,29 +41,57 @@
   <main class="article-page-container">
     <a href="index.html#chroniques" class="back-link">← Retour aux chroniques</a>
 
-    <span id="singleCat" class="article-cat-tag"></span>
-    <h1 id="singleTitle" class="single-article-title"></h1>
-    <p id="singleSubtitle" class="single-article-subtitle"></p>
-    <p id="singleMeta" class="single-article-meta"></p>
+    <span id="singleCat" class="article-cat-tag">JAZZ &amp; FUNK</span>
+    <h1 id="singleTitle" class="single-article-title">Electric Circus — Rites</h1>
+    <p id="singleSubtitle" class="single-article-subtitle">
+      Deuxième album du quintet turinois : un jazz-funk cinématique tendu entre claviers seventies, cuivres incisifs et respirations dub.
+    </p>
+    <p id="singleMeta" class="single-article-meta">
+      KILLER GROOVE RECORDS (2026) · SORTIE : 27 NOVEMBRE 2026 · LECTURE : 4 MIN · AJOUT : 19 DÉCEMBRE 2026
+    </p>
 
     <div id="singleCover" class="single-article-cover single-article-banner">
-      <img src="images/bandeau_electric_circus_rites_v2.jpg" alt="Bandeau Rites — Electric Circus">
+      <img src="images/bandeau_rites_860x412@2x.jpg" alt="Bandeau Rites — Electric Circus">
     </div>
 
     <div class="single-article-actions">
-      <a id="singlePlayLink" href="https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=oft8Pw0M7p_fmc2z" target="_blank" rel="noopener noreferrer" class="btn-primary">
-        ▶ Écouter l'album associé
+      <a
+        id="singlePlayLink"
+        href="https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=oft8Pw0M7p_fmc2z"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+      >
+        ▶ Écouter l’album Rites
       </a>
-      <a id="singleBandcampLink" href="https://electriccircus.bandcamp.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+      <a
+        id="singleBandcampLink"
+        href="https://electriccircus.bandcamp.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-secondary"
+      >
         Bandcamp ↗
       </a>
     </div>
 
-    <article id="singleBody" class="single-article-body"></article>
+    <article id="singleBody" class="single-article-body">
+      <p>
+        Avec <strong>Rites</strong>, le collectif turinois <strong>Electric Circus</strong> confirme qu’il ne cherche pas la nostalgie de carte postale. Là où tant de projets contemporains plaquent un vernis rétro sur des boucles figées, le groupe travaille l’album comme un rituel d’atelier : une mise en tension progressive des timbres, des espaces et des silences.
+      </p>
+
+      <p>
+        Paru le 27 novembre 2026 chez <strong>Killer Groove Records</strong>, le disque déplace le centre de gravité vers une écriture plus charnelle et plus cinématographique. Les guitares électriques et acoustiques, les synthés et claviers seventies, la basse souple et les percussions dessinent une architecture où chaque pupitre garde son grain — sans jamais écraser le mixage.
+      </p>
+
+      <p>
+        Ce qui frappe surtout dans <em>Rites</em>, c’est sa façon d’articuler discipline rythmique et ouverture dub. Les transitions ne cherchent pas l’effet de surprise gratuit ; elles accompagnent plutôt une dérive lente, presque documentaire, qui donne à ce deuxième album une vraie densité sur la durée.
+      </p>
+    </article>
 
     <nav class="article-pager" aria-label="Navigation entre chroniques">
-      <a id="prevArticleLink" href="chronique.html?id=5" class="btn-secondary">← Précédente</a>
-      <a id="nextArticleLink" href="chronique.html?id=5" class="btn-secondary">Suivante →</a>
+      <a id="prevArticleLink" href="index.html#chroniques" class="btn-secondary">← Toutes les chroniques</a>
+      <a id="nextArticleLink" href="index.html#playlists" class="btn-secondary">Sélections →</a>
     </nav>
   </main>
 
@@ -71,11 +99,6 @@
     <div class="footer-grid">
       <div>
         <a href="index.html" class="brand-logo">
-          <svg class="logo-mark" width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
-            <circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 2"/>
-            <circle cx="14" cy="14" r="3" fill="#E84C2B"/>
-          </svg>
           <span class="brand-text">SILLON<span class="dot">.</span></span>
         </a>
         <p class="footer-tagline">
@@ -89,6 +112,7 @@
           <li><a href="index.html#chroniques" class="footer-link-item">Chroniques <span class="arrow">↗</span></a></li>
           <li><a href="index.html#playlists" class="footer-link-item">Sélections <span class="arrow">↗</span></a></li>
           <li><a href="index.html#a-propos" class="footer-link-item">À propos <span class="arrow">↗</span></a></li>
+          <li><a href="index.html#newsletter" class="footer-link-item">Newsletter <span class="arrow">↗</span></a></li>
         </ul>
       </div>
 
