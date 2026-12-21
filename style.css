@@ -198,8 +198,8 @@ a {
 .wave-stage {
   position: relative;
   width: 100%;
-  height: calc(100dvh - var(--header-h));
-  min-height: 520px;
+  height: calc(108dvh - var(--header-h));
+  min-height: 620px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -221,7 +221,7 @@ a {
   z-index: 2;
   pointer-events: none;
   font-family: var(--serif);
-  font-size: clamp(5.5rem, 18vw, 15.5rem);
+  font-size: clamp(6.25rem, 20vw, 17.5rem);
   line-height: 0.85;
   letter-spacing: 0.04em;
   color: var(--text);
