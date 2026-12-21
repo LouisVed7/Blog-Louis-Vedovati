@@ -1,289 +1,1033 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SILLON — Le blog des musiques indépendantes</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --bg-elevated: #efe9de;
+      --surface: #fbf8f3;
+      --text: #181614;
+      --muted: #5c554d;
+      --border: #d8cfc1;
+      --accent: #d94324;
+      --accent-ink: #ffffff;
+      --ink-btn: #181614;
+      --ink-btn-text: #f6f2ea;
+      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "ui-monospace", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #131211;
+      --bg-elevated: #1b1917;
+      --surface: #181615;
+      --text: #f1ece3;
+      --muted: #b5aba0;
+      --border: #2e2a26;
+      --accent: #e55336;
+      --accent-ink: #ffffff;
+      --ink-btn: #f1ece3;
+      --ink-btn-text: #131211;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+
+    /* Header sticky */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      width: min(1240px, calc(100% - 2rem));
+      margin: 0 auto;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .brand-disc {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--text);
+      background:
+        radial-gradient(circle at center, var(--accent) 0 22%, transparent 23% 48%, var(--border) 49% 52%, transparent 53%);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .site-nav a {
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .site-nav a:hover {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      appearance: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.85rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .theme-toggle::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Bandeau visualiseur analogique pleine largeur (sans labels) */
+    .sillon-wave-intro {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+      overflow-x: clip;
+    }
+
+    .wave-stage {
+      position: relative;
+      width: 100%;
+      min-height: clamp(540px, 76vh, 820px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .wave-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .wave-wordmark {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+      font-family: var(--serif);
+      font-size: clamp(5.5rem, 19vw, 16rem);
+      line-height: 0.88;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      user-select: none;
+      padding: 0 1.25rem;
+      text-shadow: 0 1px 24px color-mix(in srgb, var(--bg) 65%, transparent);
+    }
+
+    /* Hero 2 colonnes */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      padding: 4rem 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kicker-tag {
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 0.25rem 0.55rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      margin: 1rem 0 1rem;
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+      line-height: 1.04;
+      font-weight: 500;
+    }
+
+    .hero h1 em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero-lead {
+      margin: 0 0 2rem;
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      appearance: none;
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.35rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .btn-primary {
+      background: var(--ink-btn);
+      color: var(--ink-btn-text);
+      border-color: var(--ink-btn);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+    }
+
+    /* Pochette + vinyle coulissant/tournant */
+    .vinyl-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .vinyl-rig {
+      position: relative;
+      width: min(360px, 100%);
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+    }
+
+    .vinyl-disc {
+      position: absolute;
+      inset: 6%;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at center, var(--accent) 0 15%, #161514 16% 100%);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+      transform: translateX(0) rotate(0deg);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vinyl-rig:hover .vinyl-disc,
+    .vinyl-rig.is-open .vinyl-disc {
+      transform: translateX(24%) rotate(220deg);
+    }
+
+    .vinyl-sleeve {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .vinyl-caption {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-index {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filters button {
+      appearance: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.85rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .filters button.is-active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Carte + bandeau chronique Rites */
+    .chronicle-card {
+      max-width: 780px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .chronicle-banner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 2rem;
+      padding: 2.25rem;
+      background: linear-gradient(95deg, #3b2216 0%, #6e3b18 54%, #b56d12 100%);
+      color: #f7f1e8;
+      cursor: pointer;
+    }
+
+    .chronicle-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.35rem 0.65rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .chronicle-banner-copy .artist {
+      margin: 0 0 0.35rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f4a28c;
+      font-weight: 700;
+    }
+
+    .chronicle-banner-copy h3 {
+      margin: 0 0 0.9rem;
+      font-family: var(--sans);
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .chronicle-banner-copy p {
+      margin: 0.25rem 0;
+      font-size: 1rem;
+      color: rgba(247, 241, 232, 0.92);
+    }
+
+    .chronicle-banner-cover {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      justify-self: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .chronicle-play-btn {
+      position: absolute;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 4;
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .chronicle-body {
+      padding: 1.5rem 1.75rem 1.6rem;
+    }
+
+    .chronicle-meta {
+      margin: 0 0 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .chronicle-summary {
+      margin: 0 0 1.35rem;
+      font-family: var(--serif);
+      font-size: 1.18rem;
+    }
+
+    .chronicle-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .read-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Sélections */
+    .selection-card {
+      max-width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.1rem;
+    }
+
+    .selection-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 0.9rem;
+    }
+
+    /* À propos */
+    .tabs {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .tabs button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.65rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .tabs button.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .about-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 1.4rem 1.6rem;
+    }
+
+    /* Newsletter */
+    .newsletter-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--mono);
+    }
+
+    .newsletter-form button {
+      padding: 0.85rem 1.25rem;
+      background: var(--ink-btn);
+      color: var(--ink-btn-text);
+      border: 1px solid var(--ink-btn);
+      font-family: var(--mono);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 3rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-footer h3 {
+      margin: 0 0 0.8rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .site-footer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .site-footer li a {
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      padding-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Modale de lecture */
+    dialog.reader-dialog {
+      width: min(720px, calc(100% - 2rem));
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 2rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .chronicle-banner,
+      .newsletter-box,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .chronicle-banner {
+        padding-top: 3.5rem;
+        padding-bottom: 4.75rem;
+      }
+    }
+  </style>
 </head>
-<body>
-  <div class="grain-overlay" aria-hidden="true"></div>
-
+<body id="top">
   <header class="site-header">
-    <div class="header-left">
-      <a href="index.html" class="brand-logo" aria-label="Accueil SILLON">
-        <svg class="logo-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
-          <circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 2"/>
-          <circle cx="14" cy="14" r="3" fill="#E84C2B"/>
-        </svg>
-        <span class="brand-text">SILLON<span class="dot">.</span></span>
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-disc" aria-hidden="true"></span>
+        <span>SILLON.</span>
       </a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="#chroniques">Chroniques</a>
+        <a href="#selections">Sélections</a>
+        <a href="#a-propos">À propos</a>
+        <a href="#newsletter">Newsletter</a>
+      </nav>
+
+      <button type="button" id="themeToggle" class="theme-toggle">Mode nuit</button>
     </div>
-
-    <nav class="main-nav" aria-label="Navigation principale">
-      <a href="#chroniques" class="nav-link active">Chroniques</a>
-      <a href="#playlists" class="nav-link">Sélections</a>
-      <a href="#a-propos" class="nav-link">À propos</a>
-    </nav>
-
-    <button id="themeToggle" class="theme-btn" type="button" aria-label="Changer de thème">
-      <span class="mode-indicator"></span>
-      <span id="themeLabel">MODE JOUR</span>
-    </button>
   </header>
 
-  <main>
-    <section class="hero-grid">
-      <div class="hero-copy">
-        <div class="kicker">
-          <span class="badge-live">ARCHIVE</span>
-          <span>CRITIQUE MUSICALE, FIELD RECORDING &amp; VINYLES</span>
-        </div>
-        <h1 class="hero-title">Écouter ce qui <em>résiste</em> au silence.</h1>
-        <p class="hero-lead">
-          Un espace éditorial indépendant consacré aux musiques de traverse, aux enregistrements de terrain, aux rééditions et aux formes d’écoute attentives.
-        </p>
-        <div class="hero-actions">
-          <button id="heroPlayBtn" class="btn-primary" type="button">
-            <span id="heroPlayIcon">▶</span>
-            <span id="heroPlayText">Écouter la nappe sonore</span>
-          </button>
-          <a href="#chroniques" class="btn-secondary">Explorer les chroniques</a>
-        </div>
-      </div>
+  <!-- Bandeau visualiseur analogique pleine largeur (sans textes ni légendes) -->
+  <section class="sillon-wave-intro" aria-label="Visualiseur analogique SILLON">
+    <div class="wave-stage" id="waveStage">
+      <canvas id="waveCanvas" class="wave-canvas"></canvas>
+      <div class="wave-wordmark">SILLON</div>
+    </div>
+  </section>
 
-      <div class="hero-vinyl-stage">
-        <a id="vinylContainer" href="chronique.html?id=5" class="vinyl-container" aria-label="Lire la chronique de Rites — Electric Circus">
-          <div class="vinyl-disc">
-            <div class="vinyl-grooves"></div>
-            <div class="vinyl-label">
-              <span>SILLON</span>
-              <span>33 RPM</span>
-            </div>
-            <div class="vinyl-spindle"></div>
-          </div>
-          <div class="album-sleeve">
-            <img src="images/circus.jpg" alt="Pochette de l'album Rites par Electric Circus" class="sleeve-art">
-          </div>
-        </a>
-
-        <div id="visualizerBar" class="visualizer-bar" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span>
-        </div>
-        <p class="vinyl-caption">CLIQUEZ SUR LA POCHETTE POUR OUVRIR LA CHRONIQUE</p>
-      </div>
-    </section>
-
-    <section id="chroniques" class="section-block">
-      <div class="section-header">
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
         <div>
-          <span class="section-num">01 / CHRONIQUES</span>
+          <div class="kicker">
+            <span class="kicker-tag">Archive</span>
+            <span>Critique musicale, field recording &amp; vinyles</span>
+          </div>
+          <h1>Écouter ce qui <em>résiste</em> au silence.</h1>
+          <p class="hero-lead">
+            Un espace éditorial indépendant consacré aux musiques de traverse, aux enregistrements de terrain,
+            aux rééditions et aux formes d'écoute attentives.
+          </p>
+          <div class="hero-actions">
+            <button type="button" id="synthToggle" class="btn btn-primary">▶ Écouter la nappe sonore</button>
+            <a href="#chroniques" class="btn btn-secondary">Explorer les chroniques</a>
+          </div>
         </div>
-        <div class="filter-bar" role="group" aria-label="Filtrer les chroniques">
-          <button class="filter-btn active" data-filter="all" type="button">Tout (0)</button>
-          <button class="filter-btn" data-filter="post-punk" type="button">Post-Punk (0)</button>
-          <button class="filter-btn" data-filter="jazz" type="button">Jazz (0)</button>
-          <button class="filter-btn" data-filter="funk" type="button">Funk (0)</button>
+
+        <div class="vinyl-stage">
+          <div class="vinyl-rig" id="vinylRig" role="button" tabindex="0" aria-label="Ouvrir la chronique Rites">
+            <div class="vinyl-disc" aria-hidden="true"></div>
+            <img
+              class="vinyl-sleeve"
+              src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80"
+              alt="Pochette de Rites — Electric Circus"
+            />
+          </div>
+          <div class="vinyl-caption">Cliquez sur la pochette pour ouvrir la chronique</div>
         </div>
       </div>
-
-      <div id="articlesGrid" class="articles-grid"></div>
     </section>
 
-    <section id="playlists" class="section-block">
-      <div class="section-header">
-        <div>
-          <span class="section-num">02 / SÉLECTIONS</span>
+    <section id="chroniques" class="section">
+      <div class="section-head">
+        <span class="section-index">01 / Chroniques</span>
+        <div class="filters" role="group" aria-label="Filtrer les chroniques">
+          <button type="button" data-filter="all" class="is-active">Tout (1)</button>
+          <button type="button" data-filter="jazz">Jazz (1)</button>
+          <button type="button" data-filter="funk">Funk (1)</button>
         </div>
-        <span class="section-sub">1 Album, 1 musique</span>
       </div>
 
-      <div id="playlistsGrid" class="playlists-grid"></div>
+      <article class="chronicle-card" id="chronicleRites" data-tags="jazz funk">
+        <div class="chronicle-banner" id="ritesBannerTrigger">
+          <span class="chronicle-badge">Jazz &amp; Funk</span>
+
+          <div class="chronicle-banner-copy">
+            <p class="artist">Electric Circus</p>
+            <h3>Rites</h3>
+            <p>Nouvel album · 27.11.2026</p>
+            <p>Killer Groove Records</p>
+          </div>
+
+          <img
+            class="chronicle-banner-cover"
+            src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80"
+            alt="Pochette Rites"
+          />
+
+          <a
+            id="ritesYoutubePlay"
+            class="chronicle-play-btn"
+            href="https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=lXFDBxASHCju_qRn"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Écouter Rites sur YouTube"
+          >▶</a>
+        </div>
+
+        <div class="chronicle-body">
+          <p class="chronicle-meta">Electric Circus · Killer Groove Records (2026)</p>
+          <p class="chronicle-summary">
+            Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.
+          </p>
+          <div class="chronicle-footer">
+            <span>LECTURE : 4 MIN · AJOUT : 19 DÉCEMBRE 2026</span>
+            <a href="#chronique-rites" id="openRitesLink" class="read-link">Lire la page →</a>
+          </div>
+        </div>
+      </article>
     </section>
 
-    <section id="a-propos" class="section-block">
-      <div class="section-header">
-        <div>
-          <span class="section-num">03 / À PROPOS</span>
-        </div>
+    <section id="selections" class="section">
+      <div class="section-head">
+        <span class="section-index">02 / Sélections</span>
+        <span class="vinyl-caption">1 Album, 1 musique</span>
       </div>
-
-      <div class="main-about-tabs">
-        <button class="about-tab-btn active" data-main-tab="manifeste" type="button">Manifeste de la revue</button>
-        <button class="about-tab-btn" data-main-tab="qui-se-cache" type="button">Qui se cache derrière SILLON ?</button>
+      <div class="selection-card">
+        <img
+          src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80"
+          alt="Butter Chicken — Rites"
+        />
+        <div class="chronicle-meta">Album Rites · Durée 03:45</div>
+        <h3 style="margin:0.25rem 0;">Butter Chicken</h3>
+        <p style="margin:0 0 0.9rem;color:var(--muted);">Electric Circus — morceau favori extrait de Rites.</p>
+        <a
+          class="btn btn-secondary"
+          href="https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=lXFDBxASHCju_qRn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >▶ Lancer l'écoute</a>
       </div>
+    </section>
 
-      <div id="tab-manifeste" class="about-panel active">
-        <p class="manifeste-lead">
-          <strong>SILLON</strong> défend une critique musicale lente, attentive aux contextes géographiques, aux pressages indépendants et aux frictions entre archives et création contemporaine.
+    <section id="a-propos" class="section">
+      <div class="section-head">
+        <span class="section-index">03 / À propos</span>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" class="is-active" data-tab="manifesto">Manifeste de la revue</button>
+        <button type="button" data-tab="team">Qui se cache derrière SILLON ?</button>
+      </div>
+      <div class="about-panel" id="aboutPanel">
+        <p style="margin:0 0 0.5rem;">
+          <strong>SILLON</strong> défend une critique musicale lente, attentive aux contextes géographiques,
+          aux pressages indépendants et aux frictions entre archives et création contemporaine.
         </p>
-        <p class="profile-text">
-          Chaque chronique s’accompagne d’une proposition d’écoute synthétique pour penser la texture, l’espace et la durée plutôt que la simple consommation.
+        <p style="margin:0;color:var(--muted);">
+          Chaque chronique s'accompagne d'une proposition d'écoute synthétique pour penser la texture, l'espace et la durée.
         </p>
-      </div>
-
-      <div id="tab-qui-se-cache" class="about-panel">
-        <div class="subtabs-bar" role="tablist" aria-label="Sections de l'autoportrait">
-          <button class="subtab-btn active" data-subtab="presentation" role="tab" aria-selected="true" type="button">Présentation</button>
-          <button class="subtab-btn" data-subtab="pro" role="tab" aria-selected="false" type="button">Parcours pro</button>
-          <button class="subtab-btn" data-subtab="academique" role="tab" aria-selected="false" type="button">Parcours académique</button>
-          <button class="subtab-btn" data-subtab="hobbies" role="tab" aria-selected="false" type="button">Hobbies</button>
-        </div>
-
-        <div id="subtab-presentation" class="subtab-content active">
-          <div class="profile-grid">
-            <div class="portrait-box">
-              <img src="images/louis.jpeg" alt="Autoportrait de Louis Vedovati" class="portrait-photo" id="portraitFrame">
-            </div>
-            <div class="profile-text">
-              <h3>Louis Vedovati</h3>
-              <p class="profile-role">Chercheur en médias, écriture musicale &amp; aménagements d’usage.</p>
-              <p>
-                À la croisée des sciences de l’information, de la culture indépendante et de l’observation des territoires, je conçois SILLON comme un carnet de travail ouvert.
-              </p>
-              <div class="profile-actions">
-                <a href="autoportrait.html" class="btn-primary">Pour en savoir plus <span>→</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="subtab-pro" class="subtab-content">
-          <div class="profile-grid">
-            <div class="portrait-box">
-              <img src="images/louis.jpeg" alt="Autoportrait de Louis Vedovati" class="portrait-photo">
-            </div>
-            <div class="profile-text">
-              <h3>Parcours professionnel &amp; engagements</h3>
-              <p class="profile-role">Architecture, médiation de la recherche, culture &amp; associations.</p>
-              <p>
-                En 2026, j’ai rejoint <strong>Nommos</strong> comme assistant à maîtrise d’usage (AMU) au sein d’une agence d’architecture et d’urbanisme, après un stage de mai à septembre 2026 au <strong>SIC.Lab Méditerranée</strong> consacré au diagnostic des espaces universitaires et à la programmation d’un futur lieu d’exposition de la recherche.
-              </p>
-              <p>
-                Mes engagements associatifs et éditoriaux complètent ce parcours : cofondation et présidence d’<strong>ADELPHES</strong> (2023–2024), service civique chez <strong>DEL’ART</strong>, volontariat au <strong>CIDFF 06</strong>, écriture musicale pour <strong>Nouvelle Vague</strong>, librairie avec <strong>Les Parleuses</strong> et photographie pour <strong>Mars Au Musée</strong>.
-              </p>
-              <div class="profile-actions">
-                <a href="autoportrait.html" class="btn-primary">Pour en savoir plus <span>→</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="subtab-academique" class="subtab-content">
-          <div class="profile-grid">
-            <div class="portrait-box">
-              <img src="images/louis.jpeg" alt="Autoportrait de Louis Vedovati" class="portrait-photo">
-            </div>
-            <div class="profile-text">
-              <h3>Parcours académique</h3>
-              <p class="profile-role">Médias, humanités numériques, sociologie &amp; sciences de l’information.</p>
-              <p>
-                En Master 2 Médias et Humanités Numériques à l’<strong>Université Côte d’Azur</strong> (Nice), je suis représentant de promotion et je prépare un mémoire sur la silenciation de l’enfance queer et la spatialisation du rejet dans l’espace public et médiatique français.
-              </p>
-              <p>
-                En M1, j’ai terminé premier de promotion (mention Très Bien, bourse d’excellence « Recherche » EUR CREATES), après une licence SIC à Nice (major de promotion, mention Bien) et une première année de sociologie à Nantes.
-              </p>
-              <div class="profile-actions">
-                <a href="autoportrait.html" class="btn-primary">Pour en savoir plus <span>→</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="subtab-hobbies" class="subtab-content">
-          <div class="profile-grid">
-            <div class="portrait-box">
-              <img src="images/louis.jpeg" alt="Autoportrait de Louis Vedovati" class="portrait-photo">
-            </div>
-            <div class="profile-text">
-              <h3>Hobbies &amp; passions</h3>
-              <p class="profile-role">Écoute, écritures multiples, vivant·es &amp; images.</p>
-              <p>
-                Au-delà de la musique (chroniques, vinyles et CD), j’aime lire des romans, des BD, des mangas, des essais, des beaux-livres, du théâtre et de la poésie, et pratiquer la photographie argentique et numérique.
-              </p>
-              <p>
-                Végétarien, je suis particulièrement sensible à l’écologie, à la nature, à la mise en commun des vivant·es et à l’aménagement de lieux accueillants et partagés.
-              </p>
-              <div class="profile-actions">
-                <a href="autoportrait.html" class="btn-primary">Pour en savoir plus <span>→</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <section class="section-block">
-      <div class="newsletter-card">
-        <div class="newsletter-copy">
-          <span class="section-num">04 / CARNET</span>
-          <h2 class="section-title">Recevoir les prochaines écoutes</h2>
-          <p>Notes de terrain, chroniques indépendantes et sélections d’archives, sans algorithme ni bruit.</p>
+    <section id="newsletter" class="section">
+      <div class="newsletter-box">
+        <div>
+          <span class="section-index">04 / Newsletter</span>
+          <h2 style="margin:0.4rem 0 0.5rem;font-family:var(--serif);font-size:2rem;font-weight:500;">
+            Recevoir les prochaines écoutes
+          </h2>
+          <p style="margin:0;color:var(--muted);">
+            Notes de terrain, chroniques indépendantes et sélections d'archives, sans algorithme ni bruit.
+          </p>
         </div>
-        <form id="newsletterForm" class="newsletter-form" novalidate>
-          <div class="newsletter-row">
-            <input id="newsletterEmail" type="email" placeholder="adresse@domaine.fr" required>
-            <button type="submit" class="btn-primary">S’inscrire</button>
-          </div>
-          <span class="newsletter-note">Enregistrement local dans ton navigateur pour cette maquette.</span>
-          <p id="newsletterFeedback" class="newsletter-feedback" aria-live="polite"></p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" required placeholder="adresse@domaine.fr" aria-label="Adresse e-mail" />
+          <button type="submit">S'inscrire</button>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer container">
     <div class="footer-grid">
       <div>
-        <a href="index.html" class="brand-logo">
-          <span class="brand-text">SILLON<span class="dot">.</span></span>
-        </a>
-        <p class="footer-tagline">
+        <div class="brand" style="margin-bottom:0.5rem;">SILLON.</div>
+        <p style="margin:0;color:var(--muted);font-size:0.9rem;">
           Le blog des musiques indépendantes animées par Louis Vedovati.
         </p>
       </div>
-
       <div>
-        <span class="footer-heading">NAVIGATION</span>
-        <ul class="footer-list">
-          <li><a href="#chroniques" class="footer-link-item">Chroniques <span class="arrow">↗</span></a></li>
-          <li><a href="#playlists" class="footer-link-item">Sélections <span class="arrow">↗</span></a></li>
-          <li><a href="#a-propos" class="footer-link-item">À propos <span class="arrow">↗</span></a></li>
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="#chroniques">Chroniques ↗</a></li>
+          <li><a href="#selections">Sélections ↗</a></li>
+          <li><a href="#a-propos">À propos ↗</a></li>
+          <li><a href="#newsletter">Newsletter ↗</a></li>
         </ul>
       </div>
-
       <div>
-        <span class="footer-heading">INFORMATIONS</span>
-        <ul class="footer-list">
-          <li><a href="mentions-legales.html" class="footer-link-item">Mentions légales <span class="arrow">↗</span></a></li>
-          <li><a href="politique-confidentialite.html" class="footer-link-item">Confidentialité <span class="arrow">↗</span></a></li>
+        <h3>Informations</h3>
+        <ul>
+          <li><a href="#top">Mentions légales ↗</a></li>
+          <li><a href="#top">Confidentialité ↗</a></li>
         </ul>
       </div>
-
       <div>
-        <span class="footer-heading">RÉSEAUX</span>
-        <ul class="footer-list">
-          <li><a href="https://www.instagram.com/TON_COMPTE/" target="_blank" rel="noopener noreferrer" class="footer-link-item">Instagram <span class="arrow">↗</span></a></li>
-          <li><a href="https://www.linkedin.com/in/TON_PROFIL/" target="_blank" rel="noopener noreferrer" class="footer-link-item">LinkedIn <span class="arrow">↗</span></a></li>
+        <h3>Réseaux</h3>
+        <ul>
+          <li>
+            <a href="https://www.instagram.com/louisvedovati/" target="_blank" rel="noopener noreferrer">
+              Instagram ↗
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/louis-vedovati-45810b1bb" target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+          </li>
         </ul>
       </div>
     </div>
-
     <div class="footer-bottom">
       <span>© 2026 SILLON — Louis Vedovati</span>
-      <div class="footer-bottom-links">
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="politique-confidentialite.html">Confidentialité</a>
-      </div>
+      <span>Mentions légales · Confidentialité</span>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <dialog class="reader-dialog" id="ritesDialog">
+    <div class="chronicle-meta">LECTURE : 4 MIN · AJOUT : 19 DÉCEMBRE 2026</div>
+    <h2 style="font-family:var(--serif);font-size:2rem;margin:0.4rem 0 0.75rem;">Rites — Electric Circus</h2>
+    <p style="color:var(--muted);">
+      Killer Groove Records (2026). Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.
+    </p>
+    <div style="display:flex;gap:0.75rem;margin-top:1.5rem;">
+      <a
+        class="btn btn-primary"
+        href="https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=lXFDBxASHCju_qRn"
+        target="_blank"
+        rel="noopener noreferrer"
+      >▶ Ouvrir sur YouTube</a>
+      <button type="button" class="btn btn-secondary" id="closeDialog">Fermer</button>
+    </div>
+  </dialog>
+
+  <script>
+    const RITES_META = {
+      title: "Rites",
+      artist: "Electric Circus",
+      label: "Killer Groove Records",
+      year: 2026,
+      readingTime: "4 MIN",
+      addedDate: "19 DÉCEMBRE 2026",
+      youtubeUrl: "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=lXFDBxASHCju_qRn"
+    };
+
+    // Thème Jour / Nuit
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      document.documentElement.dataset.theme = isDark ? "light" : "dark";
+      themeToggle.textContent = isDark ? "Mode nuit" : "Mode jour";
+    });
+
+    // Filtres chroniques (sans Post-Punk)
+    const filterButtons = document.querySelectorAll(".filters button");
+    const ritesCard = document.getElementById("chronicleRites");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const filter = btn.dataset.filter;
+        const tags = (ritesCard.dataset.tags || "").split(" ");
+        ritesCard.style.display = (filter === "all" || tags.includes(filter)) ? "" : "none";
+      });
+    });
+
+    // Onglets À propos
+    const aboutPanel = document.getElementById("aboutPanel");
+    document.querySelectorAll(".tabs button").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tabs button").forEach((t) => t.classList.remove("is-active"));
+        tab.classList.add("is-active");
+        aboutPanel.innerHTML = tab.dataset.tab === "manifesto"
+          ? `<p style="margin:0 0 0.5rem;"><strong>SILLON</strong> défend une critique musicale lente, attentive aux contextes géographiques, aux pressages indépendants et aux frictions entre archives et création contemporaine.</p><p style="margin:0;color:var(--muted);">Chaque chronique s'accompagne d'une proposition d'écoute synthétique pour penser la texture, l'espace et la durée.</p>`
+          : `<p style="margin:0;">Projet éditorial et de recherche sonore animé par <strong>Louis Vedovati</strong>, entre archives vinyles, field recording et écriture critique.</p>`;
+      });
+    });
+
+    // Modale Rites (sans bloquer le bouton Play YouTube)
+    const dialog = document.getElementById("ritesDialog");
+    const openDialog = () => dialog.showModal();
+    document.getElementById("vinylRig").addEventListener("click", openDialog);
+    document.getElementById("ritesBannerTrigger").addEventListener("click", openDialog);
+    document.getElementById("openRitesLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      openDialog();
+    });
+    document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
+
+    const playBtn = document.getElementById("ritesYoutubePlay");
+    playBtn.href = RITES_META.youtubeUrl;
+    playBtn.addEventListener("click", (e) => e.stopPropagation());
+
+    // Newsletter locale
+    document.getElementById("newsletterForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Inscription enregistrée localement pour cette maquette.");
+      e.target.reset();
+    });
+
+    // Visualiseur analogique canvas réactif
+    const stage = document.getElementById("waveStage");
+    const canvas = document.getElementById("waveCanvas");
+    const ctx = canvas.getContext("2d");
+    let pointer = { x: 0.5, y: 0.5, active: false };
+
+    const resize = () => {
+      const rect = stage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    window.addEventListener("resize", resize);
+    resize();
+
+    stage.addEventListener("pointermove", (e) => {
+      const r = stage.getBoundingClientRect();
+      pointer = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, active: true };
+    });
+    stage.addEventListener("pointerleave", () => {
+      pointer.active = false;
+    });
+
+    // Nappe sonore Web Audio optionnelle
+    let audioCtx = null;
+    let isPlaying = false;
+    const synthBtn = document.getElementById("synthToggle");
+    synthBtn.addEventListener("click", () => {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 110;
+        gain.gain.value = 0.03;
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start();
+        isPlaying = true;
+        synthBtn.textContent = "❚❚ Couper la nappe sonore";
+        return;
+      }
+      if (isPlaying) {
+        audioCtx.suspend();
+        isPlaying = false;
+        synthBtn.textContent = "▶ Écouter la nappe sonore";
+      } else {
+        audioCtx.resume();
+        isPlaying = true;
+        synthBtn.textContent = "❚❚ Couper la nappe sonore";
+      }
+    });
+
+    let t = 0;
+    function draw() {
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const styles = getComputedStyle(document.documentElement);
+      const accent = styles.getPropertyValue("--accent").trim() || "#d94324";
+      const line = styles.getPropertyValue("--border").trim() || "#c8beae";
+
+      const bars = Math.max(48, Math.floor(w / 14));
+      const focusX = pointer.x * w;
+      const ampBase = (0.35 + (1 - pointer.y) * 0.65) * (isPlaying ? 1.35 : 1);
+
+      for (let i = 0; i < bars; i++) {
+        const x = (i / (bars - 1)) * w;
+        const dist = Math.abs(x - focusX) / Math.max(180, w * 0.25);
+        const boost = pointer.active ? Math.max(0, 1 - dist) * 1.4 : 0;
+        const wave = Math.sin(t * 1.6 + i * 0.22) * 0.5 + 0.5;
+        const barH = (16 + wave * 96 * ampBase) * (1 + boost);
+
+        ctx.fillStyle = boost > 0.35 ? accent : line;
+        ctx.globalAlpha = boost > 0.35 ? 0.85 : 0.55;
+        ctx.fillRect(x - 2, h / 2 - barH / 2, 4, barH);
+      }
+
+      ctx.globalAlpha = 0.9;
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 8) {
+        const nx = x / w;
+        const y = h / 2 + Math.sin(nx * Math.PI * 4 + t * 2.1) * (18 + (1 - pointer.y) * 34);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      t += 0.025;
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
 </body>
 </html>
