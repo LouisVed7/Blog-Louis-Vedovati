@@ -58,7 +58,7 @@
       </div>
 
       <div class="hero-vinyl-stage">
-        <div id="vinylContainer" class="vinyl-container" role="button" tabindex="0" aria-label="Lire ou mettre en pause le disque">
+        <a id="vinylContainer" href="chronique.html?id=5" class="vinyl-container" aria-label="Lire la chronique de Rites — Electric Circus">
           <div class="vinyl-disc">
             <div class="vinyl-grooves"></div>
             <div class="vinyl-label">
@@ -68,34 +68,23 @@
             <div class="vinyl-spindle"></div>
           </div>
           <div class="album-sleeve">
-            <svg class="sleeve-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="sleeveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#15161a"/>
-                  <stop offset="55%" stop-color="#6e1f12"/>
-                  <stop offset="100%" stop-color="#e84c2b"/>
-                </linearGradient>
-              </defs>
-              <rect width="300" height="300" fill="url(#sleeveGrad)"/>
-              <circle cx="220" cy="85" r="78" fill="none" stroke="rgba(244,241,234,0.22)" stroke-width="1"/>
-              <circle cx="220" cy="85" r="52" fill="none" stroke="rgba(244,241,234,0.35)" stroke-width="1"/>
-            </svg>
+            <img src="images/circus.jpg" alt="Pochette de l'album Rites par Electric Circus" class="sleeve-art">
             <div class="sleeve-typography">
-              <span class="sleeve-top">ÉDITION SILLON // 01</span>
+              <span class="sleeve-top">DERNIÈRE CHRONIQUE // 05</span>
               <div>
-                <div class="sleeve-artist">KLEIN / VEDOVATI</div>
-                <div class="sleeve-album">Études pour Béton &amp; Mer</div>
+                <div class="sleeve-artist">ELECTRIC CIRCUS</div>
+                <div class="sleeve-album">Rites</div>
               </div>
             </div>
           </div>
-        </div>
+        </a>
 
         <div id="visualizerBar" class="visualizer-bar" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span>
         </div>
-        <p class="vinyl-caption">CLIQUEZ SUR LE VINYLE POUR DÉCLENCHER LA SYNTHÈSE</p>
+        <p class="vinyl-caption">CLIQUEZ SUR LA POCHETTE POUR OUVRIR LA CHRONIQUE</p>
       </div>
     </section>
 
@@ -121,9 +110,9 @@
       <div class="section-header">
         <div>
           <span class="section-num">02 / SÉLECTIONS</span>
-          <h2 class="section-title">Mixtapes de chevet</h2>
+          <h2 class="section-title">Favoris d’albums</h2>
         </div>
-        <span class="section-sub">ASSEMBLAGES THÉMATIQUES</span>
+        <span class="section-sub">MORCEAUX CHOISIS</span>
       </div>
 
       <div id="playlistsGrid" class="playlists-grid"></div>
@@ -162,12 +151,7 @@
         <div id="subtab-presentation" class="subtab-content active">
           <div class="profile-grid">
             <div class="portrait-box">
-              <img
-                src="images/louis.jpeg"
-                alt="Autoportrait de Louis Vedovati"
-                class="portrait-photo"
-                id="portraitFrame"
-              >
+              <img src="images/louis.jpeg" alt="Autoportrait de Louis Vedovati" class="portrait-photo" id="portraitFrame">
             </div>
             <div class="profile-text">
               <h3>Louis Vedovati</h3>
@@ -185,11 +169,7 @@
         <div id="subtab-pro" class="subtab-content">
           <div class="profile-grid">
             <div class="portrait-box">
-              <img
-                src="images/louis.jpeg"
-                alt="Autoportrait de Louis Vedovati"
-                class="portrait-photo"
-              >
+              <img src="images/louis.jpeg" alt="Autoportrait de Louis Vedovati" class="portrait-photo">
             </div>
             <div class="profile-text">
               <h3>Parcours professionnel &amp; engagements</h3>
@@ -210,11 +190,7 @@
         <div id="subtab-academique" class="subtab-content">
           <div class="profile-grid">
             <div class="portrait-box">
-              <img
-                src="images/louis.jpeg"
-                alt="Autoportrait de Louis Vedovati"
-                class="portrait-photo"
-              >
+              <img src="images/louis.jpeg" alt="Autoportrait de Louis Vedovati" class="portrait-photo">
             </div>
             <div class="profile-text">
               <h3>Parcours académique</h3>
@@ -235,11 +211,7 @@
         <div id="subtab-hobbies" class="subtab-content">
           <div class="profile-grid">
             <div class="portrait-box">
-              <img
-                src="images/louis.jpeg"
-                alt="Autoportrait de Louis Vedovati"
-                class="portrait-photo"
-              >
+              <img src="images/louis.jpeg" alt="Autoportrait de Louis Vedovati" class="portrait-photo">
             </div>
             <div class="profile-text">
               <h3>Hobbies &amp; passions</h3>
@@ -328,8 +300,8 @@
     <div class="dock-track">
       <div id="dockDisc" class="dock-disc"></div>
       <div class="dock-info">
-        <span id="dockCategory" class="dock-label">AMBIENT &amp; FIELD RECORDING</span>
-        <span id="dockTitle" class="dock-title">Études pour Béton &amp; Mer — KLEIN / VEDOVATI</span>
+        <span id="dockCategory" class="dock-label">JAZZ-FUNK &amp; AFROBEAT</span>
+        <span id="dockTitle" class="dock-title">Rites — ELECTRIC CIRCUS</span>
       </div>
     </div>
 
