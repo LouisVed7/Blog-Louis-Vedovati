@@ -1,255 +1,292 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SILLON — Le blog des musiques indépendantes</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SILLON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body id="top">
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
   <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#top">
-        <span class="brand-disc" aria-hidden="true"></span>
-        <span>SILLON.</span>
+    <div class="header-left">
+      <a href="index.html" class="brand-logo" aria-label="Accueil SILLON">
+        <svg class="logo-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
+          <circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 2"/>
+          <circle cx="14" cy="14" r="3" fill="#E84C2B"/>
+        </svg>
+        <span class="brand-text">SILLON<span class="dot">.</span></span>
       </a>
-
-      <nav class="site-nav" aria-label="Navigation principale">
-        <a href="#chroniques">Chroniques</a>
-        <a href="#selections">Sélections</a>
-        <a href="#a-propos">À propos</a>
-        <a href="#newsletter">Newsletter</a>
-      </nav>
-
-      <button type="button" id="themeToggle" class="theme-toggle">Mode nuit</button>
     </div>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#chroniques" class="nav-link active">Chroniques</a>
+      <a href="#playlists" class="nav-link">Sélections</a>
+      <a href="#a-propos" class="nav-link">À propos</a>
+    </nav>
+
+    <button id="themeToggle" class="theme-btn" type="button" aria-label="Changer de thème">
+      <span class="mode-indicator"></span>
+      <span id="themeLabel">MODE JOUR</span>
+    </button>
   </header>
 
-  <section class="sillon-wave-intro" aria-label="Visualiseur analogique SILLON">
-    <div class="wave-stage" id="waveStage">
-      <canvas id="waveCanvas" class="wave-canvas"></canvas>
-      <div class="wave-wordmark">SILLON</div>
-    </div>
-  </section>
+  <main>
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker">
+          <span class="badge-live">ARCHIVE</span>
+          <span>CRITIQUE MUSICALE, FIELD RECORDING &amp; VINYLES</span>
+        </div>
+        <h1 class="hero-title">Écouter ce qui <em>résiste</em> au silence.</h1>
+        <p class="hero-lead">
+          Un espace éditorial indépendant consacré aux musiques de traverse, aux enregistrements de terrain, aux rééditions et aux formes d’écoute attentives.
+        </p>
+        <div class="hero-actions">
+          <button id="heroPlayBtn" class="btn-primary" type="button">
+            <span id="heroPlayIcon">▶</span>
+            <span id="heroPlayText">Écouter la nappe sonore</span>
+          </button>
+          <a href="#chroniques" class="btn-secondary">Explorer les chroniques</a>
+        </div>
+      </div>
 
-  <main class="container">
-    <section class="hero">
-      <div class="hero-grid">
+      <div class="hero-vinyl-stage">
+        <a id="vinylContainer" href="chronique.html?id=5" class="vinyl-container" aria-label="Lire la chronique de Rites — Electric Circus">
+          <div class="vinyl-disc">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-label">
+              <span>SILLON</span>
+              <span>33 RPM</span>
+            </div>
+            <div class="vinyl-spindle"></div>
+          </div>
+          <div class="album-sleeve">
+            <img src="images/circus.jpg" alt="Pochette de l'album Rites par Electric Circus" class="sleeve-art">
+          </div>
+        </a>
+
+        <div id="visualizerBar" class="visualizer-bar" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="vinyl-caption">CLIQUEZ SUR LA POCHETTE POUR OUVRIR LA CHRONIQUE</p>
+      </div>
+    </section>
+
+    <section id="chroniques" class="section-block">
+      <div class="section-header">
         <div>
-          <div class="kicker">
-            <span class="kicker-tag">Archive</span>
-            <span>Critique musicale, field recording &amp; vinyles</span>
-          </div>
-          <h1>Écouter ce qui <em>résiste</em> au silence.</h1>
-          <p class="hero-lead">
-            Un espace éditorial indépendant consacré aux musiques de traverse, aux enregistrements de terrain,
-            aux rééditions et aux formes d'écoute attentives.
-          </p>
-          <div class="hero-actions">
-            <button type="button" id="synthToggle" class="btn btn-primary">▶ Écouter la nappe sonore</button>
-            <a href="#chroniques" class="btn btn-secondary">Explorer les chroniques</a>
-          </div>
+          <span class="section-num">01 / CHRONIQUES</span>
         </div>
-
-        <div class="vinyl-stage">
-          <div class="vinyl-rig" id="vinylRig" role="button" tabindex="0" aria-label="Ouvrir la chronique Rites">
-            <div class="vinyl-disc" aria-hidden="true"></div>
-            <img
-              class="vinyl-sleeve"
-              src="images/circus.jpg"
-              alt="Pochette de Rites — Electric Circus"
-            />
-          </div>
-          <div class="vinyl-caption">Cliquez sur la pochette pour ouvrir la chronique</div>
+        <div class="filter-bar" role="group" aria-label="Filtrer les chroniques">
+          <button class="filter-btn active" data-filter="all" type="button">Tout (0)</button>
+          <button class="filter-btn" data-filter="jazz" type="button">Jazz (0)</button>
+          <button class="filter-btn" data-filter="funk" type="button">Funk (0)</button>
         </div>
       </div>
+
+      <div id="articlesGrid" class="articles-grid"></div>
     </section>
 
-    <section id="chroniques" class="section">
-      <div class="section-head">
-        <span class="section-index">01 / Chroniques</span>
-        <div class="filters" role="group" aria-label="Filtrer les chroniques">
-          <button type="button" data-filter="all" class="is-active">Tout (1)</button>
-          <button type="button" data-filter="jazz">Jazz (1)</button>
-          <button type="button" data-filter="funk">Funk (1)</button>
-        </div>
-      </div>
-
-      <article class="chronicle-card" id="chronicleRites" data-tags="jazz funk">
-        <div class="chronicle-banner" id="ritesBannerTrigger">
-          <span class="chronicle-badge">Jazz &amp; Funk</span>
-
-          <img
-            class="chronicle-banner-full"
-            src="images/bandeau_rites_860x412@2x.jpg"
-            alt="Bandeau Rites — Electric Circus"
-          />
-
-          <a
-            id="ritesYoutubePlay"
-            class="chronicle-play-btn"
-            href="https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=lXFDBxASHCju_qRn"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Écouter Rites sur YouTube"
-          >▶</a>
-        </div>
-
-        <div class="chronicle-body">
-          <p class="chronicle-meta">Electric Circus · Killer Groove Records (2026)</p>
-          <h3 class="chronicle-title">Rites</h3>
-          <p class="chronicle-summary">
-            Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.
-          </p>
-          <div class="chronicle-footer">
-            <span>LECTURE : 4 MIN · AJOUT : 19 DÉCEMBRE 2026</span>
-            <a href="chronique.html?id=5" id="openRitesLink" class="read-link">Lire la page →</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section id="selections" class="section">
-      <div class="section-head">
-        <span class="section-index">02 / Sélections</span>
-        <span class="vinyl-caption">1 Album, 1 musique</span>
-      </div>
-      <div class="selection-card">
-        <img src="images/circus.jpg" alt="Mutual Convenience — Rites" />
-        <div class="chronicle-meta">Album Rites · Durée 04:31</div>
-        <h3 class="selection-title">Mutual Convenience</h3>
-        <p class="selection-desc">Electric Circus — morceau favori extrait de Rites.</p>
-        <a
-          class="btn btn-secondary"
-          href="https://youtu.be/VHgGfr_US8s?si=x9fbKwXQl3ExxvpK"
-          target="_blank"
-          rel="noopener noreferrer"
-        >▶ Lancer l'écoute</a>
-      </div>
-    </section>
-
-    <section id="a-propos" class="section">
-      <div class="section-head">
-        <span class="section-index">03 / À propos</span>
-      </div>
-      <div class="tabs" role="tablist">
-        <button type="button" data-tab="manifesto">Manifeste de la revue</button>
-        <button type="button" class="is-active" data-tab="team">Qui se cache derrière SILLON ?</button>
-      </div>
-      <div class="about-panel" id="aboutPanel">
-        <div class="subtabs" role="tablist">
-          <button type="button" class="is-active" data-subtab="presentation">Présentation</button>
-          <button type="button" data-subtab="pro">Parcours pro</button>
-          <button type="button" data-subtab="academic">Parcours académique</button>
-          <button type="button" data-subtab="hobbies">Hobbies</button>
-        </div>
-
-        <div class="about-profile" id="aboutSubpanel">
-          <img src="images/louis.jpeg" alt="Portrait de Louis Vedovati" />
-          <div>
-            <h3>Louis Vedovati</h3>
-            <p class="about-role" id="aboutRole">Chercheur en médias, écriture musicale &amp; aménagements d'usage.</p>
-            <p id="aboutText">
-              À la croisée des sciences de l'information, de la culture indépendante et de l'observation des territoires,
-              je conçois SILLON comme un carnet de travail ouvert.
-            </p>
-            <a href="#chroniques" class="btn btn-primary">Pour en savoir plus →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="newsletter" class="section">
-      <div class="newsletter-box">
+    <section id="playlists" class="section-block section-compact">
+      <div class="section-header">
         <div>
-          <span class="section-index">04 / Newsletter</span>
-          <h2 class="newsletter-title">Recevoir les prochaines écoutes</h2>
-          <p class="newsletter-desc">
-            Notes de terrain, chroniques indépendantes et sélections d'archives, sans algorithme ni bruit.
-          </p>
+          <span class="section-num">02 / SÉLECTIONS</span>
         </div>
+        <span class="section-sub">1 Album, 1 musique</span>
+      </div>
+
+      <div id="playlistsGrid" class="playlists-grid"></div>
+    </section>
+
+    <section id="a-propos" class="section-block section-compact">
+      <div class="section-header">
         <div>
-          <form class="newsletter-form" id="newsletterForm">
-            <input type="email" required placeholder="adresse@domaine.fr" aria-label="Adresse e-mail" />
-            <button type="submit">S'inscrire</button>
-          </form>
-          <p class="newsletter-note">
-            Enregistrement local dans ton navigateur pour cette maquette.
-          </p>
+          <span class="section-num">03 / À PROPOS</span>
         </div>
+      </div>
+
+      <div class="main-about-tabs">
+        <button class="about-tab-btn active" data-main-tab="manifeste" type="button">Manifeste de la revue</button>
+        <button class="about-tab-btn" data-main-tab="qui-se-cache" type="button">Qui se cache derrière SILLON ?</button>
+      </div>
+
+      <div id="tab-manifeste" class="about-panel active">
+        <p class="manifeste-lead">
+          <strong>SILLON</strong> défend une critique musicale lente, attentive aux contextes géographiques, aux pressages indépendants et aux frictions entre archives et création contemporaine.
+        </p>
+        <p class="profile-text">
+          Chaque chronique s’accompagne d’une proposition d’écoute synthétique pour penser la texture, l’espace et la durée plutôt que la simple consommation.
+        </p>
+      </div>
+
+      <div id="tab-qui-se-cache" class="about-panel">
+        <div class="subtabs-bar" role="tablist" aria-label="Sections de l'autoportrait">
+          <button class="subtab-btn active" data-subtab="presentation" role="tab" aria-selected="true" type="button">Présentation</button>
+          <button class="subtab-btn" data-subtab="pro" role="tab" aria-selected="false" type="button">Parcours pro</button>
+          <button class="subtab-btn" data-subtab="academique" role="tab" aria-selected="false" type="button">Parcours académique</button>
+          <button class="subtab-btn" data-subtab="hobbies" role="tab" aria-selected="false" type="button">Hobbies</button>
+        </div>
+
+        <div id="subtab-presentation" class="subtab-content active">
+          <div class="profile-grid">
+            <div class="portrait-box">
+              <img src="images/louis.jpeg" alt="Autoportrait de Louis Vedovati" class="portrait-photo" id="portraitFrame">
+            </div>
+            <div class="profile-text">
+              <h3>Louis Vedovati</h3>
+              <p class="profile-role">Chercheur en médias, écriture musicale &amp; aménagements d’usage.</p>
+              <p>
+                À la croisée des sciences de l’information, de la culture indépendante et de l’observation des territoires, je conçois SILLON comme un carnet de travail ouvert.
+              </p>
+              <div class="profile-actions">
+                <a href="autoportrait.html" class="btn-primary">Pour en savoir plus <span>→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="subtab-pro" class="subtab-content">
+          <div class="profile-grid">
+            <div class="portrait-box">
+              <img src="images/louis.jpeg" alt="Autoportrait de Louis Vedovati" class="portrait-photo">
+            </div>
+            <div class="profile-text">
+              <h3>Parcours professionnel &amp; engagements</h3>
+              <p class="profile-role">Architecture, médiation de la recherche, culture &amp; associations.</p>
+              <p>
+                En 2026, j’ai rejoint <strong>Nommos</strong> comme assistant à maîtrise d’usage (AMU) au sein d’une agence d’architecture et d’urbanisme, après un stage de mai à septembre 2026 au <strong>SIC.Lab Méditerranée</strong> consacré au diagnostic des espaces universitaires et à la programmation d’un futur lieu d’exposition de la recherche.
+              </p>
+              <p>
+                Mes engagements associatifs et éditoriaux complètent ce parcours : cofondation et présidence d’<strong>ADELPHES</strong> (2023–2024), service civique chez <strong>DEL’ART</strong>, volontariat au <strong>CIDFF 06</strong>, écriture musicale pour <strong>Nouvelle Vague</strong>, librairie avec <strong>Les Parleuses</strong> et photographie pour <strong>Mars Au Musée</strong>.
+              </p>
+              <div class="profile-actions">
+                <a href="autoportrait.html" class="btn-primary">Pour en savoir plus <span>→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="subtab-academique" class="subtab-content">
+          <div class="profile-grid">
+            <div class="portrait-box">
+              <img src="images/louis.jpeg" alt="Autoportrait de Louis Vedovati" class="portrait-photo">
+            </div>
+            <div class="profile-text">
+              <h3>Parcours académique</h3>
+              <p class="profile-role">Médias, humanités numériques, sociologie &amp; sciences de l’information.</p>
+              <p>
+                En Master 2 Médias et Humanités Numériques à l’<strong>Université Côte d’Azur</strong> (Nice), je suis représentant de promotion et je prépare un mémoire sur la silenciation de l’enfance queer et la spatialisation du rejet dans l’espace public et médiatique français.
+              </p>
+              <p>
+                En M1, j’ai terminé premier de promotion (mention Très Bien, bourse d’excellence « Recherche » EUR CREATES), après une licence SIC à Nice (major de promotion, mention Bien) et une première année de sociologie à Nantes.
+              </p>
+              <div class="profile-actions">
+                <a href="autoportrait.html" class="btn-primary">Pour en savoir plus <span>→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="subtab-hobbies" class="subtab-content">
+          <div class="profile-grid">
+            <div class="portrait-box">
+              <img src="images/louis.jpeg" alt="Autoportrait de Louis Vedovati" class="portrait-photo">
+            </div>
+            <div class="profile-text">
+              <h3>Hobbies &amp; passions</h3>
+              <p class="profile-role">Écoute, écritures multiples, vivant·es &amp; images.</p>
+              <p>
+                Au-delà de la musique (chroniques, vinyles et CD), j’aime lire des romans, des BD, des mangas, des essais, des beaux-livres, du théâtre et de la poésie, et pratiquer la photographie argentique et numérique.
+              </p>
+              <p>
+                Végétarien, je suis particulièrement sensible à l’écologie, à la nature, à la mise en commun des vivant·es et à l’aménagement de lieux accueillants et partagés.
+              </p>
+              <div class="profile-actions">
+                <a href="autoportrait.html" class="btn-primary">Pour en savoir plus <span>→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block section-compact">
+      <div class="newsletter-card">
+        <div class="newsletter-copy">
+          <span class="section-num">04 / NEWSLETTER</span>
+          <p class="newsletter-heading">Recevoir les prochaines écoutes</p>
+          <p>Notes de terrain, chroniques indépendantes et sélections d’archives, sans algorithme ni bruit.</p>
+        </div>
+        <form id="newsletterForm" class="newsletter-form" novalidate>
+          <div class="newsletter-row">
+            <input id="newsletterEmail" type="email" placeholder="adresse@domaine.fr" required>
+            <button type="submit" class="btn-primary">S’inscrire</button>
+          </div>
+          <span class="newsletter-note">Enregistrement local dans ton navigateur pour cette maquette.</span>
+          <p id="newsletterFeedback" class="newsletter-feedback" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer container">
+  <footer class="site-footer">
     <div class="footer-grid">
       <div>
-        <div class="brand footer-brand">
-          <span class="brand-disc" aria-hidden="true"></span>
-          <span>SILLON.</span>
-        </div>
-        <p class="footer-desc">
+        <a href="index.html" class="brand-logo">
+          <svg class="logo-mark" width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
+            <circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 2"/>
+            <circle cx="14" cy="14" r="3" fill="#E84C2B"/>
+          </svg>
+          <span class="brand-text">SILLON<span class="dot">.</span></span>
+        </a>
+        <p class="footer-tagline">
           Le blog des musiques indépendantes animées par Louis Vedovati.
         </p>
       </div>
+
       <div>
-        <h3>Navigation</h3>
-        <ul>
-          <li><a href="#chroniques">Chroniques ↗</a></li>
-          <li><a href="#selections">Sélections ↗</a></li>
-          <li><a href="#a-propos">À propos ↗</a></li>
-          <li><a href="#newsletter">Newsletter ↗</a></li>
+        <span class="footer-heading">NAVIGATION</span>
+        <ul class="footer-list">
+          <li><a href="#chroniques" class="footer-link-item">Chroniques <span class="arrow">↗</span></a></li>
+          <li><a href="#playlists" class="footer-link-item">Sélections <span class="arrow">↗</span></a></li>
+          <li><a href="#a-propos" class="footer-link-item">À propos <span class="arrow">↗</span></a></li>
         </ul>
       </div>
+
       <div>
-        <h3>Informations</h3>
-        <ul>
-          <li><a href="#top">Mentions légales ↗</a></li>
-          <li><a href="#top">Confidentialité ↗</a></li>
+        <span class="footer-heading">INFORMATIONS</span>
+        <ul class="footer-list">
+          <li><a href="mentions-legales.html" class="footer-link-item">Mentions légales <span class="arrow">↗</span></a></li>
+          <li><a href="politique-confidentialite.html" class="footer-link-item">Confidentialité <span class="arrow">↗</span></a></li>
         </ul>
       </div>
+
       <div>
-        <h3>Réseaux</h3>
-        <ul>
-          <li>
-            <a href="https://www.instagram.com/louisvedovati/" target="_blank" rel="noopener noreferrer">
-              Instagram ↗
-            </a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/louis-vedovati-45810b1bb" target="_blank" rel="noopener noreferrer">
-              LinkedIn ↗
-            </a>
-          </li>
+        <span class="footer-heading">RÉSEAUX</span>
+        <ul class="footer-list">
+          <li><a href="https://www.instagram.com/louisvedovati/" target="_blank" rel="noopener noreferrer" class="footer-link-item">Instagram <span class="arrow">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/louis-vedovati-45810b1bb" target="_blank" rel="noopener noreferrer" class="footer-link-item">LinkedIn <span class="arrow">↗</span></a></li>
         </ul>
       </div>
     </div>
+
     <div class="footer-bottom">
       <span>© 2026 SILLON — Louis Vedovati</span>
-      <span>Mentions légales · Confidentialité</span>
-    </div>
-  </footer>
-
-  <template id="teamTabTemplate">
-    <div class="subtabs" role="tablist">
-      <button type="button" class="is-active" data-subtab="presentation">Présentation</button>
-      <button type="button" data-subtab="pro">Parcours pro</button>
-      <button type="button" data-subtab="academic">Parcours académique</button>
-      <button type="button" data-subtab="hobbies">Hobbies</button>
-    </div>
-    <div class="about-profile" id="aboutSubpanel">
-      <img src="images/louis.jpeg" alt="Portrait de Louis Vedovati" />
-      <div>
-        <h3>Louis Vedovati</h3>
-        <p class="about-role" id="aboutRole">Chercheur en médias, écriture musicale &amp; aménagements d'usage.</p>
-        <p id="aboutText">
-          À la croisée des sciences de l'information, de la culture indépendante et de l'observation des territoires,
-          je conçois SILLON comme un carnet de travail ouvert.
-        </p>
-        <a href="#chroniques" class="btn btn-primary">Pour en savoir plus →</a>
+      <div class="footer-bottom-links">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="politique-confidentialite.html">Confidentialité</a>
       </div>
     </div>
-  </template>
+  </footer>
 
   <script src="script.js"></script>
 </body>
