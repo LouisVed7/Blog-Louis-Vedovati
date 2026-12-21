@@ -90,19 +90,21 @@ const articlesData = [
   },
   {
     id: 5,
-    category: "post-punk",
-    categoryLabel: "POST-PUNK & EXPÉRIMENTAL",
-    artist: "NOUVELLE VAGUE NOIRE",
-    title: "Signal Faible",
-    subtitle: "Guitares tranchantes et pulsations mécaniques.",
-    label: "INDÉPENDANT",
+    category: "dub",
+    categoryLabel: "JAZZ-FUNK & AFROBEAT",
+    artist: "ELECTRIC CIRCUS",
+    title: "Rites",
+    subtitle: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
+    label: "KILLER GROOVE RECORDS",
     year: "2026",
-    readTime: "5 MIN",
-    freq: [110, 130.81, 164.81, 220],
-    gradient: "linear-gradient(135deg, #18181a 0%, #4a1c1c 60%, #c93b2b 100%)",
+    readTime: "4 MIN",
+    freq: [98, 146.83, 196, 261.63],
+    gradient: "linear-gradient(135deg, #161418 0%, #7a2819 55%, #d99b26 100%)",
     content: [
-      "Un format court et tendu qui mise sur l'énergie brute et la clarté des arrangements.",
-      "Un repère parmi les sorties récentes de la scène indépendante."
+      "Avec Rites, le quintet turinois Electric Circus livre une sortie de fin d'année qui tombe exactement dans l'axe de SILLON : un disque indépendant, pensé comme une traversée instrumentale plutôt que comme une suite de singles calibrés.",
+      "Publié le 27 novembre 2026 chez Killer Groove Records, ce deuxième album prolonge l'histoire du groupe — déjà marquée par Canicola (2018) et des explorations liées aux musiques d'Afrique de l'Ouest — en assumant pleinement une écriture cinématographique.",
+      "De Smasher à High Fever ou Ogres, la tension repose sur l'équilibre entre la matière brute et le cadre : claviers tournoyants, pulsations jazz-funk seventies, afrobeat et échos dub qui creusent la profondeur de champ.",
+      "Sur Peter comme sur le final avec Azazel, Rites mise sur la circulation entre textures organiques et synthés vintage, offrant une écoute continue qui tient autant du disque de salon que de la bande originale imaginaire."
     ]
   }
 ];
@@ -436,6 +438,93 @@ function initSingleArticlePage() {
     singlePlayBtn.addEventListener("click", () => playTrack(id));
   }
 }
+
+/* =========================================================
+   INTERACTIONS : 3D, CURSEUR, SCROLL & CARTE SONORE
+   ========================================================= */
+document.addEventListener("mousemove", (e) => {
+  const cover = e.target.closest(".card-cover");
+  if (!cover) return;
+
+  const rect = cover.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width - 0.5;
+  const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+  cover.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.02)`;
+});
+
+document.addEventListener("mouseout", (e) => {
+  const cover = e.target.closest(".card-cover");
+  if (cover) cover.style.transform = "perspective(700px) rotateY(0deg) rotateX(0deg) scale(1)";
+});
+
+const cursorEl = document.getElementById("sillonCursor");
+
+if (cursorEl) {
+  document.addEventListener("mousemove", (e) => {
+    cursorEl.style.left = `${e.clientX}px`;
+    cursorEl.style.top = `${e.clientY}px`;
+
+    if (e.target.closest("#vinylContainer")) {
+      cursorEl.textContent = isPlaying ? "PAUSE" : "ÉCOUTER";
+      cursorEl.classList.add("visible");
+    } else if (e.target.closest(".article-card")) {
+      cursorEl.textContent = "LIRE →";
+      cursorEl.classList.add("visible");
+    } else {
+      cursorEl.classList.remove("visible");
+    }
+  });
+}
+
+const readProgress = document.getElementById("readProgress");
+if (readProgress) {
+  window.addEventListener("scroll", () => {
+    const doc = document.documentElement;
+    const scrolled = doc.scrollTop;
+    const total = doc.scrollHeight - doc.clientHeight;
+    readProgress.style.width = total > 0 ? `${(scrolled / total) * 100}%` : "0%";
+  });
+}
+
+const stationButtons = document.querySelectorAll(".station-btn");
+const soundmapMeta = document.getElementById("soundmapMeta");
+const soundmapTitle = document.getElementById("soundmapTitle");
+const soundmapDesc = document.getElementById("soundmapDesc");
+const soundmapPlayBtn = document.getElementById("soundmapPlayBtn");
+
+let selectedStationIndex = 0;
+
+function updateSoundmapPanel(index) {
+  const article = articlesData[index];
+  if (!article) return;
+  selectedStationIndex = index;
+
+  if (soundmapMeta) {
+    soundmapMeta.textContent = `${article.categoryLabel} • ${article.artist} (${article.year})`;
+  }
+  if (soundmapTitle) soundmapTitle.textContent = article.title;
+  if (soundmapDesc) soundmapDesc.textContent = article.subtitle;
+}
+
+stationButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    stationButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const idx = parseInt(btn.dataset.station, 10);
+    updateSoundmapPanel(idx);
+    playTrack(idx);
+  });
+});
+
+if (soundmapPlayBtn) {
+  soundmapPlayBtn.addEventListener("click", () => {
+    playTrack(selectedStationIndex);
+  });
+}
+
+updateSoundmapPanel(0);
 
 /* =========================================================
    INITIALISATION
