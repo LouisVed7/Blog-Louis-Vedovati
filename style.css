@@ -324,20 +324,24 @@ a { color: inherit; }
 
 .chronicle-banner {
   position: relative;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: center;
-  gap: 2rem;
-  padding: 2.25rem;
-  background: linear-gradient(95deg, #3b2216 0%, #6e3b18 54%, #b56d12 100%);
-  color: #f7f1e8;
+  aspect-ratio: 860 / 412;
+  background: var(--bg-elevated);
   cursor: pointer;
+  overflow: hidden;
+}
+
+.chronicle-banner-full {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .chronicle-badge {
   position: absolute;
   top: 1rem;
   left: 1rem;
+  z-index: 3;
   padding: 0.35rem 0.65rem;
   background: var(--bg);
   color: var(--text);
@@ -346,39 +350,6 @@ a { color: inherit; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 600;
-}
-
-.chronicle-banner-copy .artist {
-  margin: 0 0 0.35rem;
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #f4a28c;
-  font-weight: 700;
-}
-
-.chronicle-banner-copy h3 {
-  margin: 0 0 0.9rem;
-  font-family: var(--sans);
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
-  line-height: 1;
-  font-weight: 700;
-}
-
-.chronicle-banner-copy p {
-  margin: 0.25rem 0;
-  font-size: 1rem;
-  color: rgba(247, 241, 232, 0.92);
-}
-
-.chronicle-banner-cover {
-  width: 100%;
-  max-width: 300px;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  justify-self: center;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
 .chronicle-play-btn {
@@ -409,6 +380,8 @@ a { color: inherit; }
   color: var(--muted);
 }
 
+.chronicle-title { margin: 0 0 0.45rem; font-family: var(--serif); font-size: 1.6rem; }
+
 .chronicle-summary {
   margin: 0 0 1.35rem;
   font-family: var(--serif);
@@ -431,27 +404,30 @@ a { color: inherit; }
 
 .read-link { color: var(--accent); text-decoration: none; font-weight: 600; }
 
-.selection-card {
-  max-width: 340px;
+#selections .selection-card {
+  max-width: 360px;
+  margin-inline: auto;
   background: var(--surface);
   border: 1px solid var(--border);
   padding: 1.1rem;
 }
 
-.selection-card img {
+#selections .selection-card img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: center;
   display: block;
+  margin-inline: auto;
   margin-bottom: 0.9rem;
 }
 
 .selection-title { margin: 0.25rem 0; }
 .selection-desc { margin: 0 0 0.9rem; color: var(--muted); }
 
-.tabs { display: flex; gap: 0.6rem; margin-bottom: 1.1rem; }
+.tabs, .subtabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.1rem; }
 
-.tabs button {
+.tabs button, .subtabs button {
   appearance: none;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -459,6 +435,7 @@ a { color: inherit; }
   padding: 0.65rem 1rem;
   font-family: var(--mono);
   font-size: 0.78rem;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
@@ -466,6 +443,12 @@ a { color: inherit; }
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
+}
+
+.subtabs button.is-active {
+  background: var(--ink-btn);
+  border-color: var(--ink-btn);
+  color: var(--ink-btn-text);
 }
 
 .about-panel {
@@ -476,6 +459,24 @@ a { color: inherit; }
 
 .about-panel p { margin: 0 0 0.5rem; }
 .about-muted { margin: 0; color: var(--muted); }
+
+.about-profile {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.about-profile img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--border);
+}
+
+.about-profile h3 { margin: 0 0 0.45rem; font-family: var(--serif); font-size: 1.8rem; }
+.about-role { color: var(--accent); font-family: var(--mono); font-size: 0.85rem; }
 
 .newsletter-box {
   background: var(--bg-elevated);
@@ -565,6 +566,5 @@ dialog.reader-dialog {
 .dialog-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
 
 @media (max-width: 860px) {
-  .hero-grid, .chronicle-banner, .newsletter-box, .footer-grid { grid-template-columns: 1fr; }
-  .chronicle-banner { padding-top: 3.5rem; padding-bottom: 4.75rem; }
+  .hero-grid, .about-profile, .newsletter-box, .footer-grid { grid-template-columns: 1fr; }
 }
