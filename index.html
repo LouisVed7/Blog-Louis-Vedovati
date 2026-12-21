@@ -103,7 +103,7 @@
           </p>
           <div class="chronicle-footer">
             <span>LECTURE : 4 MIN · AJOUT : 19 DÉCEMBRE 2026</span>
-            <a href="#chronique-rites" id="openRitesLink" class="read-link">Lire la page →</a>
+            <a href="chronique.html?id=5" id="openRitesLink" class="read-link">Lire la page →</a>
           </div>
         </div>
       </article>
@@ -115,13 +115,13 @@
         <span class="vinyl-caption">1 Album, 1 musique</span>
       </div>
       <div class="selection-card">
-        <img src="images/circus.jpg" alt="Butter Chicken — Rites" />
-        <div class="chronicle-meta">Album Rites · Durée 03:45</div>
-        <h3 class="selection-title">Butter Chicken</h3>
+        <img src="images/circus.jpg" alt="Mutual Convenience — Rites" />
+        <div class="chronicle-meta">Album Rites · Durée 04:31</div>
+        <h3 class="selection-title">Mutual Convenience</h3>
         <p class="selection-desc">Electric Circus — morceau favori extrait de Rites.</p>
         <a
           class="btn btn-secondary"
-          href="https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=lXFDBxASHCju_qRn"
+          href="https://youtu.be/VHgGfr_US8s?si=x9fbKwXQl3ExxvpK"
           target="_blank"
           rel="noopener noreferrer"
         >▶ Lancer l'écoute</a>
@@ -133,17 +133,29 @@
         <span class="section-index">03 / À propos</span>
       </div>
       <div class="tabs" role="tablist">
-        <button type="button" class="is-active" data-tab="manifesto">Manifeste de la revue</button>
-        <button type="button" data-tab="team">Qui se cache derrière SILLON ?</button>
+        <button type="button" data-tab="manifesto">Manifeste de la revue</button>
+        <button type="button" class="is-active" data-tab="team">Qui se cache derrière SILLON ?</button>
       </div>
       <div class="about-panel" id="aboutPanel">
-        <p>
-          <strong>SILLON</strong> défend une critique musicale lente, attentive aux contextes géographiques,
-          aux pressages indépendants et aux frictions entre archives et création contemporaine.
-        </p>
-        <p class="about-muted">
-          Chaque chronique s'accompagne d'une proposition d'écoute synthétique pour penser la texture, l'espace et la durée plutôt que la simple consommation.
-        </p>
+        <div class="subtabs" role="tablist">
+          <button type="button" class="is-active" data-subtab="presentation">Présentation</button>
+          <button type="button" data-subtab="pro">Parcours pro</button>
+          <button type="button" data-subtab="academic">Parcours académique</button>
+          <button type="button" data-subtab="hobbies">Hobbies</button>
+        </div>
+
+        <div class="about-profile" id="aboutSubpanel">
+          <img src="images/louis.jpeg" alt="Portrait de Louis Vedovati" />
+          <div>
+            <h3>Louis Vedovati</h3>
+            <p class="about-role" id="aboutRole">Chercheur en médias, écriture musicale &amp; aménagements d'usage.</p>
+            <p id="aboutText">
+              À la croisée des sciences de l'information, de la culture indépendante et de l'observation des territoires,
+              je conçois SILLON comme un carnet de travail ouvert.
+            </p>
+            <a href="#chroniques" class="btn btn-primary">Pour en savoir plus →</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -172,7 +184,10 @@
   <footer class="site-footer container">
     <div class="footer-grid">
       <div>
-        <div class="brand footer-brand">SILLON.</div>
+        <div class="brand footer-brand">
+          <span class="brand-disc" aria-hidden="true"></span>
+          <span>SILLON.</span>
+        </div>
         <p class="footer-desc">
           Le blog des musiques indépendantes animées par Louis Vedovati.
         </p>
@@ -214,23 +229,6 @@
       <span>Mentions légales · Confidentialité</span>
     </div>
   </footer>
-
-  <dialog class="reader-dialog" id="ritesDialog">
-    <div class="chronicle-meta">LECTURE : 4 MIN · AJOUT : 19 DÉCEMBRE 2026</div>
-    <h2 class="dialog-title">Rites — Electric Circus</h2>
-    <p class="dialog-desc">
-      Killer Groove Records (2026). Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.
-    </p>
-    <div class="dialog-actions">
-      <a
-        class="btn btn-primary"
-        href="https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=lXFDBxASHCju_qRn"
-        target="_blank"
-        rel="noopener noreferrer"
-      >▶ Ouvrir sur YouTube</a>
-      <button type="button" class="btn btn-secondary" id="closeDialog">Fermer</button>
-    </div>
-  </dialog>
 
   <template id="teamTabTemplate">
     <div class="subtabs" role="tablist">
