@@ -99,7 +99,8 @@ if (waveStage && waveCanvas) {
       const dist = Math.abs(x - focusX) / Math.max(160, w * 0.25);
       const boost = pointer.active ? Math.max(0, 1 - dist) * 1.35 : 0;
       const wave = Math.sin(t * 1.6 + i * 0.22) * 0.5 + 0.5;
-      const barH = (12 + wave * 68 * ampBase) * (1 + boost);
+      const maxBar = Math.min(340, h * 0.58);
+      const barH = (20 + wave * maxBar * ampBase) * (1 + boost);
 
       ctx.fillStyle = boost > 0.35 ? accent : line;
       ctx.globalAlpha = boost > 0.35 ? 0.85 : 0.5;
