@@ -103,6 +103,7 @@ a {
   background: var(--bg);
   z-index: 100;
   transition: background-color 0.35s ease;
+   min-height: var(--header-h);
 }
 
 .header-left {
@@ -197,7 +198,8 @@ a {
 .wave-stage {
   position: relative;
   width: 100%;
-  min-height: clamp(360px, 54vh, 620px);
+  height: calc(100dvh - var(--header-h));
+  min-height: 520px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -219,8 +221,8 @@ a {
   z-index: 2;
   pointer-events: none;
   font-family: var(--serif);
-  font-size: clamp(4.75rem, 15.5vw, 12.5rem);
-  line-height: 0.88;
+  font-size: clamp(5.5rem, 18vw, 15.5rem);
+  line-height: 0.85;
   letter-spacing: 0.04em;
   color: var(--text);
   user-select: none;
