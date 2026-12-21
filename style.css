@@ -140,12 +140,14 @@ a {
   letter-spacing: 0.08em;
   color: var(--text-muted);
   text-decoration: none;
-  transition: color 0.2s;
+  transition: color 0.2s ease;
 }
 
 .nav-link:hover,
+.nav-link:focus-visible,
+.nav-link:active,
 .nav-link.active {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .theme-btn {
@@ -598,7 +600,7 @@ a {
 }
 
 /* =========================================================
-   PLAYLISTS & CARTE SONORE
+   PLAYLISTS
    ========================================================= */
 .playlists-grid {
   display: grid;
@@ -632,69 +634,6 @@ a {
 .playlist-desc {
   font-size: 0.9rem;
   color: var(--text-muted);
-}
-
-.soundmap-box {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  border: 1px solid var(--border);
-  background: var(--bg-elevated);
-}
-
-.soundmap-stations {
-  display: flex;
-  flex-direction: column;
-  border-right: 1px solid var(--border);
-}
-
-.station-btn {
-  text-align: left;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--border);
-  color: var(--text-muted);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  padding: 1.15rem 1.35rem;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-
-.station-btn:last-child {
-  border-bottom: none;
-}
-
-.station-btn:hover,
-.station-btn.active {
-  background: var(--accent-soft);
-  color: var(--text);
-  border-left: 3px solid var(--accent);
-}
-
-.soundmap-panel {
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-.soundmap-meta {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  color: var(--accent);
-}
-
-.soundmap-title {
-  font-family: var(--serif);
-  font-size: 2rem;
-  font-weight: 400;
-}
-
-.soundmap-desc {
-  color: var(--text-muted);
-  max-width: 52ch;
-  margin-bottom: 0.5rem;
 }
 
 /* =========================================================
@@ -977,7 +916,7 @@ a {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 2.5rem;
   align-items: start;
 }
@@ -1159,52 +1098,14 @@ a {
 }
 
 /* =========================================================
-   CURSEUR CONTEXTUEL
-   ========================================================= */
-.sillon-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 1000;
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.8);
-  transition: opacity 0.2s ease, transform 0.15s ease-out;
-}
-
-.sillon-cursor.visible {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-@media (hover: none), (pointer: coarse) {
-  .sillon-cursor {
-    display: none;
-  }
-}
-
-/* =========================================================
    RESPONSIVE
    ========================================================= */
 @media (max-width: 900px) {
   .hero-grid,
   .profile-grid,
   .newsletter-card,
-  .footer-grid,
-  .soundmap-box {
+  .footer-grid {
     grid-template-columns: 1fr;
-  }
-
-  .soundmap-stations {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
   }
 
   .newsletter-card {
