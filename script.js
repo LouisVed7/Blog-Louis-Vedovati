@@ -1,6 +1,8 @@
 const RITES_YOUTUBE_URL =
   "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=lXFDBxASHCju_qRn";
 
+const CHRONICLE_PAGE_URL = "chronique.html?id=5";
+
 const ABOUT_SUBTABS = {
   presentation: {
     role: "Chercheur en médias, écriture musicale & aménagements d'usage.",
@@ -26,6 +28,15 @@ if (themeToggle) {
     const isDark = document.documentElement.dataset.theme === "dark";
     document.documentElement.dataset.theme = isDark ? "light" : "dark";
     themeToggle.textContent = isDark ? "Mode nuit" : "Mode jour";
+  });
+}
+
+const brandLink = document.querySelector(".brand");
+if (brandLink) {
+  brandLink.addEventListener("click", () => {
+    brandLink.classList.remove("is-pulse");
+    void brandLink.offsetWidth;
+    brandLink.classList.add("is-pulse");
   });
 }
 
@@ -69,7 +80,7 @@ document.querySelectorAll(".tabs button").forEach((tab) => {
     if (!aboutPanel) return;
 
     if (tab.dataset.tab === "manifesto") {
-      aboutPanel.innerHTML = `<p><strong>SILLON</strong> défend une critique musicale lente, attentive aux contextes géographiques, aux pressages indépendants et aux frictions entre archives et création contemporaine.</p><p class="about-muted">Chaque chronique s'accompagne d'une proposition d'écoute synthétique pour penser la texture, l'espace et la durée plutôt que la simple consommation.</p>`;
+      aboutPanel.innerHTML = `<p>Projet éditorial et de recherche sonore animé par <strong>Louis Vedovati</strong>, entre archives vinyles, field recording et écriture critique.</p>`;
     } else if (teamTemplate) {
       aboutPanel.replaceChildren(teamTemplate.content.cloneNode(true));
       bindSubtabs();
@@ -77,15 +88,16 @@ document.querySelectorAll(".tabs button").forEach((tab) => {
   });
 });
 
-const dialog = document.getElementById("ritesDialog");
-const openDialog = () => dialog?.showModal();
-document.getElementById("vinylRig")?.addEventListener("click", openDialog);
-document.getElementById("ritesBannerTrigger")?.addEventListener("click", openDialog);
-document.getElementById("openRitesLink")?.addEventListener("click", (e) => {
-  e.preventDefault();
-  openDialog();
-});
-document.getElementById("closeDialog")?.addEventListener("click", () => dialog?.close());
+bindSubtabs();
+
+const goToChronicle = (e) => {
+  if (e) e.preventDefault();
+  window.location.href = CHRONICLE_PAGE_URL;
+};
+
+document.getElementById("vinylRig")?.addEventListener("click", goToChronicle);
+document.getElementById("ritesBannerTrigger")?.addEventListener("click", goToChronicle);
+document.getElementById("openRitesLink")?.addEventListener("click", goToChronicle);
 
 const playBtn = document.getElementById("ritesYoutubePlay");
 if (playBtn) {
