@@ -36,7 +36,7 @@ const ARTICLES = [
     year: 2026,
     category: "jazz",
     tags: ["jazz", "funk"],
-    badge: "JAZZ & FUNK",
+    badge: "JAZZ · FUNK",
     readTime: 4,
     date: "19 décembre 2026",
     coverImage: "images/bandeau_rites_860x412@2x.jpg",
