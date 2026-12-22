@@ -1,5 +1,34 @@
 const ARTICLES = [
   {
+    id: 7,
+    title: "De Facto",
+    subtitle: "Sixième album et retour du groupe new-yorkais dix-neuf ans après « Strength In Numbers ».",
+    artist: "Calla",
+    label: "Nuevo Leon Recordings",
+    year: 2026,
+    category: "indie-rock",
+    tags: ["indie-rock", "slowcore"],
+    badge: "INDIE ROCK · SLOWCORE",
+    readTime: 3,
+    date: "22 décembre 2026",
+    releaseDate: "9 octobre 2026",
+    coverImage: "images/calla_860x412_2x.jpg",
+    sleeveImage: "images/calla.jpg",
+    detailImage: "images/calla_1500x500.jpg",
+    playUrl: "https://youtube.com/playlist?list=OLAK5uy_kSe39Ku7bkrKNDwijDlhFPEdmRuLPeS1I&si=R48JM6BNTciy7n_J",
+    externalUrl: "https://callamusic.com/",
+    externalLabel: "Site officiel Calla",
+    excerpt: "Dix-neuf ans après « Strength In Numbers », Calla signe un retour sombre et théâtral entre glam, americana et reprises audacieuses.",
+    body: [
+      "Dix-neuf ans après « Strength In Numbers », Calla reprend le fil. Avec « De Facto », paru le 9 octobre chez Nuevo Leon Recordings, le label de son chanteur et guitariste Aurelio Valle, le groupe new-yorkais signe son sixième album et son véritable retour.",
+      "Formé à New York en 1997, Calla s’était fait connaître par un rock atmosphérique, avant de se mettre en retrait à partir de 2007. Les premiers signes de réveil sont venus en 2024 avec « Pick Your Battles », qui ouvre aujourd’hui le disque, suivi de plusieurs titres dévoilés au fil des mois.",
+      "« De Facto » reste fidèle à cet esprit sombre et enveloppant, tout en élargissant la palette vers des touches de glam et d’americana. Le groupe s’y autorise aussi deux reprises audacieuses : « Killer On The Rampage » d’Eddy Grant et « Sinnerman », dans une version inspirée par Nina Simone. Quant à « Paralyzed », il s’agit d’une relecture de « Stand Paralyzed », un morceau présent sur l’album de 2007, comme un pont entre les deux époques.",
+      "La pochette, avec sa photographie en noir et blanc prise sur un toit et son lettrage saumon, installe d’emblée un climat étrange et un peu théâtral. Une édition vinyle était aussi annoncée pour novembre.",
+      "Ni simple exercice de nostalgie ni rupture totale, « De Facto » montre un groupe qui revient avec son identité intacte et l’envie de la déplacer. Une bonne porte d’entrée pour découvrir Calla, et des retrouvailles attendues pour celles et ceux qui le suivaient déjà."
+    ]
+  },
+  
+  {
     id: 6,
     title: "Where We’re At",
     subtitle: "Deuxième album du duo français : indie pop, soul et soft disco enregistrées au Studio Ferber.",
