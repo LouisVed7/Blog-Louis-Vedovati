@@ -280,8 +280,10 @@ function initScrollSpy() {
 /* =========================================================
    BANDEAU ONDE SONORE INTERACTIF
    ========================================================= */
-const waveStage = document.getElementById("waveStage");
-const waveCanvas = document.getElementById("waveCanvas");
+function initWaveBanner() {
+  const waveStage = document.getElementById("waveStage");
+  const waveCanvas = document.getElementById("waveCanvas");
+  if (!waveStage || !waveCanvas) return;
 
 if (waveStage && waveCanvas) {
   const ctx = waveCanvas.getContext("2d");
