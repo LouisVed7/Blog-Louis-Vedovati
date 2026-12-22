@@ -241,6 +241,22 @@ filterButtons.forEach((btn) => {
 updateFilterCounts();
 renderArticles();
 
+/* Synchronisation du vinyle hero avec la dernière chronique */
+const vinylContainer = document.getElementById("vinylContainer");
+const latestArticle = ARTICLES[0];
+if (vinylContainer && latestArticle) {
+  vinylContainer.href = `chronique.html?id=${latestArticle.id}`;
+  vinylContainer.setAttribute(
+    "aria-label",
+    `Lire la chronique de ${latestArticle.title} — ${latestArticle.artist}`
+  );
+  const sleeveImg = vinylContainer.querySelector(".sleeve-art");
+  if (sleeveImg) {
+    sleeveImg.src = latestArticle.coverImage;
+    sleeveImg.alt = `Pochette de l'album ${latestArticle.title} par ${latestArticle.artist}`;
+  }
+}
+
 /* Sélections (index.html) */
 const playlistsGrid = document.getElementById("playlistsGrid");
 if (playlistsGrid) {
