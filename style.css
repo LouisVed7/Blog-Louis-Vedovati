@@ -318,8 +318,9 @@ a {
   margin-bottom: 1.2rem;
 }
 
-.hero-title em {
-  font-style: italic;
+.hero-title em,
+.hero-accent {
+  font-style: normal;
   color: var(--accent);
 }
 
