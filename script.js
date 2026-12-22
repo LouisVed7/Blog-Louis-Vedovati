@@ -596,8 +596,13 @@ function initSingleArticlePage() {
   if (!titleEl) return;
 
   const params = new URLSearchParams(window.location.search);
-  const id = Number(params.get("id"));
-  const article = ARTICLES.find((a) => a.id === id) || ARTICLES[0];
+  const rawId = params.get("id");
+  const id = Number(rawId);
+
+  const article = Number.isFinite(id) && id > 0
+    ? ARTICLES.find((a) => Number(a.id) === id)
+    : ARTICLES[0];
+
   if (!article) return;
 
   document.title = `${article.title} — ${article.artist} | SILLON.`;
@@ -640,7 +645,7 @@ function initSingleArticlePage() {
 
   const pagerEl = document.getElementById("articlePager");
   if (pagerEl) {
-    const idx = ARTICLES.findIndex((a) => a.id === article.id);
+    const idx = ARTICLES.findIndex((a) => Number(a.id) === Number(article.id));
     const prev = idx > 0 ? ARTICLES[idx - 1] : null;
     const next = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
 
