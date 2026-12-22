@@ -101,6 +101,76 @@ themeToggle?.addEventListener("click", () => {
   applyTheme(current === "dark" ? "paper" : "dark");
 });
 
+/* Navigation active (scrollspy + hash) */
+const navLinks = Array.from(document.querySelectorAll(".main-nav .nav-link"));
+
+function resolveSectionFromHref(href) {
+  if (!href || !href.includes("#")) return null;
+  const hash = href.slice(href.indexOf("#"));
+  if (!hash || hash === "#") return null;
+  if (document.querySelector(hash)) return document.querySelector(hash);
+  if (hash === "#apropos") return document.querySelector("#a-propos");
+  if (hash === "#a-propos") return document.querySelector("#apropos");
+  return null;
+}
+
+const navSections = navLinks
+  .map((link) => ({ link, section: resolveSectionFromHref(link.getAttribute("href")) }))
+  .filter((item) => item.section);
+
+function setActiveNavLink(activeLink) {
+  navLinks.forEach((link) => {
+    link.classList.toggle("active", link === activeLink);
+  });
+}
+
+function syncActiveNav() {
+  if (!navSections.length) return;
+
+  const header = document.querySelector(".site-header");
+  const offset = (header ? header.offsetHeight : 68) + 110;
+  const scrollPos = window.scrollY + offset;
+
+  const nearBottom =
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+  if (nearBottom) {
+    setActiveNavLink(navSections[navSections.length - 1].link);
+    return;
+  }
+
+  const hash = window.location.hash;
+  if (hash && window.scrollY < 120) {
+    const match = navSections.find((item) => {
+      const href = item.link.getAttribute("href") || "";
+      return href.endsWith(hash);
+    });
+    if (match) {
+      setActiveNavLink(match.link);
+      return;
+    }
+  }
+
+  let current = navSections[0];
+  for (const item of navSections) {
+    if (item.section.offsetTop <= scrollPos) {
+      current = item;
+    }
+  }
+  setActiveNavLink(current.link);
+}
+
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    setActiveNavLink(link);
+    link.blur();
+  });
+});
+
+window.addEventListener("scroll", syncActiveNav, { passive: true });
+window.addEventListener("hashchange", syncActiveNav);
+window.addEventListener("load", syncActiveNav);
+syncActiveNav();
+
 /* Bandeau interactif d'onde sonore */
 const waveStage = document.getElementById("waveStage");
 const waveCanvas = document.getElementById("waveCanvas");
@@ -212,6 +282,8 @@ function renderArticles() {
     ? ARTICLES
     : ARTICLES.filter((a) => a.tags.includes(activeFilter));
 
+  articlesGrid.classList.toggle("single-result", list.length === 1);
+
   articlesGrid.innerHTML = list.map((article) => `
     <article class="article-card">
       <div class="card-cover">
@@ -237,6 +309,7 @@ filterButtons.forEach((btn) => {
     activeFilter = btn.dataset.filter || "all";
     filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
     renderArticles();
+    syncActiveNav();
   });
 });
 
