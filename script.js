@@ -1,10 +1,38 @@
 const ARTICLES = [
   {
+    id: 6,
+    title: "Where We’re At",
+    subtitle: "Deuxième album du duo français : indie pop, soul et soft disco enregistrées au Studio Ferber.",
+    artist: "Tonique & Man",
+    label: "Tonique Records",
+    year: 2026,
+    category: "funk",
+    tags: ["funk"],
+    badge: "INDIE POP · SOUL · DISCO",
+    readTime: 4,
+    date: "22 décembre 2026",
+    releaseDate: "20 novembre 2026",
+    coverImage: "images/WWAT.jpg",
+    detailImage: "images/bandeau_tonique_860x412_2x.jpg",
+    playUrl: "https://youtube.com/playlist?list=OLAK5uy_lB0kLJMJnT7BIf2ZJ4inWGjDDqx_PLF8Q&si=rDltC3KqfeVZdEXI",
+    externalUrl: "https://www.toniqueandman.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaeZeXHK00yjOJpPfe3jkT6u_6k56yUr2cwskePUHB2iODjsFPgS1McjDrBMQg_aem_5b67zrlq-ms5SOpYwnXxOQ",
+    externalLabel: "Site officiel Tonique & Man",
+    excerpt: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
+    body: [
+      "Avec « Where We’re At », paru le 20 novembre chez Tonique Records, Tonique & Man signent un deuxième album chaleureux, à la croisée de l’indie pop, de la soul et d’une disco tout en douceur. Le duo français formé par Jean Tonique et Mi Man reste fidèle au groove qui a fait sa signature, mais y glisse une écriture plus mûre et plus personnelle.",
+      "Ce virage tient aussi à la vie des deux musiciens : tous deux récemment devenus pères, ils regardent le chemin parcouru, ce qu’ils ont construit et ce qui les pousse encore à créer.",
+      "Enregistré au mythique Studio Ferber, à Paris, le disque réunit douze titres pour un peu moins de quarante minutes. La pochette donne le ton : les deux complices y posent en studio, micros ouverts, entourés de claviers vintage (on reconnaît un Juno-60 et un DX7), d’une guitare et de racks de machines. Côté invités, la chanteuse mexicaine Girl Ultra prête sa voix à « Sometimes », tandis que le rappeur irlandais Rejjie Snow intervient sur « Alien », deux rencontres qui apportent de nouvelles textures à l’ensemble. Mixé par Jean Tonique et masterisé par Alex Gopher, l’album avait été annoncé par les singles « All The Feels » et « Your Lovin’ ». On y croise aussi « Miracle », « Letting You Go », « FOMO » et « Come And Get It », qui referme le disque.",
+      "Entre efficacité pop et confidences, « Where We’re At » ressemble à un point d’étape : celui d’un duo qui prend le temps de dire où il en est, sans quitter la piste de danse."
+    ]
+  },
+  
+  {
     id: 5,
     title: "Rites",
     subtitle: "Deuxième album du quintet turinois : un jazz-funk cinématique tendu entre claviers seventies, cuivres incisifs et respirations dub.",
     artist: "Electric Circus",
     label: "Killer Groove Records",
+    year: 2026,
     category: "jazz",
     tags: ["jazz", "funk"],
     badge: "JAZZ & FUNK",
@@ -269,18 +297,29 @@ if (singleTitle) {
   const coverEl = document.getElementById("singleCover");
   const bodyEl = document.getElementById("singleBody");
   const playLinkEl = document.getElementById("singlePlayLink");
-  const bandcampEl = document.getElementById("singleBandcampLink");
+  const externalLinkEl = document.getElementById("singleBandcampLink") || document.getElementById("singleExternalLink");
 
   if (catEl) catEl.textContent = article.badge;
   singleTitle.textContent = `${article.artist} — ${article.title}`;
   if (subEl) subEl.textContent = article.subtitle;
-  if (metaEl) metaEl.textContent = `${article.label} (${article.year}) · SORTIE : 27 NOVEMBRE 2026 · LECTURE : ${article.readTime} MIN · AJOUT : ${article.date.toUpperCase()}`;
+
+  const releaseText = article.releaseDate ? ` · SORTIE : ${article.releaseDate.toUpperCase()}` : "";
+  if (metaEl) {
+    metaEl.textContent = `${article.label} (${article.year})${releaseText} · LECTURE : ${article.readTime} MIN · AJOUT : ${article.date.toUpperCase()}`;
+  }
+
   if (coverEl) {
     coverEl.classList.add("single-article-banner");
     coverEl.innerHTML = `<img src="${article.detailImage}" alt="Bandeau ${article.artist} — ${article.title}">`;
   }
-  if (playLinkEl) playLinkEl.href = article.playUrl;
-  if (bandcampEl) bandcampEl.href = article.bandcampUrl;
+  if (playLinkEl && article.playUrl) playLinkEl.href = article.playUrl;
+  if (externalLinkEl) {
+    const url = article.externalUrl || article.bandcampUrl;
+    if (url) {
+      externalLinkEl.href = url;
+      externalLinkEl.textContent = `${article.externalLabel || "Bandcamp"} ↗`;
+    }
+  }
   if (bodyEl) bodyEl.innerHTML = article.body.map((p) => `<p>${p}</p>`).join("");
 }
 
