@@ -6,7 +6,7 @@
   <title>Politique de confidentialité — SILLON</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,13 +24,12 @@
         </svg>
         <span class="brand-text">SILLON<span class="dot">.</span></span>
       </a>
-      <span class="issue-tag">CONFIDENTIALITÉ &amp; RGPD</span>
     </div>
 
     <nav class="main-nav" aria-label="Navigation principale">
-      <a href="index.html#chroniques" class="nav-link">Chroniques</a>
+      <a href="index.html#articles" class="nav-link">Articles</a>
       <a href="index.html#playlists" class="nav-link">Sélections</a>
-      <a href="index.html#a-propos" class="nav-link">À propos</a>
+      <a href="index.html#apropos" class="nav-link">À propos</a>
       <a href="index.html#newsletter" class="nav-link">Newsletter</a>
     </nav>
 
@@ -99,11 +98,21 @@
           </svg>
           <span class="brand-text">SILLON<span class="dot">.</span></span>
         </a>
-        <p class="footer-tagline">BLOG INDÉPENDANT DE CRITIQUE MUSICALE.</p>
+        <p class="footer-tagline">Blog indépendant de critique musicale, chroniques et sélections d’écoute.</p>
       </div>
 
       <div class="footer-col">
-        <span class="footer-heading">RÉSEAUX PERSO</span>
+        <span class="footer-heading">Navigation</span>
+        <ul class="footer-list">
+          <li><a href="index.html#articles" class="footer-link-item">Articles</a></li>
+          <li><a href="index.html#playlists" class="footer-link-item">Sélections</a></li>
+          <li><a href="index.html#apropos" class="footer-link-item">À propos</a></li>
+          <li><a href="index.html#newsletter" class="footer-link-item">Newsletter</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-heading">Réseaux perso</span>
         <ul class="footer-list">
           <li>
             <a
@@ -131,7 +140,7 @@
       </div>
 
       <div class="footer-col">
-        <span class="footer-heading">INFORMATIONS LÉGALES</span>
+        <span class="footer-heading">Informations légales</span>
         <ul class="footer-list">
           <li>
             <a href="mentions-legales.html" class="footer-link-item">
@@ -152,36 +161,11 @@
     <div class="footer-bottom">
       <span>© 2026 SILLON — LOUIS VEDOVATI</span>
       <div class="footer-bottom-links">
-        <a href="https://louisved7.github.io/louis-vedovati/">PORTFOLIO PRINCIPAL ↗</a>
-        <a href="index.html">ACCUEIL ↑</a>
+        <a href="https://louisved7.github.io/louis-vedovati/" class="footer-link-item">Portfolio principal ↗</a>
+        <a href="index.html" class="footer-link-item">Accueil ↑</a>
       </div>
     </div>
   </footer>
-
-  <!-- Lecteur Audio Persistant -->
-  <div class="audio-dock" id="audioDock">
-    <div class="dock-track">
-      <div class="dock-disc" id="dockDisc"></div>
-      <div class="dock-info">
-        <span class="dock-label" id="dockCategory">SYNTHÈSE AMBIENT</span>
-        <strong class="dock-title" id="dockTitle">Études pour Béton &amp; Mer — Klein / Vedovati</strong>
-      </div>
-    </div>
-
-    <div class="dock-controls">
-      <button class="dock-btn" id="prevTrackBtn" title="Piste précédente">⏮</button>
-      <button class="dock-btn play-main" id="dockPlayBtn" title="Lecture / Pause">▶</button>
-      <button class="dock-btn" id="nextTrackBtn" title="Piste suivante">⏭</button>
-    </div>
-
-    <div class="dock-progress-wrap">
-      <span class="time-code" id="currentTime">00:00</span>
-      <div class="progress-bar" id="progressBar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <span class="time-code" id="totalTime">03:42</span>
-    </div>
-  </div>
 
   <script src="script.js"></script>
 </body>
