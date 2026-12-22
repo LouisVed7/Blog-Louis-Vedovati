@@ -1093,17 +1093,6 @@ a {
   justify-content: flex-end;
 }
 
-@media (max-width: 780px) {
-  .article-pager {
-    grid-template-columns: 1fr;
-  }
-
-  .pager-left,
-  .pager-right {
-    justify-content: stretch;
-  }
-}
-
 /* =========================================================
    FOOTER
    ========================================================= */
@@ -1316,7 +1305,16 @@ a {
   }
 
   .article-pager {
-    flex-direction: column;
+    grid-template-columns: 1fr;
+  }
+
+  .pager-left,
+  .pager-right {
+    justify-content: stretch;
+  }
+
+  .article-pager .btn-secondary {
+    width: 100%;
   }
 }
 
