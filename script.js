@@ -52,7 +52,7 @@ const ARTICLES = [
     detailImage: "images/bandeau_orange_rites_1500x500.jpg",
     playUrl: "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=aNr1FizznaxiJgdL",
     externalUrl: "https://electriccircus.bandcamp.com/album/rites",
-    externalLabel: "Écouter sur Bandcamp",
+    externalLabel: "Site officiel Electric Circus",
     excerpt: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
     body: [
       "Deuxième album d’Electric Circus, « Rites » est paru le 27 novembre chez Killer Groove Records. Le groupe turinois y mêle jazz-funk des années 70, afrobeat et psychédélisme, avec un goût prononcé pour les atmosphères de cinéma.",
