@@ -585,6 +585,13 @@ a {
   border: none;
   cursor: pointer;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  line-height: 1;
+  padding-left: 2px; /* centrage optique du triangle ▶ */
+  font-size: 0.9rem;
 }
 
 .card-body {
