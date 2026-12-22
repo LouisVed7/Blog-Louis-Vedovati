@@ -51,7 +51,7 @@ const ARTICLES = [
     sleeveImage: "images/circus.jpg",
     detailImage: "images/bandeau_orange_rites_1500x500.jpg",
     playUrl: "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=aNr1FizznaxiJgdL",
-    externalUrl: "https://electriccircus.bandcamp.com/album/rites",
+    externalUrl: "https://www.electriccircus.it/",
     externalLabel: "Site officiel Electric Circus",
     excerpt: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
     body: [
