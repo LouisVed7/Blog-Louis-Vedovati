@@ -19,6 +19,7 @@
   --vinyl-surface: radial-gradient(circle, #f6f4ef 0%, #e7e2d8 68%, #f2efe9 100%);
   --vinyl-groove: rgba(20, 20, 19, 0.09);
   --vinyl-border: rgba(255, 255, 255, 0.25);
+  --header-h: 72px;
 }
 
 [data-theme="paper"] {
