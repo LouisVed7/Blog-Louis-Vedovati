@@ -1071,6 +1071,8 @@ a {
   font-weight: 400;
   margin-bottom: 1.15rem;
   font-size: 0.92rem;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .article-pager {
@@ -1316,6 +1318,11 @@ a {
   .article-pager .btn-secondary {
     width: 100%;
   }
+
+  .single-article-body p {
+  text-align: left;
+  hyphens: none;
+}
 }
 
 @media (max-width: 540px) {
