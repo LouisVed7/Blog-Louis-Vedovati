@@ -1113,7 +1113,7 @@ a {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 780px) {
   .articles-grid {
     grid-template-columns: 1fr;
   }
