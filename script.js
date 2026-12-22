@@ -280,120 +280,85 @@ function initScrollSpy() {
 /* =========================================================
    BANDEAU ONDE SONORE INTERACTIF
    ========================================================= */
-function initWaveBanner() {
-  const canvas = document.getElementById("waveCanvas");
-  const stage = canvas?.parentElement;
-  if (!canvas || !stage) return;
+const waveStage = document.getElementById("waveStage");
+const waveCanvas = document.getElementById("waveCanvas");
 
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  let width = 0;
-  let height = 0;
-  let pointerX = 0.5;
-  let pointerY = 0.5;
-  let targetX = 0.5;
-  let targetY = 0.5;
-  let energy = 0;
-  let targetEnergy = 0;
+if (waveStage && waveCanvas) {
+  const ctx = waveCanvas.getContext("2d");
+  let pointer = { x: 0.5, y: 0.5, active: false };
+  let smoothX = 0.5;
+  let smoothY = 0.5;
   let t = 0;
 
-  function resize() {
+  const resize = () => {
+    const rect = waveStage.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = stage.clientWidth;
-    height = stage.clientHeight;
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
+    waveCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+    waveCanvas.height = Math.max(1, Math.round(rect.height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  resize();
-  window.addEventListener("resize", resize);
-
-  const onPointer = (e) => {
-    const rect = stage.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    targetX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    targetY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-    targetEnergy = 1;
   };
+  window.addEventListener("resize", resize);
+  resize();
 
-  stage.addEventListener("pointerenter", onPointer);
-  stage.addEventListener("pointermove", onPointer);
-  stage.addEventListener("pointerdown", onPointer);
-  stage.addEventListener("pointerleave", () => {
-    targetEnergy = 0;
+  waveStage.addEventListener("pointermove", (e) => {
+    const r = waveStage.getBoundingClientRect();
+    pointer = {
+      x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)),
+      y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)),
+      active: true,
+    };
+  });
+  waveStage.addEventListener("pointerleave", () => {
+    pointer.active = false;
   });
 
-  function draw() {
-    t += 0.028;
+  function drawWave() {
+    const w = waveStage.clientWidth;
+    const h = waveStage.clientHeight;
+    ctx.clearRect(0, 0, w, h);
 
-    pointerX += (targetX - pointerX) * 0.22;
-    pointerY += (targetY - pointerY) * 0.22;
-    energy += (targetEnergy - energy) * 0.16;
+    smoothX += (pointer.x - smoothX) * 0.18;
+    smoothY += (pointer.y - smoothY) * 0.18;
 
-    const isPaper = document.documentElement.getAttribute("data-theme") === "paper";
-    const accent =
-      getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#E84C2B";
-    const baseBar = isPaper ? "rgba(20, 20, 19, 0.24)" : "rgba(242, 239, 233, 0.24)";
+    const styles = getComputedStyle(document.documentElement);
+    const accent = styles.getPropertyValue("--accent").trim() || "#E84C2B";
+    const line = styles.getPropertyValue("--border").trim() || "rgba(242,239,233,0.18)";
 
-    ctx.clearRect(0, 0, width, height);
-    const midY = height * 0.5;
-    const count = Math.max(84, Math.floor(width / 10));
-    const step = width / count;
+    const bars = Math.max(40, Math.floor(w / 12));
+    const focusX = smoothX * w;
+    const ampBase = 0.35 + (1 - smoothY) * 0.65;
 
-    // Deux fuseaux proches (sans trou) mais plus fins qu'en 00.21.53
-    const spread = 0.055;
-    const center = 0.5 + (pointerX - 0.5) * 0.55;
-    const lobeA = Math.max(0.1, Math.min(0.82, center - spread));
-    const lobeB = Math.max(0.18, Math.min(0.9, center + spread));
+    for (let i = 0; i < bars; i++) {
+      const x = (i / (bars - 1)) * w;
+      const dist = Math.abs(x - focusX) / Math.max(160, w * 0.25);
+      const boost = pointer.active ? Math.max(0, 1 - dist) * 1.15 : 0;
+      const wave = Math.sin(t * 1.6 + i * 0.22) * 0.5 + 0.5;
+      const maxBar = Math.min(400, h * 0.62);
+      const barH = Math.min(h * 0.88, (24 + wave * maxBar * ampBase) * (1 + boost));
 
-    ctx.lineCap = "round";
-    for (let i = 0; i < count; i++) {
-      const x = (i + 0.5) * step;
-      const nx = x / width;
-
-      const idleOuter =
-        (Math.exp(-Math.pow((nx - 0.13) / 0.085, 2)) * 0.34 +
-          Math.exp(-Math.pow((nx - 0.87) / 0.085, 2)) * 0.32) *
-        (0.86 + 0.14 * Math.sin(t * 1.9 + i * 0.38));
-
-      const envA = Math.exp(-Math.pow((nx - lobeA) / 0.085, 2)) * (0.72 + 0.08 * Math.sin(t * 3.1));
-      const envB = Math.exp(-Math.pow((nx - lobeB) / 0.095, 2)) * (1.0 + 0.1 * Math.cos(t * 2.6));
-      const dualEnvelope = Math.min(1.05, Math.max(envA, envB) + Math.min(envA, envB) * 0.22);
-
-      const breath = 0.9 + 0.1 * Math.sin(t * 3.8 + i * 0.42);
-      const activeAmp = dualEnvelope * breath * energy;
-      const h = Math.max(4, (idleOuter * 0.52 + activeAmp * 0.72) * height * 0.36);
-
-      const isOrange = energy > 0.05 && dualEnvelope > 0.16;
-      ctx.strokeStyle = isOrange ? accent : baseBar;
-      ctx.lineWidth = isOrange ? 2.1 : 1.4;
-
-      ctx.beginPath();
-      ctx.moveTo(x, midY - h);
-      ctx.lineTo(x, midY + h);
-      ctx.stroke();
+      const isAccent = boost > 0.32;
+      ctx.fillStyle = isAccent ? accent : line;
+      ctx.globalAlpha = isAccent ? 0.88 : 0.52;
+      ctx.fillRect(x - 2, h / 2 - barH / 2, 4, barH);
     }
 
+    ctx.globalAlpha = 0.9;
     ctx.strokeStyle = accent;
-    ctx.lineWidth = 1.8;
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    for (let x = 0; x <= width; x += 4) {
-      const nx = x / width;
-      const pull = Math.exp(-Math.pow((nx - pointerX) / 0.2, 2)) * energy;
-      const y =
-        midY +
-        Math.sin(nx * Math.PI * 2.2 - t * 1.4) * (10 + energy * 8) +
-        (pointerY - 0.5) * 20 * pull;
+    for (let x = 0; x <= w; x += 8) {
+      const nx = x / w;
+      const y = h / 2 + Math.sin(nx * Math.PI * 4 + t * 2.1) * (14 + (1 - smoothY) * 26);
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
+    ctx.globalAlpha = 1;
 
-    requestAnimationFrame(draw);
+    t += 0.025;
+    requestAnimationFrame(drawWave);
   }
+  drawWave();
 }
 
 /* =========================================================
