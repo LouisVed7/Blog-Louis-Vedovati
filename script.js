@@ -134,7 +134,7 @@ const ALBUM_FAVORITES = [
     duration: "04:31",
     cover: "images/circus.jpg",
     desc: "Electric Circus — morceau favori extrait de Rites.",
-    url: "https://youtube.com/watch?v=Vthg2V_U5Bs"
+    url: "https://youtu.be/VHgGfr_US8s?si=z-0xPtOxFpI6vNXq"
   },
   {
     num: "03",
@@ -144,7 +144,7 @@ const ALBUM_FAVORITES = [
     duration: "03:17",
     cover: "images/WWAT.jpg",
     desc: "Tonique & Man — extrait de Where We're At, entre groove nocturne et refrain entêtant.",
-    url: "https://youtube.com/watch?v=NWvZ0DyIzoA"
+    url: "https://youtu.be/NYZOIDylznA?si=0GU5ee_NrYqqfTT3"
   }
 ];
 
