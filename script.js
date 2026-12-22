@@ -343,11 +343,11 @@ function initWaveBanner() {
     const count = Math.max(72, Math.floor(width / 11));
     const step = width / count;
 
-    // Deux fuseaux distincts qui suivent plus largement le curseur
-    const spread = 0.135;
+    // Deux lobes rapprochés et larges qui se rejoignent sans trou au centre
+    const spread = 0.06;
     const center = 0.5 + (pointerX - 0.5) * 0.65;
-    const lobeA = Math.max(0.08, Math.min(0.82, center - spread));
-    const lobeB = Math.max(0.18, Math.min(0.92, center + spread));
+    const lobeA = Math.max(0.08, Math.min(0.84, center - spread));
+    const lobeB = Math.max(0.16, Math.min(0.92, center + spread));
 
     ctx.lineCap = "round";
     for (let i = 0; i < count; i++) {
@@ -359,15 +359,15 @@ function initWaveBanner() {
           Math.exp(-Math.pow((nx - 0.88) / 0.11, 2)) * 0.34) *
         (0.82 + 0.18 * Math.sin(t * 1.9 + i * 0.38));
 
-      const envA = Math.exp(-Math.pow((nx - lobeA) / 0.075, 2)) * (0.9 + 0.1 * Math.sin(t * 3.1));
-      const envB = Math.exp(-Math.pow((nx - lobeB) / 0.078, 2)) * (1.0 + 0.12 * Math.cos(t * 2.6));
-      const dualEnvelope = Math.max(envA, envB);
+      const envA = Math.exp(-Math.pow((nx - lobeA) / 0.14, 2)) * (0.9 + 0.1 * Math.sin(t * 3.1));
+      const envB = Math.exp(-Math.pow((nx - lobeB) / 0.15, 2)) * (1.0 + 0.12 * Math.cos(t * 2.6));
+      const dualEnvelope = Math.min(1.25, Math.max(envA, envB) + Math.min(envA, envB) * 0.5);
 
       const breath = 0.86 + 0.14 * Math.sin(t * 3.8 + i * 0.42);
       const activeAmp = dualEnvelope * breath * energy;
       const h = Math.max(5, (idleOuter * 0.55 + activeAmp * 0.96) * height * 0.47);
 
-      const isOrange = energy > 0.05 && dualEnvelope > 0.3;
+      const isOrange = energy > 0.05 && dualEnvelope > 0.14;
       ctx.strokeStyle = isOrange ? accent : baseBar;
       ctx.lineWidth = isOrange ? 2.6 : 1.5;
 
