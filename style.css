@@ -633,11 +633,12 @@ a {
   grid-auto-columns: minmax(340px, calc(50% - 0.58rem));
   gap: 1.15rem;
   overflow-x: auto;
-  overflow-y: hidden;
+  overflow-y: clip;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding-inline: 2px;
-  padding-bottom: 0.55rem;
+  padding-top: 8px;
+  padding-inline: 4px;
+  padding-bottom: 14px;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
   -webkit-overflow-scrolling: touch;
