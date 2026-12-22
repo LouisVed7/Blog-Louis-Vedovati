@@ -41,7 +41,7 @@ const ARTICLES = [
     coverImage: "images/bandeau_rites_860x412@2x.jpg",
     detailImage: "images/bandeau_orange_rites_1500x500.jpg",
     playUrl: "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=oft8Pw0M7p_fmc2z",
-    bandcampUrl: "https://electriccircus.bandcamp.com",
+    bandcampUrl: "https://electriccircus3.bandcamp.com/album/rites",
     excerpt: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
     body: [
       "Avec Rites, le collectif turinois Electric Circus confirme qu’il ne cherche pas la nostalgie de carte postale. Là où tant de projets contemporains plaquent un vernis rétro sur des boucles figées, le groupe travaille l’album comme un rituel d’atelier : une mise en tension progressive des timbres, des espaces et des silences.",
