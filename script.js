@@ -193,7 +193,7 @@ function initCookieBanner() {
 }
 
 /* =========================================================
-   BARRE DE LECTURE
+   BARRE DE LECTURE & SCROLLSPY
    ========================================================= */
 function initReadProgress() {
   const bar = document.getElementById("readProgress");
@@ -204,6 +204,41 @@ function initReadProgress() {
     const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
     bar.style.width = `${pct}%`;
   }, { passive: true });
+}
+
+function initScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll('.main-nav .nav-link[href^="#"]'));
+  if (!navLinks.length) return;
+
+  const sections = navLinks
+    .map((link) => {
+      const id = link.getAttribute("href").slice(1);
+      const el = document.getElementById(id);
+      return el ? { link, el } : null;
+    })
+    .filter(Boolean);
+
+  if (!sections.length) return;
+
+  function updateActiveLink() {
+    const header = document.querySelector(".site-header");
+    const offset = (header ? header.offsetHeight : 68) + 24;
+    const scrollPos = window.scrollY + offset;
+
+    let current = sections[0];
+    for (const item of sections) {
+      if (item.el.offsetTop <= scrollPos) {
+        current = item;
+      }
+    }
+
+    navLinks.forEach((link) => link.classList.remove("active"));
+    current.link.classList.add("active");
+  }
+
+  window.addEventListener("scroll", updateActiveLink, { passive: true });
+  window.addEventListener("resize", updateActiveLink, { passive: true });
+  updateActiveLink();
 }
 
 /* =========================================================
@@ -322,7 +357,7 @@ function initHeroVinyl() {
   if (caption) caption.textContent = `${featured.artist} — ${featured.title} (${featured.year})`;
 
   const togglePlay = (e) => {
-    if (e && e.metaKey || e && e.ctrlKey) return;
+    if ((e && e.metaKey) || (e && e.ctrlKey)) return;
     container?.classList.toggle("playing");
     viz?.classList.toggle("active");
   };
@@ -348,6 +383,25 @@ function enableArticlesWheelScroll() {
     },
     { passive: false }
   );
+
+  const wrapper = grid.parentElement;
+  if (!wrapper || wrapper.querySelector(".articles-nav-arrows")) return;
+
+  const nav = document.createElement("div");
+  nav.className = "articles-nav-arrows";
+  nav.innerHTML = `
+    <button type="button" class="btn-secondary articles-prev" aria-label="Articles précédents">←</button>
+    <button type="button" class="btn-secondary articles-next" aria-label="Articles suivants">→</button>
+  `;
+  wrapper.insertBefore(nav, grid);
+
+  const step = () => Math.max(320, grid.clientWidth * 0.85);
+  nav.querySelector(".articles-prev")?.addEventListener("click", () => {
+    grid.scrollBy({ left: -step(), behavior: "smooth" });
+  });
+  nav.querySelector(".articles-next")?.addEventListener("click", () => {
+    grid.scrollBy({ left: step(), behavior: "smooth" });
+  });
 }
 
 function renderArticles(filter = "all") {
@@ -567,6 +621,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initCookieBanner();
   initReadProgress();
+  initScrollSpy();
   initWaveBanner();
   initHeroVinyl();
   renderArticles("all");
