@@ -428,9 +428,11 @@ function enableArticlesWheelScroll() {
     },
     { passive: false }
   );
-
+   
   const wrapper = grid.parentElement;
   if (!wrapper || wrapper.querySelector(".articles-nav-arrows")) return;
+
+  wrapper.style.position = "relative";
 
   const nav = document.createElement("div");
   nav.className = "articles-nav-arrows";
