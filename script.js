@@ -347,3 +347,26 @@ if (readProgress) {
     readProgress.style.width = `${pct}%`;
   }, { passive: true });
 }
+
+/* Bandeau cookies / consentement */
+const CONSENT_KEY = "sillon-cookie-consent";
+const cookieBanner = document.getElementById("cookieBanner");
+const cookieAccept = document.getElementById("cookieAccept");
+const cookieRefuse = document.getElementById("cookieRefuse");
+
+function getCookieConsent() {
+  return localStorage.getItem(CONSENT_KEY);
+}
+
+function setCookieConsent(value) {
+  localStorage.setItem(CONSENT_KEY, value);
+  if (cookieBanner) cookieBanner.hidden = true;
+  window.dispatchEvent(new CustomEvent("sillon:consent", { detail: { consent: value } }));
+}
+
+if (cookieBanner && !getCookieConsent()) {
+  cookieBanner.hidden = false;
+}
+
+cookieAccept?.addEventListener("click", () => setCookieConsent("accepted"));
+cookieRefuse?.addEventListener("click", () => setCookieConsent("refused"));
