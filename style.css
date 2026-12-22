@@ -63,7 +63,8 @@ textarea {
 body {
   background-color: var(--bg);
   color: var(--text);
-  line-height: 1.65;
+  font-size: 0.95rem;
+  line-height: 1.6;
   transition: background-color 0.35s ease, color 0.35s ease;
   padding-bottom: 0;
   overflow-x: hidden;
@@ -105,7 +106,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.15rem 4vw;
+  padding: 1.05rem 4vw;
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -139,7 +140,7 @@ a {
 
 .brand-text {
   font-family: var(--serif);
-  font-size: 2rem;
+  font-size: 1.85rem;
   letter-spacing: -0.02em;
 }
 
@@ -149,13 +150,13 @@ a {
 
 .main-nav {
   display: flex;
-  gap: 2rem;
+  gap: 1.75rem;
 }
 
 .nav-link {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--text-muted);
@@ -179,8 +180,8 @@ a {
   color: var(--text);
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.72rem;
-  padding: 0.45rem 0.85rem;
+  font-size: 0.68rem;
+  padding: 0.42rem 0.8rem;
   cursor: pointer;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -208,7 +209,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  padding: 1.15rem 1.4rem;
+  padding: 1.1rem 1.35rem;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
@@ -221,7 +222,7 @@ a {
 .cookie-title {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--accent);
@@ -231,7 +232,7 @@ a {
 .cookie-text {
   font-family: var(--display);
   font-weight: 500;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
   max-width: 62ch;
 }
@@ -293,7 +294,7 @@ a {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 4rem;
-  padding: 4.5rem 4vw;
+  padding: 4.25rem 4vw;
   border-bottom: 1px solid var(--border);
   align-items: center;
 }
@@ -304,11 +305,11 @@ a {
   gap: 0.75rem;
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.2rem;
 }
 
 .badge-live {
@@ -320,11 +321,11 @@ a {
 
 .hero-title {
   font-family: var(--display);
-  font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+  font-size: clamp(2.25rem, 3.8vw, 3.55rem);
   font-weight: 800;
   letter-spacing: -0.025em;
-  line-height: 1.04;
-  margin-bottom: 1.5rem;
+  line-height: 1.06;
+  margin-bottom: 1.35rem;
 }
 
 .hero-title em {
@@ -334,11 +335,11 @@ a {
 
 .hero-lead {
   font-family: var(--display);
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 500;
   color: var(--text-muted);
   max-width: 58ch;
-  margin-bottom: 2rem;
+  margin-bottom: 1.85rem;
 }
 
 .hero-actions {
@@ -351,10 +352,10 @@ a {
 .btn-secondary {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  padding: 0.85rem 1.4rem;
+  padding: 0.8rem 1.3rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -483,7 +484,7 @@ a {
   text-align: center;
   font-family: var(--display);
   font-weight: 800;
-  font-size: 0.56rem;
+  font-size: 0.54rem;
   letter-spacing: 0.04em;
   line-height: 1.25;
   padding: 0.4rem;
@@ -532,7 +533,7 @@ a {
 .vinyl-caption {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -561,7 +562,7 @@ a {
 .section-num {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--accent);
@@ -571,16 +572,16 @@ a {
 
 .section-title {
   font-family: var(--display);
-  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-size: clamp(1.75rem, 2.7vw, 2.35rem);
   font-weight: 800;
   letter-spacing: -0.025em;
-  line-height: 1.1;
+  line-height: 1.12;
 }
 
 .section-sub {
   font-family: var(--display);
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
 }
 
@@ -596,9 +597,9 @@ a {
   color: var(--text-muted);
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   letter-spacing: 0.03em;
-  padding: 0.45rem 0.85rem;
+  padding: 0.42rem 0.8rem;
   cursor: pointer;
 }
 
@@ -654,7 +655,7 @@ a {
   color: var(--text);
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 0.25rem 0.55rem;
@@ -684,7 +685,7 @@ a {
 }
 
 .card-body {
-  padding: 1.5rem;
+  padding: 1.35rem 1.45rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -695,26 +696,26 @@ a {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   color: var(--text-muted);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.55rem;
 }
 
 .card-title {
   font-family: var(--display);
-  font-size: 1.85rem;
+  font-size: 1.5rem;
   font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
-  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.65rem;
 }
 
 .card-excerpt {
   font-family: var(--display);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.35rem;
   flex: 1;
 }
 
@@ -723,11 +724,11 @@ a {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding-top: 1rem;
+  padding-top: 0.9rem;
   border-top: 1px solid var(--border);
   font-family: var(--display);
   font-weight: 600;
-  font-size: 0.72rem;
+  font-size: 0.65rem;
 }
 
 .card-footer > span {
@@ -779,7 +780,7 @@ a {
 .playlist-num {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent);
@@ -787,17 +788,17 @@ a {
 
 .playlist-title {
   font-family: var(--display);
-  font-size: 1.45rem;
+  font-size: 1.28rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  margin: 0.25rem 0 0.45rem;
+  margin: 0.25rem 0 0.4rem;
 }
 
 .playlist-desc {
   font-family: var(--display);
   font-weight: 500;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
 /* =========================================================
@@ -818,10 +819,10 @@ a {
   color: var(--text-muted);
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 0.65rem 1rem;
+  padding: 0.6rem 0.95rem;
   cursor: pointer;
 }
 
@@ -850,7 +851,7 @@ a {
 
 .manifeste-lead {
   font-family: var(--display);
-  font-size: 1.25rem;
+  font-size: 1.12rem;
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.35;
@@ -882,7 +883,7 @@ a {
 
 .profile-text h3 {
   font-family: var(--display);
-  font-size: 2rem;
+  font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   margin-bottom: 0.4rem;
@@ -891,20 +892,21 @@ a {
 .profile-role {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   color: var(--accent);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .profile-text p {
   font-family: var(--display);
   font-weight: 500;
-  margin-bottom: 0.85rem;
+  font-size: 0.92rem;
+  margin-bottom: 0.8rem;
   color: var(--text-muted);
 }
 
 .profile-actions {
-  margin-top: 1.25rem;
+  margin-top: 1.15rem;
 }
 
 /* =========================================================
@@ -913,7 +915,7 @@ a {
 .newsletter-card {
   border: 1px solid var(--border);
   background: var(--bg-elevated);
-  padding: 2rem 2.25rem;
+  padding: 1.9rem 2.15rem;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: 2rem;
@@ -923,6 +925,7 @@ a {
 .newsletter-copy p:last-child {
   font-family: var(--display);
   font-weight: 500;
+  font-size: 0.9rem;
   color: var(--text-muted);
 }
 
@@ -934,19 +937,19 @@ a {
 .newsletter-row input {
   flex: 1;
   min-width: 0;
-  padding: 0.8rem 1rem;
+  padding: 0.76rem 0.95rem;
   background: var(--bg);
   border: 1px solid var(--border);
   color: var(--text);
   font-family: var(--display);
   font-weight: 500;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
 .newsletter-note {
   display: block;
   font-family: var(--display);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
   margin-top: 0.5rem;
 }
@@ -954,7 +957,7 @@ a {
 .newsletter-feedback {
   font-family: var(--display);
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--accent);
   margin-top: 0.4rem;
 }
@@ -972,7 +975,7 @@ a {
   display: inline-block;
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-muted);
@@ -987,7 +990,7 @@ a {
 .article-cat-tag {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -995,17 +998,17 @@ a {
 
 .single-article-title {
   font-family: var(--display);
-  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
   font-weight: 800;
   letter-spacing: -0.025em;
-  line-height: 1.05;
+  line-height: 1.06;
   margin: 0.4rem 0 0.75rem;
 }
 
 .single-article-subtitle {
   font-family: var(--display);
   font-weight: 500;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   color: var(--text-muted);
   margin-bottom: 0.75rem;
 }
@@ -1013,7 +1016,7 @@ a {
 .single-article-meta {
   font-family: var(--display);
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   margin-bottom: 2rem;
 }
@@ -1041,8 +1044,8 @@ a {
 .single-article-body p {
   font-family: var(--display);
   font-weight: 400;
-  margin-bottom: 1.25rem;
-  font-size: 1.02rem;
+  margin-bottom: 1.2rem;
+  font-size: 0.96rem;
 }
 
 .article-pager {
@@ -1058,14 +1061,14 @@ a {
    FOOTER
    ========================================================= */
 .site-footer {
-  padding: 3.5rem 4vw 2.25rem;
+  padding: 3.25rem 4vw 2rem;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1.4fr repeat(3, 1fr);
   gap: 2.5rem;
-  padding-bottom: 2.25rem;
+  padding-bottom: 2.15rem;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1073,7 +1076,7 @@ a {
   font-family: var(--display);
   font-weight: 500;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   margin-top: 0.75rem;
   max-width: 34ch;
 }
@@ -1082,24 +1085,24 @@ a {
   display: block;
   font-family: var(--display);
   font-weight: 700;
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .footer-list {
   list-style: none;
   display: grid;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 .footer-link-item {
   font-family: var(--display);
   font-weight: 500;
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
 }
 
 .footer-link-item:hover {
@@ -1111,10 +1114,10 @@ a {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  padding-top: 1.4rem;
+  padding-top: 1.35rem;
   font-family: var(--display);
   font-weight: 600;
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
 }
 
