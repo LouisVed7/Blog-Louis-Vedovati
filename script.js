@@ -321,23 +321,24 @@ function initWaveBanner() {
     active += (0.4 - active) * 0.02;
 
     const isPaper = document.documentElement.getAttribute("data-theme") === "paper";
-    const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#E84C2B";
-    const barColor = isPaper ? "rgba(20, 20, 19, 0.13)" : "rgba(242, 239, 233, 0.13)";
+    const accent =
+      getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#E84C2B";
+    const barColor = isPaper ? "rgba(20, 20, 19, 0.14)" : "rgba(242, 239, 233, 0.14)";
 
     ctx.clearRect(0, 0, width, height);
     const midY = height * 0.5;
-    const count = Math.max(70, Math.floor(width / 9));
+    const count = Math.max(60, Math.floor(width / 11));
     const step = width / count;
 
-    ctx.lineWidth = 1.25;
+    ctx.lineWidth = 2.1;
     for (let i = 0; i < count; i++) {
       const x = (i + 0.5) * step;
       const nx = x / width;
-      const left = Math.exp(-Math.pow((nx - 0.18) / 0.16, 2));
-      const right = Math.exp(-Math.pow((nx - 0.82) / 0.16, 2));
-      const hover = Math.exp(-Math.pow((nx - pointerX) / 0.14, 2)) * active;
-      const amp = (left + right) * 0.45 + hover * 0.55;
-      const h = Math.max(4, amp * (0.65 + 0.35 * Math.sin(t * 2.1 + i * 0.55)) * height * 0.38);
+      const left = Math.exp(-Math.pow((nx - 0.18) / 0.17, 2));
+      const right = Math.exp(-Math.pow((nx - 0.82) / 0.17, 2));
+      const hover = Math.exp(-Math.pow((nx - pointerX) / 0.15, 2)) * active;
+      const amp = (left + right) * 0.65 + hover * 0.85;
+      const h = Math.max(6, amp * (0.65 + 0.35 * Math.sin(t * 2.1 + i * 0.55)) * height * 0.48);
 
       ctx.strokeStyle = hover > 0.35 ? accent : barColor;
       ctx.beginPath();
@@ -347,13 +348,13 @@ function initWaveBanner() {
     }
 
     ctx.strokeStyle = accent;
-    ctx.lineWidth = 1.9;
+    ctx.lineWidth = 2.6;
     ctx.beginPath();
     for (let x = 0; x <= width; x += 5) {
       const nx = x / width;
       const y =
         midY +
-        Math.sin(nx * Math.PI * 2 + t * 1.2) * (10 + active * 14) * (1 - pointerY * 0.35);
+        Math.sin(nx * Math.PI * 2 + t * 1.2) * (20 + active * 26) * (1 - pointerY * 0.35);
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
