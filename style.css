@@ -56,7 +56,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 28px);
   font-size: 110%;
 }
 
@@ -72,7 +71,7 @@ body {
 
 section[id],
 .section-block[id] {
-  scroll-margin-top: calc(var(--header-h) + 28px);
+  scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
 a {
