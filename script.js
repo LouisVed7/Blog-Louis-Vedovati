@@ -425,10 +425,18 @@ function initHeroVinyl() {
   setText("vinylCaption", `${featured.artist} — ${featured.title} (${featured.year})`);
 
   container?.addEventListener("click", (e) => {
-    if ((e && e.metaKey) || (e && e.ctrlKey)) return;
-    container.classList.toggle("playing");
-    viz?.classList.toggle("active");
-  });
+  if (!e || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  const href = container.getAttribute("href");
+  if (!href) return;
+
+  e.preventDefault();
+  container.classList.add("playing");
+  viz?.classList.add("active");
+
+  window.setTimeout(() => {
+    window.location.href = href;
+  }, 180);
+});
 }
 
 /* =========================================================
