@@ -35,7 +35,7 @@ function parseFrenchDate(dateStr) {
 
 const ARTICLES = [
   {
-    id: 7,
+    id: 1,
     title: "De Facto",
     subtitle: "Sixième album et retour du groupe new-yorkais dix-neuf ans après « Strength In Numbers ».",
     artist: "Calla",
@@ -64,6 +64,31 @@ const ARTICLES = [
   },
   {
     id: 2,
+    title: "Where We're At",
+    subtitle: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
+    artist: "Tonique & Man",
+    label: "Tonique Records",
+    year: 2026,
+    category: "indie-pop",
+    tags: ["indie-pop", "soul", "disco"],
+    badge: "INDIE POP · SOUL · DISCO",
+    readTime: 4,
+    date: "29 novembre 2026",
+    releaseDate: "20 novembre 2026",
+    coverImage: "images/tonique-et-man_860x412_2x.jpg",
+    sleeveImage: "images/tonique-et-man.jpg",
+    detailImage: "images/tonique-et-man_1500x500.jpg",
+    playUrl: "https://youtube.com/playlist?list=OLAK5uy_example",
+    externalUrl: "https://toniqueandman.com/",
+    externalLabel: "Site officiel",
+    excerpt: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
+    body: [
+      "Avec « Where We're At », Tonique & Man livre un deuxième album lumineux et précis, où la clarté mélodique de l’indie pop dialogue avec la souplesse de la soul et du soft disco.",
+      "Enregistré au Studio Ferber, le disque profite d’une acoustique vivante et d’invités comme Girl Ultra et Rejjie Snow, qui s’intègrent sans jamais casser l’équilibre du duo."
+    ]
+  },
+  {
+    id: 3,
     title: "Rites",
     subtitle: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
     artist: "Electric Circus",
@@ -86,31 +111,6 @@ const ARTICLES = [
       "Formé à Turin autour d’une écriture collective attentive aux textures analogiques, Electric Circus revient avec « Rites », un deuxième album qui creuse le sillon d’un jazz-funk cinématique.",
       "Plutôt que de multiplier les démonstrations techniques, le quintet privilégie la tension rythmique, l’espace laissé aux silences et la chaleur des claviers seventies.",
       "Les échos dub viennent étirer les basses et déplacer le centre de gravité des morceaux, donnant à l’ensemble une allure de bande originale imaginaire."
-    ]
-  },
-  {
-    id: 1,
-    title: "Where We're At",
-    subtitle: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
-    artist: "Tonique & Man",
-    label: "Tonique Records",
-    year: 2026,
-    category: "indie-pop",
-    tags: ["indie-pop", "soul", "disco"],
-    badge: "INDIE POP · SOUL · DISCO",
-    readTime: 4,
-    date: "29 novembre 2026",
-    releaseDate: "20 novembre 2026",
-    coverImage: "images/tonique-et-man_860x412_2x.jpg",
-    sleeveImage: "images/tonique-et-man.jpg",
-    detailImage: "images/tonique-et-man_1500x500.jpg",
-    playUrl: "https://youtube.com/playlist?list=OLAK5uy_example",
-    externalUrl: "https://toniqueandman.com/",
-    externalLabel: "Site officiel",
-    excerpt: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
-    body: [
-      "Avec « Where We're At », Tonique & Man livre un deuxième album lumineux et précis, où la clarté mélodique de l’indie pop dialogue avec la souplesse de la soul et du soft disco.",
-      "Enregistré au Studio Ferber, le disque profite d’une acoustique vivante et d’invités comme Girl Ultra et Rejjie Snow, qui s’intègrent sans jamais casser l’équilibre du duo."
     ]
   }
 ].sort((a, b) => parseFrenchDate(a.date) - parseFrenchDate(b.date));
@@ -147,6 +147,12 @@ const ALBUM_FAVORITES = [
     url: "https://youtube.com/playlist?list=OLAK5uy_example"
   }
 ];
+
+function getArticlePageUrl(id) {
+  const isChronique = window.location.pathname.includes("chronique");
+  const base = isChronique ? "chronique.html" : "article.html";
+  return `${base}?id=${encodeURIComponent(id)}`;
+}
 
 /* =========================================================
    THÈME & COOKIES
@@ -199,20 +205,27 @@ function initReadProgress() {
   const bar = document.getElementById("readProgress");
   if (!bar) return;
 
-  window.addEventListener("scroll", () => {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
-    bar.style.width = `${pct}%`;
-  }, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+      bar.style.width = `${pct}%`;
+    },
+    { passive: true }
+  );
 }
 
 function initScrollSpy() {
-  const navLinks = Array.from(document.querySelectorAll('.main-nav .nav-link[href^="#"]'));
+  const navLinks = Array.from(document.querySelectorAll('.main-nav .nav-link[href*="#"]'));
   if (!navLinks.length) return;
 
   const sections = navLinks
     .map((link) => {
-      const id = link.getAttribute("href").slice(1);
+      const href = link.getAttribute("href") || "";
+      const hashIndex = href.indexOf("#");
+      if (hashIndex === -1) return null;
+      const id = href.slice(hashIndex + 1);
       const el = document.getElementById(id);
       return el ? { link, el } : null;
     })
@@ -250,6 +263,8 @@ function initWaveBanner() {
   if (!canvas || !stage) return;
 
   const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
   let width = 0;
   let height = 0;
   let pointerX = 0.5;
@@ -347,22 +362,24 @@ function initHeroVinyl() {
   const caption = document.getElementById("vinylCaption");
   const container = document.getElementById("vinylContainer");
   const viz = document.getElementById("visualizerBar");
+  const link = container?.closest("a") || document.getElementById("heroVinylLink");
 
   if (sleeveImg && featured.sleeveImage) {
     sleeveImg.src = featured.sleeveImage;
     sleeveImg.alt = `Pochette de ${featured.title} — ${featured.artist}`;
   }
+  if (link) {
+    link.href = getArticlePageUrl(featured.id);
+  }
   if (labelTitle) labelTitle.textContent = featured.title.toUpperCase();
   if (labelSub) labelSub.textContent = featured.artist.toUpperCase();
   if (caption) caption.textContent = `${featured.artist} — ${featured.title} (${featured.year})`;
 
-  const togglePlay = (e) => {
+  container?.addEventListener("click", (e) => {
     if ((e && e.metaKey) || (e && e.ctrlKey)) return;
-    container?.classList.toggle("playing");
+    container.classList.toggle("playing");
     viz?.classList.toggle("active");
-  };
-
-  container?.addEventListener("click", togglePlay);
+  });
 }
 
 /* =========================================================
@@ -422,11 +439,11 @@ function renderArticles(filter = "all") {
 
   grid.innerHTML = filtered
     .map((article) => {
-      const articleUrl = `article.html?id=${encodeURIComponent(article.id)}`;
+      const articleUrl = getArticlePageUrl(article.id);
       return `
         <article class="article-card">
           <div class="card-cover">
-            <img src="${article.coverImage}" alt="${article.artist} — ${article.title}" loading="lazy">
+            <img src="${article.coverImage}" alt="${article.artist} — ${article.title}" loading="lazy" onerror="this.style.opacity='0.15'">
             <span class="card-badge">${article.badge}</span>
             <a class="card-play-overlay" href="${article.playUrl}" target="_blank" rel="noopener noreferrer" aria-label="Écouter ${article.title}">▶</a>
           </div>
@@ -447,7 +464,7 @@ function renderArticles(filter = "all") {
   grid.scrollLeft = 0;
 }
 
-function initArticleFilters() {
+function updateFilterCounts() {
   const bar = document.getElementById("filterBar");
   if (!bar) return;
 
@@ -464,13 +481,25 @@ function initArticleFilters() {
 
   const buttons = bar.querySelectorAll(".filter-btn");
   buttons.forEach((btn) => {
-    const filter = btn.dataset.filter || "all";
+    const filter = (btn.dataset.filter || btn.getAttribute("data-filter") || "all").trim();
     const total =
       filter === "all"
         ? ARTICLES.length
         : ARTICLES.filter((a) => a.category === filter || (a.tags && a.tags.includes(filter))).length;
-    btn.textContent = `${labels[filter] || btn.textContent} (${total})`;
+    const baseLabel = labels[filter] || btn.textContent.replace(/\s*\(\d+\)\s*$/, "").trim();
+    btn.textContent = `${baseLabel} (${total})`;
+  });
+}
 
+function initArticleFilters() {
+  const bar = document.getElementById("filterBar");
+  if (!bar) return;
+
+  updateFilterCounts();
+
+  const buttons = bar.querySelectorAll(".filter-btn");
+  buttons.forEach((btn) => {
+    const filter = (btn.dataset.filter || btn.getAttribute("data-filter") || "all").trim();
     btn.addEventListener("click", () => {
       buttons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
@@ -495,7 +524,7 @@ function renderFavorites() {
     (item) => `
       <article class="playlist-card">
         <div>
-          <img class="playlist-cover" src="${item.cover}" alt="${item.title} — ${item.artist}" loading="lazy">
+          <img class="playlist-cover" src="${item.cover}" alt="${item.title} — ${item.artist}" loading="lazy" onerror="this.style.opacity='0.15'">
           <span class="playlist-num">ALBUM ${item.album.toUpperCase()} · DURÉE ${item.duration}</span>
           <h3 class="playlist-title">${item.title}</h3>
           <p class="playlist-desc">${item.desc}</p>
@@ -608,8 +637,8 @@ function initSingleArticlePage() {
     const next = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
 
     pagerEl.innerHTML = `
-      ${prev ? `<a class="btn-secondary" href="article.html?id=${prev.id}">← ${prev.title}</a>` : `<span></span>`}
-      ${next ? `<a class="btn-secondary" href="article.html?id=${next.id}">${next.title} →</a>` : `<span></span>`}
+      ${prev ? `<a class="btn-secondary" href="${getArticlePageUrl(prev.id)}">← ${prev.title}</a>` : `<span></span>`}
+      ${next ? `<a class="btn-secondary" href="${getArticlePageUrl(next.id)}">${next.title} →</a>` : `<span></span>`}
     `;
   }
 }
