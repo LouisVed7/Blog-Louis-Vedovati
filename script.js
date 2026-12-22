@@ -34,7 +34,57 @@ function parseFrenchDate(dateStr) {
 }
 
 const ARTICLES = [
-  {
+    {
+    id: 3,
+    title: "Rites",
+    subtitle: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
+    artist: "Electric Circus",
+    label: "Killer Groove Records",
+    year: 2026,
+    category: "jazz",
+    tags: ["jazz", "funk"],
+    badge: "JAZZ · FUNK",
+    readTime: 4,
+    date: "29 novembre 2026",
+    releaseDate: "27 novembre 2026",
+    coverImage: "images/bandeau_rites_860x412@2x.jpg",
+    sleeveImage: "images/circus.jpg",
+    detailImage: "images/bandeau_orange_rites_1500x500.jpg",
+    playUrl: "https://youtube.com/watch?v=Vthg2V_U5Bs",
+    externalUrl: "https://electriccircus.bandcamp.com/album/rites",
+    externalLabel: "Écouter sur Bandcamp",
+    excerpt: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
+    body: [
+      "Formé à Turin autour d’une écriture collective attentive aux textures analogiques, Electric Circus revient avec « Rites », un deuxième album qui creuse le sillon d’un jazz-funk cinématique.",
+      "Plutôt que de multiplier les démonstrations techniques, le quintet privilégie la tension rythmique, l’espace laissé aux silences et la chaleur des claviers seventies."
+    ]
+   },
+   {
+    id: 2,
+    title: "Where We're At",
+    subtitle: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
+    artist: "Tonique & Man",
+    label: "Tonique Records",
+    year: 2026,
+    category: "indie-pop",
+    tags: ["indie-pop", "soul", "disco"],
+    badge: "INDIE POP · SOUL · DISCO",
+    readTime: 4,
+    date: "27 novembre 2026",
+    releaseDate: "20 novembre 2026",
+    coverImage: "images/bandeau_tonique_860x412_2x.jpg",
+    sleeveImage: "images/WWAT.jpg",
+    detailImage: "images/bandeau_tonique_1500x500.jpg",
+    playUrl: "https://youtube.com/watch?v=NWvZ0DyIzoA",
+    externalUrl: "https://toniqueandman.com/",
+    externalLabel: "Site officiel Tonique & Man",
+    excerpt: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
+    body: [
+      "Avec « Where We're At », paru le 20 novembre chez Tonique Records, Tonique & Man signe un deuxième album chaleureux, à la croisée de l’indie pop, de la soul et du soft disco.",
+      "Enregistré au Studio Ferber à Paris avec des invités comme Girl Ultra et Rejjie Snow, le disque privilégie les textures analogiques et la clarté mélodique."
+    ]
+   },
+   {
     id: 1,
     title: "De Facto",
     subtitle: "Sixième album et retour du groupe new-yorkais dix-neuf ans après « Strength In Numbers ».",
@@ -62,56 +112,7 @@ const ARTICLES = [
       "Ni simple exercice de nostalgie ni rupture totale, « De Facto » montre un groupe qui revient avec son identité intacte et l’envie de la déplacer. Une bonne porte d’entrée pour découvrir Calla, et des retrouvailles attendues pour celles et ceux qui le suivaient déjà."
     ]
   },
-  {
-    id: 2,
-    title: "Where We're At",
-    subtitle: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
-    artist: "Tonique & Man",
-    label: "Tonique Records",
-    year: 2026,
-    category: "indie-pop",
-    tags: ["indie-pop", "soul", "disco"],
-    badge: "INDIE POP · SOUL · DISCO",
-    readTime: 4,
-    date: "29 novembre 2026",
-    releaseDate: "20 novembre 2026",
-    coverImage: "images/bandeau_tonique_860x412_2x.jpg",
-    sleeveImage: "images/WWAT.jpg",
-    detailImage: "images/bandeau_tonique_1500x500.jpg",
-    playUrl: "https://youtube.com/watch?v=NWvZ0DyIzoA",
-    externalUrl: "https://toniqueandman.com/",
-    externalLabel: "Site officiel Tonique & Man",
-    excerpt: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
-    body: [
-      "Avec « Where We're At », paru le 20 novembre chez Tonique Records, Tonique & Man signe un deuxième album chaleureux, à la croisée de l’indie pop, de la soul et du soft disco.",
-      "Enregistré au Studio Ferber à Paris avec des invités comme Girl Ultra et Rejjie Snow, le disque privilégie les textures analogiques et la clarté mélodique."
-    ]
-  },
-  {
-    id: 3,
-    title: "Rites",
-    subtitle: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
-    artist: "Electric Circus",
-    label: "Killer Groove Records",
-    year: 2026,
-    category: "jazz",
-    tags: ["jazz", "funk"],
-    badge: "JAZZ · FUNK",
-    readTime: 4,
-    date: "27 novembre 2026",
-    releaseDate: "27 novembre 2026",
-    coverImage: "images/bandeau_rites_860x412@2x.jpg",
-    sleeveImage: "images/circus.jpg",
-    detailImage: "images/bandeau_orange_rites_1500x500.jpg",
-    playUrl: "https://youtube.com/watch?v=Vthg2V_U5Bs",
-    externalUrl: "https://electriccircus.bandcamp.com/album/rites",
-    externalLabel: "Écouter sur Bandcamp",
-    excerpt: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
-    body: [
-      "Formé à Turin autour d’une écriture collective attentive aux textures analogiques, Electric Circus revient avec « Rites », un deuxième album qui creuse le sillon d’un jazz-funk cinématique.",
-      "Plutôt que de multiplier les démonstrations techniques, le quintet privilégie la tension rythmique, l’espace laissé aux silences et la chaleur des claviers seventies."
-    ]
-  }
+  
 ].sort((a, b) => parseFrenchDate(a.date) - parseFrenchDate(b.date));
 
 const ALBUM_FAVORITES = [
@@ -432,10 +433,11 @@ function renderArticles(filter = "all") {
   const countEl = document.getElementById("articlesCount");
   if (!grid) return;
 
+  const sorted = [...ARTICLES].sort((a, b) => parseFrenchDate(b.date) - parseFrenchDate(a.date));
   const filtered =
     filter === "all"
-      ? ARTICLES
-      : ARTICLES.filter((a) => a.category === filter || (a.tags && a.tags.includes(filter)));
+      ? sorted
+      : sorted.filter((a) => a.category === filter || (a.tags && a.tags.includes(filter)));
 
   if (countEl) {
     countEl.textContent = `${filtered.length} ${filtered.length > 1 ? "articles" : "article"}`;
