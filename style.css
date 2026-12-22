@@ -615,6 +615,10 @@ a {
   background: var(--accent-soft);
 }
 
+.articles-carousel-wrap {
+  position: relative;
+}
+
 .articles-nav-arrows {
   position: static;
   margin: 0;
@@ -622,7 +626,7 @@ a {
 
 .articles-nav-arrows .btn-secondary {
   position: absolute;
-  top: 50%;
+  top: 34%; /* centré sur le bandeau image des cartes ; mets 50% pour toute la carte */
   transform: translateY(-50%);
   z-index: 6;
   width: 36px;
@@ -631,7 +635,7 @@ a {
   border-radius: 6px;
   background: rgba(15, 15, 17, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  color: var(--fg, #f2efe9);
+  color: var(--text);
   font-size: 0.9rem;
   line-height: 1;
   display: inline-flex;
