@@ -1052,3 +1052,35 @@ a {
     gap: 1rem;
   }
 }
+
+/* Cartes : cadre qui n'écrase plus les bandeaux textés */
+.card-cover {
+  aspect-ratio: auto;
+  height: 220px;
+  background: var(--bg-elevated);
+}
+
+.card-cover img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Footer de carte : tout sur une seule ligne propre */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.card-footer > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.64rem;
+}
+
+.read-page-link {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
