@@ -110,6 +110,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   padding: 0.95rem 4vw;
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -124,6 +125,7 @@ a {
   display: flex;
   align-items: center;
   gap: 1.25rem;
+  flex-shrink: 0;
 }
 
 .brand-logo {
@@ -154,6 +156,7 @@ a {
 .main-nav {
   display: flex;
   gap: 1.65rem;
+  flex-wrap: wrap;
 }
 
 .nav-link {
@@ -163,6 +166,7 @@ a {
   letter-spacing: 0.08em;
   color: var(--text-muted);
   text-decoration: none;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -171,6 +175,10 @@ a {
 .nav-link:active,
 .nav-link.active {
   color: var(--accent);
+}
+
+.header-right {
+  flex-shrink: 0;
 }
 
 .theme-btn {
@@ -186,6 +194,7 @@ a {
   cursor: pointer;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .theme-btn:hover {
@@ -256,7 +265,8 @@ a {
   position: relative;
   width: 100%;
   height: calc(108dvh - var(--header-h));
-  min-height: 620px;
+  min-height: 520px;
+  max-height: 960px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -277,12 +287,13 @@ a {
   position: relative;
   z-index: 2;
   pointer-events: none;
-  font-size: clamp(6.25rem, 20vw, 17.5rem);
+  font-size: clamp(4.2rem, 19vw, 17.5rem);
   line-height: 0.85;
   letter-spacing: 0.04em;
   color: var(--text);
   user-select: none;
   padding: 0 1.25rem;
+  text-align: center;
 }
 
 /* =========================================================
@@ -300,6 +311,7 @@ a {
 .kicker {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.7rem;
   font-weight: 700;
   font-size: 0.68rem;
@@ -317,7 +329,7 @@ a {
 }
 
 .hero-title {
-  font-size: clamp(2.25rem, 3.6vw, 3.45rem);
+  font-size: clamp(2.1rem, 3.6vw, 3.45rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.06;
@@ -501,7 +513,7 @@ a {
   gap: 3px;
   height: 24px;
   margin-top: 1.1rem;
-  width: var(--vinyl-size);
+  width: min(var(--vinyl-size), 100%);
 }
 
 .visualizer-bar span {
@@ -532,7 +544,7 @@ a {
   color: var(--text-muted);
   margin-top: 0.7rem;
   text-align: center;
-  width: var(--vinyl-size);
+  width: min(var(--vinyl-size), 100%);
 }
 
 /* =========================================================
@@ -1111,7 +1123,48 @@ a {
   display: none !important;
 }
 
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1080px) {
+  .hero-grid {
+    gap: 2.5rem;
+    padding: 3rem 4vw;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
+
 @media (max-width: 900px) {
+  :root {
+    --vinyl-size: 260px;
+    --vinyl-hover-x: 34px;
+    --vinyl-play-x: 84px;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    padding: 0.8rem 4vw;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    gap: 0.65rem 1.2rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border);
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .wave-stage {
+    height: calc(78dvh - var(--header-h));
+    min-height: 400px;
+  }
+
   .hero-grid,
   .profile-grid,
   .newsletter-card,
@@ -1119,18 +1172,85 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .main-nav {
-    gap: 1rem;
+  .newsletter-card {
+    padding: 1.4rem;
+    gap: 1.25rem;
   }
 }
 
 @media (max-width: 780px) {
+  html {
+    font-size: 104%;
+  }
+
   .articles-grid,
   .articles-grid.single-result {
     grid-template-columns: 1fr;
   }
 
+  .playlists-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .card-footer {
     flex-wrap: wrap;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .card-footer > span {
+    white-space: normal;
+  }
+
+  .article-page-container {
+    width: min(1040px, calc(100% - 8vw));
+    padding: 2rem 0 3rem;
+  }
+
+  .article-pager {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 540px) {
+  :root {
+    --vinyl-size: 210px;
+    --vinyl-hover-x: 24px;
+    --vinyl-play-x: 56px;
+  }
+
+  .brand-text {
+    font-size: 1.45rem;
+  }
+
+  .theme-btn {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.66rem;
+  }
+
+  .wave-stage {
+    height: calc(62dvh - var(--header-h));
+    min-height: 310px;
+  }
+
+  .section-block {
+    padding: 2rem 4vw;
+  }
+
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary {
+    width: 100%;
+  }
+
+  .playlists-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletter-row {
+    flex-direction: column;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
