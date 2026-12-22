@@ -75,9 +75,9 @@ const ARTICLES = [
     readTime: 4,
     date: "29 novembre 2026",
     releaseDate: "20 novembre 2026",
-    coverImage: "images/tonique-et-man_860x412_2x.jpg",
-    sleeveImage: "images/tonique-et-man.jpg",
-    detailImage: "images/tonique-et-man_1500x500.jpg",
+    coverImage: "images/bandeau_tonique_860x412_2x.jpg",
+    sleeveImage: "images/WWAT.jpg",
+    detailImage: "images/bandeau_tonique_1500x500.jpg",
     playUrl: "https://youtube.com/watch?v=NWvZ0DyIzoA",
     externalUrl: "https://toniqueandman.com/",
     externalLabel: "Site officiel Tonique & Man",
@@ -100,9 +100,9 @@ const ARTICLES = [
     readTime: 4,
     date: "27 novembre 2026",
     releaseDate: "27 novembre 2026",
-    coverImage: "images/electric-circus_860x412_2x.jpg",
-    sleeveImage: "images/electric-circus.jpg",
-    detailImage: "images/electric-circus_1500x500.jpg",
+    coverImage: "images/bandeau_rites_860x412@2x.jpg",
+    sleeveImage: "images/circus.jpg",
+    detailImage: "images/bandeau_orange_rites_1500x500.jpg",
     playUrl: "https://youtube.com/watch?v=Vthg2V_U5Bs",
     externalUrl: "https://electriccircus.bandcamp.com/album/rites",
     externalLabel: "Écouter sur Bandcamp",
@@ -131,7 +131,7 @@ const ALBUM_FAVORITES = [
     artist: "Electric Circus",
     album: "Rites",
     duration: "04:31",
-    cover: "images/electric-circus.jpg",
+    cover: "images/circus.jpg",
     desc: "Electric Circus — morceau favori extrait de Rites.",
     url: "https://youtube.com/watch?v=Vthg2V_U5Bs"
   },
@@ -141,11 +141,15 @@ const ALBUM_FAVORITES = [
     artist: "Tonique & Man",
     album: "Where We're At",
     duration: "03:17",
-    cover: "images/tonique-et-man.jpg",
+    cover: "images/WWAT.jpg",
     desc: "Tonique & Man — extrait de Where We're At, entre groove nocturne et refrain entêtant.",
     url: "https://youtube.com/watch?v=NWvZ0DyIzoA"
   }
 ];
+
+function getLatestArticle() {
+  return [...ARTICLES].sort((a, b) => parseFrenchDate(b.date) - parseFrenchDate(a.date))[0];
+}
 
 function getArticlePageUrl(id) {
   const path = window.location.pathname || "";
@@ -348,10 +352,10 @@ function initWaveBanner() {
 }
 
 /* =========================================================
-   HERO VINYLE
+   HERO VINYLE (DERNIER ARTICLE SORTI)
    ========================================================= */
 function initHeroVinyl() {
-  const featured = ARTICLES[0];
+  const featured = getLatestArticle();
   if (!featured) return;
 
   const sleeveImg = document.getElementById("heroSleeveImage");
@@ -364,6 +368,10 @@ function initHeroVinyl() {
   }
   if (container) {
     container.href = getArticlePageUrl(featured.id);
+    container.setAttribute(
+      "aria-label",
+      `Lire la chronique de ${featured.title} — ${featured.artist}`
+    );
   }
   const setText = (id, v) => {
     const el = document.getElementById(id);
