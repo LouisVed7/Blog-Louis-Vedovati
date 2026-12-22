@@ -34,7 +34,7 @@ function parseFrenchDate(dateStr) {
 }
 
 const ARTICLES = [
-    {
+  {
     id: 3,
     title: "Rites",
     subtitle: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
@@ -58,8 +58,8 @@ const ARTICLES = [
       "Formé à Turin autour d’une écriture collective attentive aux textures analogiques, Electric Circus revient avec « Rites », un deuxième album qui creuse le sillon d’un jazz-funk cinématique.",
       "Plutôt que de multiplier les démonstrations techniques, le quintet privilégie la tension rythmique, l’espace laissé aux silences et la chaleur des claviers seventies."
     ]
-   },
-   {
+  },
+  {
     id: 2,
     title: "Where We're At",
     subtitle: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
@@ -83,8 +83,8 @@ const ARTICLES = [
       "Avec « Where We're At », paru le 20 novembre chez Tonique Records, Tonique & Man signe un deuxième album chaleureux, à la croisée de l’indie pop, de la soul et du soft disco.",
       "Enregistré au Studio Ferber à Paris avec des invités comme Girl Ultra et Rejjie Snow, le disque privilégie les textures analogiques et la clarté mélodique."
     ]
-   },
-   {
+  },
+  {
     id: 1,
     title: "De Facto",
     subtitle: "Sixième album et retour du groupe new-yorkais dix-neuf ans après « Strength In Numbers ».",
@@ -111,9 +111,8 @@ const ARTICLES = [
       "La pochette, avec sa photographie en noir et blanc prise sur un toit et son lettrage saumon, installe d’emblée un climat étrange et un peu théâtral. Une édition vinyle était aussi annoncée pour novembre.",
       "Ni simple exercice de nostalgie ni rupture totale, « De Facto » montre un groupe qui revient avec son identité intacte et l’envie de la déplacer. Une bonne porte d’entrée pour découvrir Calla, et des retrouvailles attendues pour celles et ceux qui le suivaient déjà."
     ]
-  },
-  
-].sort((a, b) => parseFrenchDate(a.date) - parseFrenchDate(b.date));
+  }
+].sort((a, b) => parseFrenchDate(b.date) - parseFrenchDate(a.date));
 
 const ALBUM_FAVORITES = [
   {
@@ -340,7 +339,6 @@ function initWaveBanner() {
     const count = Math.max(72, Math.floor(width / 11));
     const step = width / count;
 
-    // Deux fuseaux larges qui suivent l'interaction et respirent en continu
     const lobeA = pointerX - 0.16;
     const lobeB = pointerX + 0.04;
 
@@ -372,7 +370,6 @@ function initWaveBanner() {
       ctx.stroke();
     }
 
-    // Courbe orange continue traversant le bandeau
     ctx.strokeStyle = accent;
     ctx.lineWidth = 2.1;
     ctx.beginPath();
@@ -425,18 +422,18 @@ function initHeroVinyl() {
   setText("vinylCaption", `${featured.artist} — ${featured.title} (${featured.year})`);
 
   container?.addEventListener("click", (e) => {
-  if (!e || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-  const href = container.getAttribute("href");
-  if (!href) return;
+    if (!e || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const href = container.getAttribute("href");
+    if (!href) return;
 
-  e.preventDefault();
-  container.classList.add("playing");
-  viz?.classList.add("active");
+    e.preventDefault();
+    container.classList.add("playing");
+    viz?.classList.add("active");
 
-  window.setTimeout(() => {
-    window.location.href = href;
-  }, 180);
-});
+    window.setTimeout(() => {
+      window.location.href = href;
+    }, 180);
+  });
 }
 
 /* =========================================================
@@ -609,7 +606,11 @@ function initAboutTabs() {
   subBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.dataset.subtab;
-      subBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      subBtns.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-selected", String(isActive));
+      });
       subContents.forEach((c) => c.classList.toggle("active", c.id === `subtab-${target}`));
     });
   });
@@ -674,6 +675,7 @@ function initSingleArticlePage() {
   const coverWrap = document.getElementById("singleArticleCover");
   if (coverWrap) {
     const imgSrc = article.detailImage || article.coverImage;
+    coverWrap.className = `single-article-cover article-cover-${article.id}`;
     coverWrap.innerHTML = `<img src="${imgSrc}" alt="${article.artist} — ${article.title}">`;
   }
 
@@ -702,8 +704,13 @@ function initSingleArticlePage() {
     const next = idx < sorted.length - 1 ? sorted[idx + 1] : null;
 
     pagerEl.innerHTML = `
-      ${prev ? `<a class="btn-secondary" href="${getArticlePageUrl(prev.id)}">← ${prev.title}</a>` : `<span></span>`}
-      ${next ? `<a class="btn-secondary" href="${getArticlePageUrl(next.id)}">${next.title} →</a>` : `<span></span>`}
+      <div class="pager-left">
+        ${prev ? `<a class="btn-secondary" href="${getArticlePageUrl(prev.id)}">← Article précédent</a>` : `<span></span>`}
+      </div>
+      <a class="btn-secondary" href="index.html#chroniques">Tous les articles</a>
+      <div class="pager-right">
+        ${next ? `<a class="btn-secondary" href="${getArticlePageUrl(next.id)}">Article suivant →</a>` : `<span></span>`}
+      </div>
     `;
   }
 }
