@@ -244,7 +244,8 @@ function initScrollSpy() {
     const atBottom =
       window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
 
-    let current = sections[0];
+    let current = null;
+
     if (atBottom) {
       current = sections[sections.length - 1];
     } else {
@@ -256,7 +257,9 @@ function initScrollSpy() {
     }
 
     navLinks.forEach((link) => link.classList.remove("active"));
-    current.link.classList.add("active");
+    if (current) {
+      current.link.classList.add("active");
+    }
   }
 
   navLinks.forEach((link) => {
