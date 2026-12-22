@@ -13,7 +13,7 @@
   --serif: 'Instrument Serif', Georgia, serif;
   --display: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   --sans: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
-  --mono: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  --mono: 'Space Mono', 'Plus Jakarta Sans', monospace;
   --vinyl-size: 300px;
   --vinyl-hover-x: 42px;
   --vinyl-play-x: 110px;
@@ -634,9 +634,10 @@ a {
   gap: 1.15rem;
   overflow-x: auto;
   overflow-y: hidden;
-  scroll-snap-type: x proximity;
+  scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding-bottom: 0.45rem;
+  padding-inline: 2px;
+  padding-bottom: 0.55rem;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
   -webkit-overflow-scrolling: touch;
