@@ -13,6 +13,7 @@ const ARTICLES = [
     date: "22 décembre 2026",
     releaseDate: "20 novembre 2026",
     coverImage: "images/bandeau_tonique_860x412_2x.jpg",
+    sleeveImage: "images/WWAT.jpg",
     detailImage: "images/bandeau_tonique_1500x500.jpg",
     playUrl: "https://youtube.com/playlist?list=OLAK5uy_lB0kLJMJnT7BIf2ZJ4inWGjDDqx_PLF8Q&si=rDltC3KqfeVZdEXI",
     externalUrl: "https://www.toniqueandman.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaeZeXHK00yjOJpPfe3jkT6u_6k56yUr2cwskePUHB2iODjsFPgS1McjDrBMQg_aem_5b67zrlq-ms5SOpYwnXxOQ",
@@ -25,7 +26,7 @@ const ARTICLES = [
       "Entre efficacité pop et confidences, « Where We’re At » ressemble à un point d’étape : celui d’un duo qui prend le temps de dire où il en est, sans quitter la piste de danse."
     ]
   },
-  
+
   {
     id: 5,
     title: "Rites",
@@ -39,6 +40,7 @@ const ARTICLES = [
     readTime: 4,
     date: "19 décembre 2026",
     coverImage: "images/bandeau_rites_860x412@2x.jpg",
+    sleeveImage: "images/circus.jpg",
     detailImage: "images/bandeau_orange_rites_1500x500.jpg",
     playUrl: "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=oft8Pw0M7p_fmc2z",
     externalUrl: "https://www.electriccircus.it/",
@@ -318,7 +320,7 @@ newsletterForm?.addEventListener("submit", (e) => {
 const singleTitle = document.getElementById("singleTitle");
 if (singleTitle) {
   const params = new URLSearchParams(window.location.search);
-  const id = Number(params.get("id")) || 5;
+  const id = Number(params.get("id")) || ARTICLES[0]?.id || 5;
   const article = ARTICLES.find((a) => a.id === id) || ARTICLES[0];
 
   document.title = `${article.title} — ${article.artist} · SILLON`;
