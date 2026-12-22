@@ -11,6 +11,7 @@
 </head>
 
 <body>
+  <div id="readProgress" class="read-progress" aria-hidden="true"></div>
   <div class="grain-overlay" aria-hidden="true"></div>
 
   <header class="site-header">
@@ -62,17 +63,17 @@
       </div>
 
       <div class="hero-vinyl-stage">
-        <a id="vinylContainer" href="chronique.html?id=6" class="vinyl-container" aria-label="Lire la chronique de Where We’re At — Tonique & Man">
+        <a id="vinylContainer" href="chronique.html?id=1" class="vinyl-container" aria-label="Lire la chronique de De Facto — Calla">
           <div class="vinyl-disc">
             <div class="vinyl-grooves"></div>
             <div class="vinyl-label">
-              <span>SILLON.</span>
-              <span>33 RPM</span>
+              <span id="vinylLabelTitle">SILLON.</span>
+              <span id="vinylLabelSub">33 RPM</span>
             </div>
             <div class="vinyl-spindle"></div>
           </div>
           <div class="album-sleeve">
-            <img src="images/WWAT.jpg" alt="Pochette de l'album Where We’re At par Tonique & Man" class="sleeve-art">
+            <img id="heroSleeveImage" src="images/calla.jpg" alt="Pochette de l'album De Facto par Calla" class="sleeve-art">
           </div>
         </a>
 
@@ -81,7 +82,7 @@
           <span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span>
         </div>
-        <p class="vinyl-caption">CLIQUEZ SUR LA POCHETTE POUR OUVRIR L’ARTICLE</p>
+        <p id="vinylCaption" class="vinyl-caption">CLIQUEZ SUR LA POCHETTE POUR OUVRIR L’ARTICLE</p>
       </div>
     </section>
 
@@ -89,14 +90,17 @@
       <div class="section-header">
         <div>
           <span class="section-num">01 / ARTICLES</span>
+          <span id="articlesCount" class="section-sub"></span>
         </div>
-        <div class="filter-bar" role="group" aria-label="Filtrer les articles">
-          <button class="filter-btn active" data-filter="all" type="button">Tout (0)</button>
-          <button class="filter-btn" data-filter="jazz" type="button">Jazz (0)</button>
-          <button class="filter-btn" data-filter="funk" type="button">Funk (0)</button>
-          <button class="filter-btn" data-filter="indie-pop" type="button">Indie Pop (0)</button>
-          <button class="filter-btn" data-filter="soul" type="button">Soul (0)</button>
-          <button class="filter-btn" data-filter="disco" type="button">Disco (0)</button>
+        <div id="filterBar" class="filter-bar" role="group" aria-label="Filtrer les articles">
+          <button class="filter-btn active" data-filter="all" type="button">Tout</button>
+          <button class="filter-btn" data-filter="indie-rock" type="button">Indie Rock</button>
+          <button class="filter-btn" data-filter="slowcore" type="button">Slowcore</button>
+          <button class="filter-btn" data-filter="jazz" type="button">Jazz</button>
+          <button class="filter-btn" data-filter="funk" type="button">Funk</button>
+          <button class="filter-btn" data-filter="indie-pop" type="button">Indie Pop</button>
+          <button class="filter-btn" data-filter="soul" type="button">Soul</button>
+          <button class="filter-btn" data-filter="disco" type="button">Disco</button>
         </div>
       </div>
 
@@ -107,6 +111,7 @@
       <div class="section-header">
         <div>
           <span class="section-num">02 / SÉLECTIONS</span>
+          <span id="playlistsCount" class="section-sub"></span>
         </div>
         <span class="section-sub">1 Album, 1 musique</span>
       </div>
@@ -122,17 +127,17 @@
       </div>
 
       <div class="main-about-tabs">
-        <button class="about-tab-btn active" data-main-tab="manifeste" type="button">Manifeste</button>
-        <button class="about-tab-btn" data-main-tab="qui-se-cache" type="button">Qui se cache derrière SILLON. ?</button>
+        <button class="about-tab-btn active" data-about-tab="manifeste" type="button">Manifeste</button>
+        <button class="about-tab-btn" data-about-tab="qui-se-cache" type="button">Qui se cache derrière SILLON. ?</button>
       </div>
 
-      <div id="tab-manifeste" class="about-panel active">
+      <div id="panel-manifeste" class="about-panel active">
         <p class="manifeste-lead">
           SILLON. défend une ligne éditoriale engagée et soutient les artistes indépendant·es avec label indé ou sans label et donne du temps à l’écoute, quel que soit le genre musical.
         </p>
       </div>
 
-      <div id="tab-qui-se-cache" class="about-panel">
+      <div id="panel-qui-se-cache" class="about-panel">
         <div class="subtabs-bar" role="tablist" aria-label="Sections de l'autoportrait">
           <button class="subtab-btn active" data-subtab="presentation" role="tab" aria-selected="true" type="button">Présentation</button>
           <button class="subtab-btn" data-subtab="pro" role="tab" aria-selected="false" type="button">Parcours professionnel</button>
@@ -298,7 +303,7 @@
       </p>
     </div>
     <div class="cookie-actions">
-      <button id="cookieRefuse" type="button" class="btn-secondary">Refuser</button>
+      <button id="cookieDecline" type="button" class="btn-secondary">Refuser</button>
       <button id="cookieAccept" type="button" class="btn-primary">Accepter</button>
     </div>
   </div>
