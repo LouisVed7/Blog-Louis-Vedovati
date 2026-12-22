@@ -290,9 +290,9 @@ function initWaveBanner() {
 
   let width = 0;
   let height = 0;
-  let pointerX = 0.52;
+  let pointerX = 0.5;
   let pointerY = 0.5;
-  let targetX = 0.52;
+  let targetX = 0.5;
   let targetY = 0.5;
   let energy = 0;
   let targetEnergy = 0;
@@ -343,8 +343,11 @@ function initWaveBanner() {
     const count = Math.max(72, Math.floor(width / 11));
     const step = width / count;
 
-    const lobeA = pointerX - 0.16;
-    const lobeB = pointerX + 0.04;
+    // Écartement fixe entre les deux fuseaux (ils suivent le curseur sans fusionner)
+    const spread = 0.145;
+    const shift = (pointerX - 0.5) * 0.22;
+    const lobeA = Math.max(0.14, Math.min(0.86, 0.5 + shift - spread));
+    const lobeB = Math.max(0.14, Math.min(0.86, 0.5 + shift + spread));
 
     ctx.lineCap = "round";
     for (let i = 0; i < count; i++) {
@@ -352,19 +355,19 @@ function initWaveBanner() {
       const nx = x / width;
 
       const idleOuter =
-        (Math.exp(-Math.pow((nx - 0.14) / 0.12, 2)) * 0.42 +
-          Math.exp(-Math.pow((nx - 0.88) / 0.12, 2)) * 0.36) *
+        (Math.exp(-Math.pow((nx - 0.12) / 0.11, 2)) * 0.36 +
+          Math.exp(-Math.pow((nx - 0.88) / 0.11, 2)) * 0.34) *
         (0.82 + 0.18 * Math.sin(t * 1.9 + i * 0.38));
 
-      const envA = Math.exp(-Math.pow((nx - lobeA) / 0.11, 2)) * (0.88 + 0.12 * Math.sin(t * 3.1));
-      const envB = Math.exp(-Math.pow((nx - lobeB) / 0.13, 2)) * (1.0 + 0.14 * Math.cos(t * 2.6));
+      const envA = Math.exp(-Math.pow((nx - lobeA) / 0.082, 2)) * (0.9 + 0.1 * Math.sin(t * 3.1));
+      const envB = Math.exp(-Math.pow((nx - lobeB) / 0.088, 2)) * (1.0 + 0.12 * Math.cos(t * 2.6));
       const dualEnvelope = Math.max(envA, envB);
 
-      const breath = 0.84 + 0.16 * Math.sin(t * 3.8 + i * 0.42);
+      const breath = 0.86 + 0.14 * Math.sin(t * 3.8 + i * 0.42);
       const activeAmp = dualEnvelope * breath * energy;
-      const h = Math.max(5, (idleOuter * 0.55 + activeAmp * 0.95) * height * 0.47);
+      const h = Math.max(5, (idleOuter * 0.55 + activeAmp * 0.96) * height * 0.47);
 
-      const isOrange = energy > 0.05 && dualEnvelope > 0.24;
+      const isOrange = energy > 0.05 && dualEnvelope > 0.22;
       ctx.strokeStyle = isOrange ? accent : baseBar;
       ctx.lineWidth = isOrange ? 2.6 : 1.5;
 
