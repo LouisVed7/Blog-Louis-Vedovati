@@ -10,7 +10,7 @@ const ARTICLES = [
     tags: ["indie-rock", "slowcore"],
     badge: "INDIE ROCK · SLOWCORE",
     readTime: 3,
-    date: "22 décembre 2026",
+    date: "25 novembre 2026",
     releaseDate: "9 octobre 2026",
     coverImage: "images/calla_860x412_2x.jpg",
     sleeveImage: "images/calla.jpg",
