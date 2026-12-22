@@ -355,23 +355,23 @@ function initHeroVinyl() {
   if (!featured) return;
 
   const sleeveImg = document.getElementById("heroSleeveImage");
-  const labelTitle = document.getElementById("vinylLabelTitle");
-  const labelSub = document.getElementById("vinylLabelSub");
-  const caption = document.getElementById("vinylCaption");
   const container = document.getElementById("vinylContainer");
   const viz = document.getElementById("visualizerBar");
-  const link = container?.closest("a") || document.getElementById("heroVinylLink");
 
   if (sleeveImg && featured.sleeveImage) {
     sleeveImg.src = featured.sleeveImage;
     sleeveImg.alt = `Pochette de ${featured.title} — ${featured.artist}`;
   }
-  if (link) {
-    link.href = getArticlePageUrl(featured.id);
+  if (container) {
+    container.href = getArticlePageUrl(featured.id);
   }
-  if (labelTitle) labelTitle.textContent = featured.title.toUpperCase();
-  if (labelSub) labelSub.textContent = featured.artist.toUpperCase();
-  if (caption) caption.textContent = `${featured.artist} — ${featured.title} (${featured.year})`;
+  const setText = (id, v) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = v;
+  };
+  setText("vinylLabelTitle", featured.title.toUpperCase());
+  setText("vinylLabelSub", featured.artist.toUpperCase());
+  setText("vinylCaption", `${featured.artist} — ${featured.title} (${featured.year})`);
 
   container?.addEventListener("click", (e) => {
     if ((e && e.metaKey) || (e && e.ctrlKey)) return;
