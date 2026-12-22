@@ -241,17 +241,30 @@ function initScrollSpy() {
     const header = document.querySelector(".site-header");
     const offset = (header ? header.offsetHeight : 68) + 24;
     const scrollPos = window.scrollY + offset;
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
 
     let current = sections[0];
-    for (const item of sections) {
-      if (item.el.offsetTop <= scrollPos) {
-        current = item;
+    if (atBottom) {
+      current = sections[sections.length - 1];
+    } else {
+      for (const item of sections) {
+        if (item.el.offsetTop <= scrollPos) {
+          current = item;
+        }
       }
     }
 
     navLinks.forEach((link) => link.classList.remove("active"));
     current.link.classList.add("active");
   }
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.forEach((l) => l.classList.remove("active"));
+      link.classList.add("active");
+    });
+  });
 
   window.addEventListener("scroll", updateActiveLink, { passive: true });
   window.addEventListener("resize", updateActiveLink, { passive: true });
@@ -521,12 +534,7 @@ function initArticleFilters() {
    ========================================================= */
 function renderFavorites() {
   const grid = document.getElementById("playlistsGrid");
-  const countEl = document.getElementById("playlistsCount");
   if (!grid) return;
-
-  if (countEl) {
-    countEl.textContent = `${ALBUM_FAVORITES.length} sélections`;
-  }
 
   grid.innerHTML = ALBUM_FAVORITES.map(
     (item) => `
@@ -596,12 +604,18 @@ function initSingleArticlePage() {
   if (!titleEl) return;
 
   const params = new URLSearchParams(window.location.search);
-  const rawId = params.get("id");
-  const id = Number(rawId);
+  let rawId = params.get("id");
 
-  const article = Number.isFinite(id) && id > 0
-    ? ARTICLES.find((a) => Number(a.id) === id)
-    : ARTICLES[0];
+  if (!rawId && window.location.hash) {
+    const hashMatch = window.location.hash.match(/id=(\d+)/);
+    if (hashMatch) rawId = hashMatch[1];
+  }
+
+  const id = Number(rawId);
+  const article =
+    Number.isInteger(id) && id > 0
+      ? ARTICLES.find((a) => Number(a.id) === id)
+      : null;
 
   if (!article) return;
 
@@ -645,9 +659,10 @@ function initSingleArticlePage() {
 
   const pagerEl = document.getElementById("articlePager");
   if (pagerEl) {
-    const idx = ARTICLES.findIndex((a) => Number(a.id) === Number(article.id));
-    const prev = idx > 0 ? ARTICLES[idx - 1] : null;
-    const next = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
+    const sorted = [...ARTICLES].sort((a, b) => parseFrenchDate(b.date) - parseFrenchDate(a.date));
+    const idx = sorted.findIndex((a) => Number(a.id) === Number(article.id));
+    const prev = idx > 0 ? sorted[idx - 1] : null;
+    const next = idx < sorted.length - 1 ? sorted[idx + 1] : null;
 
     pagerEl.innerHTML = `
       ${prev ? `<a class="btn-secondary" href="${getArticlePageUrl(prev.id)}">← ${prev.title}</a>` : `<span></span>`}
