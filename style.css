@@ -1074,12 +1074,34 @@ a {
 }
 
 .article-pager {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   gap: 1rem;
   margin-top: 2.75rem;
   padding-top: 1.85rem;
   border-top: 1px solid var(--border);
+}
+
+.pager-left {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.pager-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 780px) {
+  .article-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pager-left,
+  .pager-right {
+    justify-content: stretch;
+  }
 }
 
 /* =========================================================
