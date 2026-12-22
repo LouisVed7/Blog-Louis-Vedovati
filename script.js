@@ -62,7 +62,7 @@ const PLAYLISTS = [
     cover: "images/WWAT.jpg",
     desc: "Tonique & Man — extrait de Where We’re At, entre groove nocturne et refrain entêtant.",
     url: "https://youtu.be/NYZOIDylznA?si=uyA993LT4D8E9bIW"
-  }
+  },
   {
     num: "01",
     title: "Mutual Convenience",
