@@ -118,6 +118,26 @@ const ARTICLES = [
 const ALBUM_FAVORITES = [
   {
     num: "01",
+    title: "Mutual Convenience",
+    artist: "Electric Circus",
+    album: "Rites",
+    duration: "04:31",
+    cover: "images/circus.jpg",
+    desc: "Electric Circus — morceau favori extrait de Rites.",
+    url: "https://youtu.be/VHgGfr_US8s?si=dnLyviBbAwBVP_Zn"
+  },
+  {
+    num: "02",
+    title: "Can't Stop",
+    artist: "Tonique & Man",
+    album: "Where We're At",
+    duration: "03:17",
+    cover: "images/WWAT.jpg",
+    desc: "Tonique & Man — extrait de Where We're At, entre groove nocturne et refrain entêtant.",
+    url: "https://youtu.be/NYZOIDylznA?si=RLq6Am23rILpSZUz"
+  },
+  {
+    num: "03",
     title: "De Facto",
     artist: "Calla",
     album: "De Facto",
@@ -125,26 +145,6 @@ const ALBUM_FAVORITES = [
     cover: "images/calla.jpg",
     desc: "Retour sombre et théâtral entre indie rock, glam et americana.",
     url: "https://youtube.com/playlist?list=OLAK5uy_kSe39Ku7bkrKNDwijDlhFPEdmRuLPeS1I&si=R48JM6BNTciy7n_J"
-  },
-  {
-    num: "02",
-    title: "Mutual Convenience",
-    artist: "Electric Circus",
-    album: "Rites",
-    duration: "04:31",
-    cover: "images/circus.jpg",
-    desc: "Electric Circus — morceau favori extrait de Rites.",
-    url: "https://youtu.be/VHgGfr_US8s?si=z-0xPtOxFpI6vNXq"
-  },
-  {
-    num: "03",
-    title: "Can't Stop",
-    artist: "Tonique & Man",
-    album: "Where We're At",
-    duration: "03:17",
-    cover: "images/WWAT.jpg",
-    desc: "Tonique & Man — extrait de Where We're At, entre groove nocturne et refrain entêtant.",
-    url: "https://youtu.be/NYZOIDylznA?si=0GU5ee_NrYqqfTT3"
   }
 ];
 
