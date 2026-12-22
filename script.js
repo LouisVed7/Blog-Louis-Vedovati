@@ -78,13 +78,13 @@ const ARTICLES = [
     coverImage: "images/tonique-et-man_860x412_2x.jpg",
     sleeveImage: "images/tonique-et-man.jpg",
     detailImage: "images/tonique-et-man_1500x500.jpg",
-    playUrl: "https://youtube.com/playlist?list=OLAK5uy_example",
+    playUrl: "https://youtube.com/watch?v=NWvZ0DyIzoA",
     externalUrl: "https://toniqueandman.com/",
-    externalLabel: "Site officiel",
+    externalLabel: "Site officiel Tonique & Man",
     excerpt: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
     body: [
-      "Avec « Where We're At », Tonique & Man livre un deuxième album lumineux et précis, où la clarté mélodique de l’indie pop dialogue avec la souplesse de la soul et du soft disco.",
-      "Enregistré au Studio Ferber, le disque profite d’une acoustique vivante et d’invités comme Girl Ultra et Rejjie Snow, qui s’intègrent sans jamais casser l’équilibre du duo."
+      "Avec « Where We're At », paru le 20 novembre chez Tonique Records, Tonique & Man signe un deuxième album chaleureux, à la croisée de l’indie pop, de la soul et du soft disco.",
+      "Enregistré au Studio Ferber à Paris avec des invités comme Girl Ultra et Rejjie Snow, le disque privilégie les textures analogiques et la clarté mélodique."
     ]
   },
   {
@@ -103,14 +103,13 @@ const ARTICLES = [
     coverImage: "images/electric-circus_860x412_2x.jpg",
     sleeveImage: "images/electric-circus.jpg",
     detailImage: "images/electric-circus_1500x500.jpg",
-    playUrl: "https://electriccircus.bandcamp.com/album/rites",
+    playUrl: "https://youtube.com/watch?v=Vthg2V_U5Bs",
     externalUrl: "https://electriccircus.bandcamp.com/album/rites",
     externalLabel: "Écouter sur Bandcamp",
     excerpt: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
     body: [
       "Formé à Turin autour d’une écriture collective attentive aux textures analogiques, Electric Circus revient avec « Rites », un deuxième album qui creuse le sillon d’un jazz-funk cinématique.",
-      "Plutôt que de multiplier les démonstrations techniques, le quintet privilégie la tension rythmique, l’espace laissé aux silences et la chaleur des claviers seventies.",
-      "Les échos dub viennent étirer les basses et déplacer le centre de gravité des morceaux, donnant à l’ensemble une allure de bande originale imaginaire."
+      "Plutôt que de multiplier les démonstrations techniques, le quintet privilégie la tension rythmique, l’espace laissé aux silences et la chaleur des claviers seventies."
     ]
   }
 ].sort((a, b) => parseFrenchDate(a.date) - parseFrenchDate(b.date));
@@ -134,7 +133,7 @@ const ALBUM_FAVORITES = [
     duration: "04:31",
     cover: "images/electric-circus.jpg",
     desc: "Electric Circus — morceau favori extrait de Rites.",
-    url: "https://electriccircus.bandcamp.com/album/rites"
+    url: "https://youtube.com/watch?v=Vthg2V_U5Bs"
   },
   {
     num: "03",
@@ -144,13 +143,13 @@ const ALBUM_FAVORITES = [
     duration: "03:17",
     cover: "images/tonique-et-man.jpg",
     desc: "Tonique & Man — extrait de Where We're At, entre groove nocturne et refrain entêtant.",
-    url: "https://youtube.com/playlist?list=OLAK5uy_example"
+    url: "https://youtube.com/watch?v=NWvZ0DyIzoA"
   }
 ];
 
 function getArticlePageUrl(id) {
-  const isChronique = window.location.pathname.includes("chronique");
-  const base = isChronique ? "chronique.html" : "article.html";
+  const path = window.location.pathname || "";
+  const base = path.includes("article.html") ? "article.html" : "chronique.html";
   return `${base}?id=${encodeURIComponent(id)}`;
 }
 
@@ -269,8 +268,8 @@ function initWaveBanner() {
   let height = 0;
   let pointerX = 0.5;
   let pointerY = 0.5;
-  let active = 0.35;
-  let time = 0;
+  let active = 0.4;
+  let t = 0;
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -296,48 +295,47 @@ function initWaveBanner() {
   stage.addEventListener("pointermove", updatePointer);
   stage.addEventListener("pointerdown", updatePointer);
   stage.addEventListener("pointerleave", () => {
-    active = 0.35;
+    active = 0.4;
   });
 
   function draw() {
-    time += 0.016;
-    active += (0.35 - active) * 0.015;
+    t += 0.016;
+    active += (0.4 - active) * 0.02;
 
-    const styles = getComputedStyle(document.documentElement);
-    const borderColor = styles.getPropertyValue("--border").trim() || "rgba(242,239,233,0.14)";
-    const accentColor = styles.getPropertyValue("--accent").trim() || "#E84C2B";
+    const isPaper = document.documentElement.getAttribute("data-theme") === "paper";
+    const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#E84C2B";
+    const barColor = isPaper ? "rgba(20, 20, 19, 0.13)" : "rgba(242, 239, 233, 0.13)";
 
     ctx.clearRect(0, 0, width, height);
-
-    const barCount = Math.max(24, Math.floor(width / 22));
-    const spacing = width / barCount;
     const midY = height * 0.5;
+    const count = Math.max(70, Math.floor(width / 9));
+    const step = width / count;
 
-    ctx.strokeStyle = borderColor;
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.25;
+    for (let i = 0; i < count; i++) {
+      const x = (i + 0.5) * step;
+      const nx = x / width;
+      const left = Math.exp(-Math.pow((nx - 0.18) / 0.16, 2));
+      const right = Math.exp(-Math.pow((nx - 0.82) / 0.16, 2));
+      const hover = Math.exp(-Math.pow((nx - pointerX) / 0.14, 2)) * active;
+      const amp = (left + right) * 0.45 + hover * 0.55;
+      const h = Math.max(4, amp * (0.65 + 0.35 * Math.sin(t * 2.1 + i * 0.55)) * height * 0.38);
 
-    for (let i = 0; i < barCount; i++) {
-      const x = (i + 0.5) * spacing;
-      const distPointer = Math.abs(x / width - pointerX);
-      const env = Math.exp(-Math.pow(distPointer * 3.4, 2));
-      const amp = (0.14 + 0.42 * active * env) * height * (0.45 + 0.4 * (1 - pointerY));
-      const hBar = Math.max(8, Math.sin(time * 2.2 + i * 0.38) * amp);
-
+      ctx.strokeStyle = hover > 0.35 ? accent : barColor;
       ctx.beginPath();
-      ctx.moveTo(x, midY - hBar);
-      ctx.lineTo(x, midY + hBar);
+      ctx.moveTo(x, midY - h);
+      ctx.lineTo(x, midY + h);
       ctx.stroke();
     }
 
-    ctx.strokeStyle = accentColor;
-    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.9;
     ctx.beginPath();
-    for (let x = 0; x <= width; x += 6) {
+    for (let x = 0; x <= width; x += 5) {
       const nx = x / width;
-      const wave =
-        Math.sin(nx * Math.PI * 2.5 + time * 1.6) * (18 + active * 28) +
-        Math.cos(nx * Math.PI * 6 - time * 2.4) * (6 + active * 14);
-      const y = midY + wave;
+      const y =
+        midY +
+        Math.sin(nx * Math.PI * 2 + t * 1.2) * (10 + active * 14) * (1 - pointerY * 0.35);
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
@@ -581,7 +579,7 @@ function initNewsletter() {
 }
 
 /* =========================================================
-   PAGE ARTICLE INDIVIDUEL
+   PAGE CHRONIQUE / ARTICLE INDIVIDUEL
    ========================================================= */
 function initSingleArticlePage() {
   const titleEl = document.getElementById("singleArticleTitle");
