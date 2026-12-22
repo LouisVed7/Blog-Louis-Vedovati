@@ -1,3 +1,38 @@
+/* =========================================================
+   DONNÉES ÉDITORIALES
+   ========================================================= */
+const MONTHS_FR = {
+  janvier: 0,
+  fevrier: 1,
+  février: 1,
+  mars: 2,
+  avril: 3,
+  mai: 4,
+  juin: 5,
+  juillet: 6,
+  aout: 7,
+  août: 7,
+  septembre: 8,
+  octobre: 9,
+  novembre: 10,
+  decembre: 11,
+  décembre: 11
+};
+
+function parseFrenchDate(dateStr) {
+  if (!dateStr) return 0;
+  const match = String(dateStr)
+    .trim()
+    .toLowerCase()
+    .match(/^(\d{1,2})\s+([a-zéûô]+)\s+(\d{4})$/);
+  if (!match) return 0;
+  const day = Number(match[1]);
+  const month = MONTHS_FR[match[2]];
+  const year = Number(match[3]);
+  if (month === undefined) return 0;
+  return new Date(year, month, day).getTime();
+}
+
 const ARTICLES = [
   {
     id: 7,
@@ -27,11 +62,36 @@ const ARTICLES = [
       "Ni simple exercice de nostalgie ni rupture totale, « De Facto » montre un groupe qui revient avec son identité intacte et l’envie de la déplacer. Une bonne porte d’entrée pour découvrir Calla, et des retrouvailles attendues pour celles et ceux qui le suivaient déjà."
     ]
   },
-  
   {
-    id: 6,
-    title: "Where We’re At",
-    subtitle: "Deuxième album du duo français : indie pop, soul et soft disco enregistrées au Studio Ferber.",
+    id: 2,
+    title: "Rites",
+    subtitle: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
+    artist: "Electric Circus",
+    label: "Killer Groove Records",
+    year: 2026,
+    category: "jazz",
+    tags: ["jazz", "funk"],
+    badge: "JAZZ · FUNK",
+    readTime: 4,
+    date: "27 novembre 2026",
+    releaseDate: "27 novembre 2026",
+    coverImage: "images/electric-circus_860x412_2x.jpg",
+    sleeveImage: "images/electric-circus.jpg",
+    detailImage: "images/electric-circus_1500x500.jpg",
+    playUrl: "https://electriccircus.bandcamp.com/album/rites",
+    externalUrl: "https://electriccircus.bandcamp.com/album/rites",
+    externalLabel: "Écouter sur Bandcamp",
+    excerpt: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
+    body: [
+      "Formé à Turin autour d’une écriture collective attentive aux textures analogiques, Electric Circus revient avec « Rites », un deuxième album qui creuse le sillon d’un jazz-funk cinématique.",
+      "Plutôt que de multiplier les démonstrations techniques, le quintet privilégie la tension rythmique, l’espace laissé aux silences et la chaleur des claviers seventies.",
+      "Les échos dub viennent étirer les basses et déplacer le centre de gravité des morceaux, donnant à l’ensemble une allure de bande originale imaginaire."
+    ]
+  },
+  {
+    id: 1,
+    title: "Where We're At",
+    subtitle: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
     artist: "Tonique & Man",
     label: "Tonique Records",
     year: 2026,
@@ -41,452 +101,479 @@ const ARTICLES = [
     readTime: 4,
     date: "29 novembre 2026",
     releaseDate: "20 novembre 2026",
-    coverImage: "images/bandeau_tonique_860x412_2x.jpg",
-    sleeveImage: "images/WWAT.jpg",
-    detailImage: "images/bandeau_tonique_1500x500.jpg",
-    playUrl: "https://youtube.com/playlist?list=OLAK5uy_lB0kLJMJnT7BIf2ZJ4inWGjDDqx_PLF8Q&si=rDltC3KqfeVZdEXI",
-    externalUrl: "https://www.toniqueandman.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaeZeXHK00yjOJpPfe3jkT6u_6k56yUr2cwskePUHB2iODjsFPgS1McjDrBMQg_aem_5b67zrlq-ms5SOpYwnXxOQ",
-    externalLabel: "Site officiel Tonique & Man",
+    coverImage: "images/tonique-et-man_860x412_2x.jpg",
+    sleeveImage: "images/tonique-et-man.jpg",
+    detailImage: "images/tonique-et-man_1500x500.jpg",
+    playUrl: "https://youtube.com/playlist?list=OLAK5uy_example",
+    externalUrl: "https://toniqueandman.com/",
+    externalLabel: "Site officiel",
     excerpt: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
     body: [
-      "Avec « Where We’re At », paru le 20 novembre chez Tonique Records, Tonique & Man signent un deuxième album chaleureux, à la croisée de l’indie pop, de la soul et d’une disco tout en douceur. Le duo français formé par Jean Tonique et Mi Man reste fidèle au groove qui a fait sa signature, mais y glisse une écriture plus mûre et plus personnelle.",
-      "Ce virage tient aussi à la vie des deux musiciens : tous deux récemment devenus pères, ils regardent le chemin parcouru, ce qu’ils ont construit et ce qui les pousse encore à créer.",
-      "Enregistré au mythique Studio Ferber, à Paris, le disque réunit douze titres pour un peu moins de quarante minutes. La pochette donne le ton : les deux complices y posent en studio, micros ouverts, entourés de claviers vintage (on reconnaît un Juno-60 et un DX7), d’une guitare et de racks de machines. Côté invités, la chanteuse mexicaine Girl Ultra prête sa voix à « Sometimes », tandis que le rappeur irlandais Rejjie Snow intervient sur « Alien », deux rencontres qui apportent de nouvelles textures à l’ensemble. Mixé par Jean Tonique et masterisé par Alex Gopher, l’album avait été annoncé par les singles « All The Feels » et « Your Lovin’ ». On y croise aussi « Miracle », « Letting You Go », « FOMO » et « Come And Get It », qui referme le disque.",
-      "Entre efficacité pop et confidences, « Where We’re At » ressemble à un point d’étape : celui d’un duo qui prend le temps de dire où il en est, sans quitter la piste de danse."
-    ]
-  },
-
-  {
-    id: 5,
-    title: "Rites",
-    subtitle: "Deuxième album du quintet turinois : un jazz-funk cinématique tendu entre claviers seventies, cuivres incisifs et respirations dub.",
-    artist: "Electric Circus",
-    label: "Killer Groove Records",
-    year: 2026,
-    category: "jazz",
-    tags: ["jazz", "funk"],
-    badge: "JAZZ · FUNK",
-    readTime: 4,
-    date: "27 novembre 2026",
-    coverImage: "images/bandeau_rites_860x412@2x.jpg",
-    sleeveImage: "images/circus.jpg",
-    detailImage: "images/bandeau_orange_rites_1500x500.jpg",
-    playUrl: "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=oft8Pw0M7p_fmc2z",
-    externalUrl: "https://www.electriccircus.it/",
-    externalLabel: "Site officiel Electric Circus",
-    excerpt: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
-    body: [
-      "Avec Rites, le collectif turinois Electric Circus confirme qu’il ne cherche pas la nostalgie de carte postale. Là où tant de projets contemporains plaquent un vernis rétro sur des boucles figées, le groupe travaille l’album comme un rituel d’atelier : une mise en tension progressive des timbres, des espaces et des silences.",
-      "Paru le 27 novembre 2026 chez Killer Groove Records, le disque déplace le centre de gravité vers une écriture plus charnelle et plus cinématographique. Les guitares électriques et acoustiques, les synthés et claviers seventies, la basse souple et les percussions dessinent une architecture où chaque pupitre garde son grain — sans jamais écraser le mixage.",
-      "Ce qui frappe surtout dans Rites, c’est sa façon d’articuler discipline rythmique et ouverture dub. Les transitions ne cherchent pas l’effet de surprise gratuit ; elles accompagnent plutôt une dérive lente, presque documentaire, qui donne à ce deuxième album une vraie densité sur la durée."
+      "Avec « Where We're At », Tonique & Man livre un deuxième album lumineux et précis, où la clarté mélodique de l’indie pop dialogue avec la souplesse de la soul et du soft disco.",
+      "Enregistré au Studio Ferber, le disque profite d’une acoustique vivante et d’invités comme Girl Ultra et Rejjie Snow, qui s’intègrent sans jamais casser l’équilibre du duo."
     ]
   }
-];
+].sort((a, b) => parseFrenchDate(a.date) - parseFrenchDate(b.date));
 
-const PLAYLISTS = [
-  {
-    num: "02",
-    title: "Can’t Stop",
-    artist: "Tonique & Man",
-    album: "Where We’re At",
-    duration: "03:17",
-    cover: "images/WWAT.jpg",
-    desc: "Tonique & Man — extrait de Where We’re At, entre groove nocturne et refrain entêtant.",
-    url: "https://youtu.be/NYZOIDylznA?si=uyA993LT4D8E9bIW"
-  },
+const ALBUM_FAVORITES = [
   {
     num: "01",
+    title: "De Facto",
+    artist: "Calla",
+    album: "De Facto",
+    duration: "Album · 2026",
+    cover: "images/calla.jpg",
+    desc: "Retour sombre et théâtral entre indie rock, glam et americana.",
+    url: "https://youtube.com/playlist?list=OLAK5uy_kSe39Ku7bkrKNDwijDlhFPEdmRuLPeS1I&si=R48JM6BNTciy7n_J"
+  },
+  {
+    num: "02",
     title: "Mutual Convenience",
     artist: "Electric Circus",
     album: "Rites",
     duration: "04:31",
-    cover: "images/circus.jpg",
+    cover: "images/electric-circus.jpg",
     desc: "Electric Circus — morceau favori extrait de Rites.",
-    url: "https://youtu.be/VHgGfr_US8s?si=SRzj4Wciqacov0XH"
+    url: "https://electriccircus.bandcamp.com/album/rites"
+  },
+  {
+    num: "03",
+    title: "Can't Stop",
+    artist: "Tonique & Man",
+    album: "Where We're At",
+    duration: "03:17",
+    cover: "images/tonique-et-man.jpg",
+    desc: "Tonique & Man — extrait de Where We're At, entre groove nocturne et refrain entêtant.",
+    url: "https://youtube.com/playlist?list=OLAK5uy_example"
   }
 ];
 
-/* Thème */
-const themeToggle = document.getElementById("themeToggle");
-const themeLabel = document.getElementById("themeLabel");
+/* =========================================================
+   THÈME & COOKIES
+   ========================================================= */
+function initTheme() {
+  const saved = localStorage.getItem("sillon_theme");
+  const btn = document.getElementById("themeToggle");
+  const label = document.getElementById("themeLabel");
 
-function applyTheme(theme) {
-  const mode = theme === "paper" ? "paper" : "dark";
-  document.documentElement.setAttribute("data-theme", mode);
-  localStorage.setItem("sillon-theme", mode);
-  if (themeLabel) {
-    themeLabel.textContent = mode === "dark" ? "MODE JOUR" : "MODE NUIT";
+  function applyTheme(theme) {
+    if (theme === "paper") {
+      document.documentElement.setAttribute("data-theme", "paper");
+      if (label) label.textContent = "MODE NUIT";
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      if (label) label.textContent = "MODE JOUR";
+    }
+    localStorage.setItem("sillon_theme", theme);
   }
-}
 
-applyTheme(
-  localStorage.getItem("sillon-theme") ||
-  document.documentElement.getAttribute("data-theme") ||
-  "dark"
-);
+  applyTheme(saved === "paper" ? "paper" : "dark");
 
-themeToggle?.addEventListener("click", () => {
-  const current = document.documentElement.getAttribute("data-theme");
-  applyTheme(current === "dark" ? "paper" : "dark");
-});
-
-/* Navigation active (scrollspy + hash) */
-const navLinks = Array.from(document.querySelectorAll(".main-nav .nav-link"));
-
-function resolveSectionFromHref(href) {
-  if (!href || !href.includes("#")) return null;
-  const hash = href.slice(href.indexOf("#"));
-  if (!hash || hash === "#") return null;
-  if (document.querySelector(hash)) return document.querySelector(hash);
-  if (hash === "#apropos") return document.querySelector("#a-propos");
-  if (hash === "#a-propos") return document.querySelector("#apropos");
-  return null;
-}
-
-const navSections = navLinks
-  .map((link) => ({ link, section: resolveSectionFromHref(link.getAttribute("href")) }))
-  .filter((item) => item.section);
-
-function setActiveNavLink(activeLink) {
-  navLinks.forEach((link) => {
-    link.classList.toggle("active", link === activeLink);
+  btn?.addEventListener("click", () => {
+    const isPaper = document.documentElement.getAttribute("data-theme") === "paper";
+    applyTheme(isPaper ? "dark" : "paper");
   });
 }
 
-function syncActiveNav() {
-  if (!navSections.length) return;
+function initCookieBanner() {
+  const banner = document.getElementById("cookieBanner");
+  if (!banner) return;
+  const choice = localStorage.getItem("sillon_cookies");
+  if (!choice) banner.hidden = false;
 
-  const header = document.querySelector(".site-header");
-  const offset = (header ? header.offsetHeight : 68) + 110;
-  const scrollPos = window.scrollY + offset;
+  document.getElementById("cookieAccept")?.addEventListener("click", () => {
+    localStorage.setItem("sillon_cookies", "accepted");
+    banner.hidden = true;
+  });
 
-  const nearBottom =
-    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
-  if (nearBottom) {
-    setActiveNavLink(navSections[navSections.length - 1].link);
-    return;
-  }
-
-  const hash = window.location.hash;
-  if (hash && window.scrollY < 120) {
-    const match = navSections.find((item) => {
-      const href = item.link.getAttribute("href") || "";
-      return href.endsWith(hash);
-    });
-    if (match) {
-      setActiveNavLink(match.link);
-      return;
-    }
-  }
-
-  let current = navSections[0];
-  for (const item of navSections) {
-    if (item.section.offsetTop <= scrollPos) {
-      current = item;
-    }
-  }
-  setActiveNavLink(current.link);
+  document.getElementById("cookieDecline")?.addEventListener("click", () => {
+    localStorage.setItem("sillon_cookies", "declined");
+    banner.hidden = true;
+  });
 }
 
-navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    setActiveNavLink(link);
-    link.blur();
-  });
-});
+/* =========================================================
+   BARRE DE LECTURE
+   ========================================================= */
+function initReadProgress() {
+  const bar = document.getElementById("readProgress");
+  if (!bar) return;
 
-window.addEventListener("scroll", syncActiveNav, { passive: true });
-window.addEventListener("hashchange", syncActiveNav);
-window.addEventListener("load", syncActiveNav);
-syncActiveNav();
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+    bar.style.width = `${pct}%`;
+  }, { passive: true });
+}
 
-/* Bandeau interactif d'onde sonore */
-const waveStage = document.getElementById("waveStage");
-const waveCanvas = document.getElementById("waveCanvas");
+/* =========================================================
+   BANDEAU ONDE SONORE INTERACTIF
+   ========================================================= */
+function initWaveBanner() {
+  const canvas = document.getElementById("waveCanvas");
+  const stage = canvas?.parentElement;
+  if (!canvas || !stage) return;
 
-if (waveStage && waveCanvas) {
-  const ctx = waveCanvas.getContext("2d");
-  let pointer = { x: 0.5, y: 0.5, active: false };
-  let t = 0;
+  const ctx = canvas.getContext("2d");
+  let width = 0;
+  let height = 0;
+  let pointerX = 0.5;
+  let pointerY = 0.5;
+  let active = 0.35;
+  let time = 0;
 
-  const resize = () => {
-    const rect = waveStage.getBoundingClientRect();
+  function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    waveCanvas.width = Math.round(rect.width * dpr);
-    waveCanvas.height = Math.round(rect.height * dpr);
+    width = stage.clientWidth;
+    height = stage.clientHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  window.addEventListener("resize", resize);
+  }
+
   resize();
+  window.addEventListener("resize", resize);
 
-  waveStage.addEventListener("pointermove", (e) => {
-    const r = waveStage.getBoundingClientRect();
-    pointer = {
-      x: (e.clientX - r.left) / r.width,
-      y: (e.clientY - r.top) / r.height,
-      active: true
-    };
-  });
-  waveStage.addEventListener("pointerleave", () => {
-    pointer.active = false;
+  const updatePointer = (e) => {
+    const rect = stage.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    pointerX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    pointerY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+    active = 1;
+  };
+
+  stage.addEventListener("pointermove", updatePointer);
+  stage.addEventListener("pointerdown", updatePointer);
+  stage.addEventListener("pointerleave", () => {
+    active = 0.35;
   });
 
-  function drawWave() {
-    const w = waveStage.clientWidth;
-    const h = waveStage.clientHeight;
-    ctx.clearRect(0, 0, w, h);
+  function draw() {
+    time += 0.016;
+    active += (0.35 - active) * 0.015;
 
     const styles = getComputedStyle(document.documentElement);
-    const accent = styles.getPropertyValue("--accent").trim() || "#E84C2B";
-    const line = styles.getPropertyValue("--border").trim() || "rgba(242,239,233,0.18)";
+    const borderColor = styles.getPropertyValue("--border").trim() || "rgba(242,239,233,0.14)";
+    const accentColor = styles.getPropertyValue("--accent").trim() || "#E84C2B";
 
-    const bars = Math.max(40, Math.floor(w / 14));
-    const focusX = pointer.x * w;
-    const ampBase = 0.35 + (1 - pointer.y) * 0.65;
+    ctx.clearRect(0, 0, width, height);
 
-    for (let i = 0; i < bars; i++) {
-      const x = (i / (bars - 1)) * w;
-      const dist = Math.abs(x - focusX) / Math.max(160, w * 0.25);
-      const boost = pointer.active ? Math.max(0, 1 - dist) * 1.35 : 0;
-      const wave = Math.sin(t * 1.6 + i * 0.22) * 0.5 + 0.5;
-      const maxBar = Math.min(400, h * 0.62);
-      const barH = (24 + wave * maxBar * ampBase) * (1 + boost);
+    const barCount = Math.max(24, Math.floor(width / 22));
+    const spacing = width / barCount;
+    const midY = height * 0.5;
 
-      ctx.fillStyle = boost > 0.35 ? accent : line;
-      ctx.globalAlpha = boost > 0.35 ? 0.85 : 0.5;
-      ctx.fillRect(x - 2, h / 2 - barH / 2, 4, barH);
+    ctx.strokeStyle = borderColor;
+    ctx.lineWidth = 1.5;
+
+    for (let i = 0; i < barCount; i++) {
+      const x = (i + 0.5) * spacing;
+      const distPointer = Math.abs(x / width - pointerX);
+      const env = Math.exp(-Math.pow(distPointer * 3.4, 2));
+      const amp = (0.14 + 0.42 * active * env) * height * (0.45 + 0.4 * (1 - pointerY));
+      const hBar = Math.max(8, Math.sin(time * 2.2 + i * 0.38) * amp);
+
+      ctx.beginPath();
+      ctx.moveTo(x, midY - hBar);
+      ctx.lineTo(x, midY + hBar);
+      ctx.stroke();
     }
 
-    ctx.globalAlpha = 0.9;
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = accentColor;
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
-    for (let x = 0; x <= w; x += 8) {
-      const nx = x / w;
-      const y = h / 2 + Math.sin(nx * Math.PI * 4 + t * 2.1) * (14 + (1 - pointer.y) * 26);
+    for (let x = 0; x <= width; x += 6) {
+      const nx = x / width;
+      const wave =
+        Math.sin(nx * Math.PI * 2.5 + time * 1.6) * (18 + active * 28) +
+        Math.cos(nx * Math.PI * 6 - time * 2.4) * (6 + active * 14);
+      const y = midY + wave;
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
 
-    t += 0.025;
-    requestAnimationFrame(drawWave);
+    requestAnimationFrame(draw);
   }
-  drawWave();
+
+  draw();
 }
 
-/* Chroniques & Filtres (index.html) */
-const articlesGrid = document.getElementById("articlesGrid");
-const filterButtons = document.querySelectorAll(".filter-btn");
-let activeFilter = "all";
+/* =========================================================
+   HERO VINYLE
+   ========================================================= */
+function initHeroVinyl() {
+  const featured = ARTICLES[0];
+  if (!featured) return;
 
-function updateFilterCounts() {
-  const counts = {
-    all: ARTICLES.length,
-    jazz: ARTICLES.filter((a) => a.tags.includes("jazz")).length,
-    funk: ARTICLES.filter((a) => a.tags.includes("funk")).length,
-    "indie-pop": ARTICLES.filter((a) => a.tags.includes("indie-pop")).length,
-    soul: ARTICLES.filter((a) => a.tags.includes("soul")).length,
-    disco: ARTICLES.filter((a) => a.tags.includes("disco")).length
+  const sleeveImg = document.getElementById("heroSleeveImage");
+  const labelTitle = document.getElementById("vinylLabelTitle");
+  const labelSub = document.getElementById("vinylLabelSub");
+  const caption = document.getElementById("vinylCaption");
+  const container = document.getElementById("vinylContainer");
+  const viz = document.getElementById("visualizerBar");
+
+  if (sleeveImg && featured.sleeveImage) {
+    sleeveImg.src = featured.sleeveImage;
+    sleeveImg.alt = `Pochette de ${featured.title} — ${featured.artist}`;
+  }
+  if (labelTitle) labelTitle.textContent = featured.title.toUpperCase();
+  if (labelSub) labelSub.textContent = featured.artist.toUpperCase();
+  if (caption) caption.textContent = `${featured.artist} — ${featured.title} (${featured.year})`;
+
+  const togglePlay = (e) => {
+    if (e && e.metaKey || e && e.ctrlKey) return;
+    container?.classList.toggle("playing");
+    viz?.classList.toggle("active");
   };
+
+  container?.addEventListener("click", togglePlay);
+}
+
+/* =========================================================
+   ARTICLES, FILTRES & DÉFILEMENT HORIZONTAL
+   ========================================================= */
+function enableArticlesWheelScroll() {
+  const grid = document.getElementById("articlesGrid");
+  if (!grid) return;
+
+  grid.addEventListener(
+    "wheel",
+    (e) => {
+      if (grid.scrollWidth <= grid.clientWidth) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        grid.scrollLeft += e.deltaY;
+      }
+    },
+    { passive: false }
+  );
+}
+
+function renderArticles(filter = "all") {
+  const grid = document.getElementById("articlesGrid");
+  const countEl = document.getElementById("articlesCount");
+  if (!grid) return;
+
+  const filtered =
+    filter === "all"
+      ? ARTICLES
+      : ARTICLES.filter((a) => a.category === filter || (a.tags && a.tags.includes(filter)));
+
+  if (countEl) {
+    countEl.textContent = `${filtered.length} ${filtered.length > 1 ? "articles" : "article"}`;
+  }
+
+  grid.classList.toggle("single-result", filtered.length === 1);
+
+  grid.innerHTML = filtered
+    .map((article) => {
+      const articleUrl = `article.html?id=${encodeURIComponent(article.id)}`;
+      return `
+        <article class="article-card">
+          <div class="card-cover">
+            <img src="${article.coverImage}" alt="${article.artist} — ${article.title}" loading="lazy">
+            <span class="card-badge">${article.badge}</span>
+            <a class="card-play-overlay" href="${article.playUrl}" target="_blank" rel="noopener noreferrer" aria-label="Écouter ${article.title}">▶</a>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">${article.artist} · ${article.label} (${article.year})</div>
+            <h3 class="card-title">${article.title}</h3>
+            <p class="card-excerpt">${article.excerpt}</p>
+            <div class="card-footer">
+              <span>LECTURE · ${article.readTime} MIN · AJOUT · ${article.date.toUpperCase()}</span>
+              <a class="read-page-link" href="${articleUrl}">Lire la page →</a>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  grid.scrollLeft = 0;
+}
+
+function initArticleFilters() {
+  const bar = document.getElementById("filterBar");
+  if (!bar) return;
+
   const labels = {
     all: "Tout",
-    jazz: "Jazz",
-    funk: "Funk",
+    "indie-rock": "Indie Rock",
+    slowcore: "Slowcore",
     "indie-pop": "Indie Pop",
     soul: "Soul",
-    disco: "Disco"
+    disco: "Disco",
+    jazz: "Jazz",
+    funk: "Funk"
   };
-  filterButtons.forEach((btn) => {
-    const key = btn.dataset.filter;
-    if (key && key in counts) {
-      btn.textContent = `${labels[key]} (${counts[key]})`;
-    }
+
+  const buttons = bar.querySelectorAll(".filter-btn");
+  buttons.forEach((btn) => {
+    const filter = btn.dataset.filter || "all";
+    const total =
+      filter === "all"
+        ? ARTICLES.length
+        : ARTICLES.filter((a) => a.category === filter || (a.tags && a.tags.includes(filter))).length;
+    btn.textContent = `${labels[filter] || btn.textContent} (${total})`;
+
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderArticles(filter);
+    });
   });
 }
 
-function renderArticles() {
-  if (!articlesGrid) return;
-  const list = activeFilter === "all"
-    ? ARTICLES
-    : ARTICLES.filter((a) => a.tags.includes(activeFilter));
+/* =========================================================
+   SÉLECTIONS / FAVORIS
+   ========================================================= */
+function renderFavorites() {
+  const grid = document.getElementById("playlistsGrid");
+  const countEl = document.getElementById("playlistsCount");
+  if (!grid) return;
 
-  articlesGrid.classList.toggle("single-result", list.length === 1);
+  if (countEl) {
+    countEl.textContent = `${ALBUM_FAVORITES.length} sélections`;
+  }
 
-  articlesGrid.innerHTML = list.map((article) => `
-    <article class="article-card">
-      <div class="card-cover">
-        <span class="card-badge">${article.badge}</span>
-        <img src="${article.coverImage}" alt="${article.title} — ${article.artist}">
-        <a href="${article.playUrl}" target="_blank" rel="noopener noreferrer" class="card-play-overlay" aria-label="Écouter ${article.title}">▶</a>
-      </div>
-      <div class="card-body">
-        <p class="card-meta">${article.artist} · ${article.label} (${article.year})</p>
-        <h3 class="card-title">${article.title}</h3>
-        <p class="card-excerpt">${article.excerpt}</p>
-        <div class="card-footer">
-          <span>LECTURE : ${article.readTime} MIN · AJOUT : ${article.date.toUpperCase()}</span>
-          <a href="chronique.html?id=${article.id}" class="read-page-link">Lire la page →</a>
+  grid.innerHTML = ALBUM_FAVORITES.map(
+    (item) => `
+      <article class="playlist-card">
+        <div>
+          <img class="playlist-cover" src="${item.cover}" alt="${item.title} — ${item.artist}" loading="lazy">
+          <span class="playlist-num">ALBUM ${item.album.toUpperCase()} · DURÉE ${item.duration}</span>
+          <h3 class="playlist-title">${item.title}</h3>
+          <p class="playlist-desc">${item.desc}</p>
         </div>
-      </div>
-    </article>
-  `).join("");
+        <a class="btn-secondary" href="${item.url}" target="_blank" rel="noopener noreferrer">▶ Lancer l’écoute</a>
+      </article>
+    `
+  ).join("");
 }
 
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    activeFilter = btn.dataset.filter || "all";
-    filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
-    renderArticles();
-    syncActiveNav();
+/* =========================================================
+   À PROPOS & ONGLETS
+   ========================================================= */
+function initAboutTabs() {
+  const tabBtns = document.querySelectorAll(".about-tab-btn");
+  const panels = document.querySelectorAll(".about-panel");
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.aboutTab;
+      tabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      panels.forEach((p) => p.classList.toggle("active", p.id === `panel-${target}`));
+    });
   });
-});
 
-updateFilterCounts();
-renderArticles();
+  const subBtns = document.querySelectorAll(".subtab-btn");
+  const subContents = document.querySelectorAll(".subtab-content");
 
-/* Synchronisation du vinyle hero avec la dernière chronique */
-const vinylContainer = document.getElementById("vinylContainer");
-const latestArticle = ARTICLES[0];
-if (vinylContainer && latestArticle) {
-  vinylContainer.href = `chronique.html?id=${latestArticle.id}`;
-  vinylContainer.setAttribute(
-    "aria-label",
-    `Lire la chronique de ${latestArticle.title} — ${latestArticle.artist}`
-  );
-  const sleeveImg = vinylContainer.querySelector(".sleeve-art");
-  if (sleeveImg) {
-    sleeveImg.src = latestArticle.sleeveImage || latestArticle.coverImage;
-    sleeveImg.alt = `Pochette de l'album ${latestArticle.title} par ${latestArticle.artist}`;
-  }
+  subBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.subtab;
+      subBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      subContents.forEach((c) => c.classList.toggle("active", c.id === `subtab-${target}`));
+    });
+  });
 }
 
-/* Sélections (index.html) */
-const playlistsGrid = document.getElementById("playlistsGrid");
-if (playlistsGrid) {
-  playlistsGrid.innerHTML = PLAYLISTS.map((item) => `
-    <article class="playlist-card">
-      <div>
-        <img src="${item.cover}" alt="${item.title} — ${item.artist}" class="playlist-cover">
-        <span class="playlist-num">ALBUM ${item.album.toUpperCase()} · DURÉE ${item.duration}</span>
-        <h3 class="playlist-title">${item.title}</h3>
-        <p class="playlist-desc">${item.desc}</p>
-      </div>
-      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-secondary">▶ Lancer l’écoute</a>
-    </article>
-  `).join("");
+/* =========================================================
+   NEWSLETTER
+   ========================================================= */
+function initNewsletter() {
+  const form = document.getElementById("newsletterForm");
+  const emailInput = document.getElementById("newsletterEmail");
+  const feedback = document.getElementById("newsletterFeedback");
+  if (!form || !emailInput || !feedback) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = emailInput.value.trim();
+    if (!email) return;
+    feedback.textContent = `Inscription enregistrée pour ${email}.`;
+    emailInput.value = "";
+  });
 }
 
-/* Onglets & sous-onglets À propos */
-document.querySelectorAll(".about-tab-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const target = btn.dataset.mainTab;
-    document.querySelectorAll(".about-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-    document.querySelectorAll(".about-panel").forEach((panel) => {
-      panel.classList.toggle("active", panel.id === `tab-${target}`);
-    });
-  });
-});
+/* =========================================================
+   PAGE ARTICLE INDIVIDUEL
+   ========================================================= */
+function initSingleArticlePage() {
+  const titleEl = document.getElementById("singleArticleTitle");
+  if (!titleEl) return;
 
-document.querySelectorAll(".subtab-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const target = btn.dataset.subtab;
-    document.querySelectorAll(".subtab-btn").forEach((b) => {
-      const isSelected = b === btn;
-      b.classList.toggle("active", isSelected);
-      b.setAttribute("aria-selected", String(isSelected));
-    });
-    document.querySelectorAll(".subtab-content").forEach((content) => {
-      content.classList.toggle("active", content.id === `subtab-${target}`);
-    });
-  });
-});
-
-/* Newsletter locale */
-const newsletterForm = document.getElementById("newsletterForm");
-const newsletterEmail = document.getElementById("newsletterEmail");
-const newsletterFeedback = document.getElementById("newsletterFeedback");
-
-newsletterForm?.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const email = newsletterEmail?.value.trim() || "";
-  if (!email) return;
-  localStorage.setItem("sillon-newsletter-email", email);
-  if (newsletterFeedback) {
-    newsletterFeedback.textContent = `Inscription enregistrée localement pour ${email}.`;
-  }
-  newsletterForm.reset();
-});
-
-/* Page chronique.html */
-const singleTitle = document.getElementById("singleTitle");
-if (singleTitle) {
   const params = new URLSearchParams(window.location.search);
-  const id = Number(params.get("id")) || ARTICLES[0]?.id || 5;
+  const id = Number(params.get("id"));
   const article = ARTICLES.find((a) => a.id === id) || ARTICLES[0];
+  if (!article) return;
 
-  document.title = `${article.title} — ${article.artist} · SILLON`;
-  const catEl = document.getElementById("singleCat");
-  const subEl = document.getElementById("singleSubtitle");
-  const metaEl = document.getElementById("singleMeta");
-  const coverEl = document.getElementById("singleCover");
-  const bodyEl = document.getElementById("singleBody");
-  const playLinkEl = document.getElementById("singlePlayLink");
-  const externalLinkEl = document.getElementById("singleBandcampLink") || document.getElementById("singleExternalLink");
+  document.title = `${article.title} — ${article.artist} | SILLON.`;
+  titleEl.textContent = article.title;
 
-  if (catEl) catEl.textContent = article.badge;
-  singleTitle.textContent = `${article.artist} — ${article.title}`;
-  if (subEl) subEl.textContent = article.subtitle;
+  const setText = (idSel, text) => {
+    const el = document.getElementById(idSel);
+    if (el) el.textContent = text;
+  };
 
-  const releaseText = article.releaseDate ? ` · SORTIE : ${article.releaseDate.toUpperCase()}` : "";
-  if (metaEl) {
-    metaEl.textContent = `${article.label} (${article.year})${releaseText} · LECTURE : ${article.readTime} MIN · AJOUT : ${article.date.toUpperCase()}`;
+  setText("articleCatTag", article.badge);
+  setText("singleArticleSubtitle", article.subtitle);
+  setText(
+    "singleArticleMeta",
+    `${article.artist} · ${article.label} (${article.year}) · Ajout · ${article.date} · ${article.readTime} min de lecture`
+  );
+
+  const coverWrap = document.getElementById("singleArticleCover");
+  if (coverWrap) {
+    const imgSrc = article.detailImage || article.coverImage;
+    coverWrap.innerHTML = `<img src="${imgSrc}" alt="${article.artist} — ${article.title}">`;
   }
 
-  if (coverEl) {
-    coverEl.classList.add("single-article-banner");
-    coverEl.innerHTML = `<img src="${article.detailImage}" alt="Bandeau ${article.artist} — ${article.title}">`;
+  const actionsWrap = document.getElementById("singleArticleActions");
+  if (actionsWrap) {
+    actionsWrap.innerHTML = `
+      <a class="btn-primary" href="${article.playUrl}" target="_blank" rel="noopener noreferrer">▶ Écouter l’album</a>
+      ${
+        article.externalUrl
+          ? `<a class="btn-secondary" href="${article.externalUrl}" target="_blank" rel="noopener noreferrer">${article.externalLabel || "Lien externe"}</a>`
+          : ""
+      }
+    `;
   }
-  if (playLinkEl && article.playUrl) playLinkEl.href = article.playUrl;
-  if (externalLinkEl) {
-    const url = article.externalUrl || article.bandcampUrl;
-    if (url) {
-      externalLinkEl.href = url;
-      externalLinkEl.textContent = `${article.externalLabel || "Bandcamp"} ↗`;
-    }
+
+  const bodyEl = document.getElementById("singleArticleBody");
+  if (bodyEl && Array.isArray(article.body)) {
+    bodyEl.innerHTML = article.body.map((p) => `<p>${p}</p>`).join("");
   }
-  if (bodyEl) bodyEl.innerHTML = article.body.map((p) => `<p>${p}</p>`).join("");
+
+  const pagerEl = document.getElementById("articlePager");
+  if (pagerEl) {
+    const idx = ARTICLES.findIndex((a) => a.id === article.id);
+    const prev = idx > 0 ? ARTICLES[idx - 1] : null;
+    const next = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
+
+    pagerEl.innerHTML = `
+      ${prev ? `<a class="btn-secondary" href="article.html?id=${prev.id}">← ${prev.title}</a>` : `<span></span>`}
+      ${next ? `<a class="btn-secondary" href="article.html?id=${next.id}">${next.title} →</a>` : `<span></span>`}
+    `;
+  }
 }
 
-/* Barre de progression de lecture */
-const readProgress = document.getElementById("readProgress");
-if (readProgress) {
-  window.addEventListener("scroll", () => {
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-    readProgress.style.width = `${pct}%`;
-  }, { passive: true });
-}
-
-/* Bandeau cookies / consentement */
-const CONSENT_KEY = "sillon-cookie-consent";
-const cookieBanner = document.getElementById("cookieBanner");
-const cookieAccept = document.getElementById("cookieAccept");
-const cookieRefuse = document.getElementById("cookieRefuse");
-
-function getCookieConsent() {
-  return localStorage.getItem(CONSENT_KEY);
-}
-
-function setCookieConsent(value) {
-  localStorage.setItem(CONSENT_KEY, value);
-  if (cookieBanner) cookieBanner.hidden = true;
-  window.dispatchEvent(new CustomEvent("sillon:consent", { detail: { consent: value } }));
-}
-
-if (cookieBanner && !getCookieConsent()) {
-  cookieBanner.hidden = false;
-}
-
-cookieAccept?.addEventListener("click", () => setCookieConsent("accepted"));
-cookieRefuse?.addEventListener("click", () => setCookieConsent("refused"));
+/* =========================================================
+   INITIALISATION
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  initTheme();
+  initCookieBanner();
+  initReadProgress();
+  initWaveBanner();
+  initHeroVinyl();
+  renderArticles("all");
+  enableArticlesWheelScroll();
+  initArticleFilters();
+  renderFavorites();
+  initAboutTabs();
+  initNewsletter();
+  initSingleArticlePage();
+});
