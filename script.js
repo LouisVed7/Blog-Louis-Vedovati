@@ -172,15 +172,19 @@ let activeFilter = "all";
 function updateFilterCounts() {
   const counts = {
     all: ARTICLES.length,
-    "post-punk": ARTICLES.filter((a) => a.tags.includes("post-punk")).length,
     jazz: ARTICLES.filter((a) => a.tags.includes("jazz")).length,
-    funk: ARTICLES.filter((a) => a.tags.includes("funk")).length
+    funk: ARTICLES.filter((a) => a.tags.includes("funk")).length,
+    "indie-pop": ARTICLES.filter((a) => a.tags.includes("indie-pop")).length,
+    soul: ARTICLES.filter((a) => a.tags.includes("soul")).length,
+    disco: ARTICLES.filter((a) => a.tags.includes("disco")).length
   };
   const labels = {
     all: "Tout",
-    "post-punk": "Post-Punk",
     jazz: "Jazz",
-    funk: "Funk"
+    funk: "Funk",
+    "indie-pop": "Indie Pop",
+    soul: "Soul",
+    disco: "Disco"
   };
   filterButtons.forEach((btn) => {
     const key = btn.dataset.filter;
