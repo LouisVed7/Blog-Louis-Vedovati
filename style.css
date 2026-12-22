@@ -616,23 +616,36 @@ a {
 }
 
 .articles-nav-arrows {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  position: static;
+  margin: 0;
 }
 
 .articles-nav-arrows .btn-secondary {
-  padding: 0.35rem 0.75rem;
-  font-size: 0.85rem;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 6px;
+  background: rgba(15, 15, 17, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--fg, #f2efe9);
+  font-size: 0.9rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
 }
 
 .articles-nav-arrows .articles-prev {
-  left: 6px;
+  left: 10px;
 }
 
 .articles-nav-arrows .articles-next {
-  right: 6px;
+  right: 10px;
 }
 
 .articles-grid {
