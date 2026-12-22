@@ -55,11 +55,13 @@ const ARTICLES = [
     externalLabel: "Écouter sur Bandcamp",
     excerpt: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
     body: [
-      "Formé à Turin autour d’une écriture collective attentive aux textures analogiques, Electric Circus revient avec « Rites », un deuxième album qui creuse le sillon d’un jazz-funk cinématique.",
-      "Plutôt que de multiplier les démonstrations techniques, le quintet privilégie la tension rythmique, l’espace laissé aux silences et la chaleur des claviers seventies."
+      "Deuxième album d’Electric Circus, « Rites » est paru le 27 novembre chez Killer Groove Records. Le groupe turinois y mêle jazz-funk des années 70, afrobeat et psychédélisme, avec un goût prononcé pour les atmosphères de cinéma.",
+      "Après un premier disque, « Canicola », une tournée aux États-Unis et l’EP « On est ensemble », conçu avec le duo malien Sahel Roots, la formation rassemble ici ses influences en neuf titres. Né de jams nocturnes, l’album a été enregistré entre Riva del Garda et Turin : l’ossature des morceaux d’abord jouée en direct, puis enrichie de synthés, de cuivres et d’arrangements.",
+      "Le voyage commence avec « Smasher », lente virée nocturne où un groove épais croise des textures de vocodeur. « Mutual Convenience » part d’une introduction rêveuse pour basculer dans un afrobeat porté par les cuivres, tandis que « High Fever » fait monter la température avec un funk inspiré des Meters, teinté d’échos dub. En clôture, « Azazel » accueille Tom Newton.",
+      "Pianos électriques vintage, guitares funk, saxophones, percussions et section rythmique solide composent une matière dense, mais toujours tournée vers le mouvement. Avec « Rites », Electric Circus affirme son identité sans s’enfermer dans un genre. À conseiller aux amateurs de Calibro 35, de BADBADNOTGOOD ou des Heliocentrics, et à tous ceux qui aiment que le groove raconte une histoire."
     ]
   },
-  {
+   {
     id: 2,
     title: "Where We're At",
     subtitle: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
@@ -80,10 +82,12 @@ const ARTICLES = [
     externalLabel: "Site officiel Tonique & Man",
     excerpt: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
     body: [
-      "Avec « Where We're At », paru le 20 novembre chez Tonique Records, Tonique & Man signe un deuxième album chaleureux, à la croisée de l’indie pop, de la soul et du soft disco.",
-      "Enregistré au Studio Ferber à Paris avec des invités comme Girl Ultra et Rejjie Snow, le disque privilégie les textures analogiques et la clarté mélodique."
+      "Avec « Where We’re At », paru le 20 novembre chez Tonique Records, Tonique & Man signent un deuxième album chaleureux, à la croisée de l’indie pop, de la soul et d’une disco tout en douceur. Le duo français formé par Jean Tonique et Mi Man reste fidèle au groove qui a fait sa signature, mais y glisse une écriture plus mûre et plus personnelle.",
+      "Ce virage tient aussi à la vie des deux musiciens : tous deux récemment devenus pères, ils regardent le chemin parcouru, ce qu’ils ont construit et ce qui les pousse encore à créer.",
+      "Enregistré au mythique Studio Ferber, à Paris, le disque réunit douze titres pour un peu moins de quarante minutes. La pochette donne le ton : les deux complices y posent en studio, micros ouverts, entourés de claviers vintage (on reconnaît un Juno-60 et un DX7), d’une guitare et de racks de machines. Côté invités, la chanteuse mexicaine Girl Ultra prête sa voix à « Sometimes », tandis que le rappeur irlandais Rejjie Snow intervient sur « Alien », deux rencontres qui apportent de nouvelles textures à l’ensemble. Mixé par Jean Tonique et masterisé par Alex Gopher, l’album avait été annoncé par les singles « All The Feels » et « Your Lovin’ ». On y croise aussi « Miracle », « Letting You Go », « FOMO » et « Come And Get It », qui referme le disque.",
+      "Entre efficacité pop et confidences, « Where We’re At » ressemble à un point d’étape : celui d’un duo qui prend le temps de dire où il en est, sans quitter la piste de danse."
     ]
-  },
+   },
   {
     id: 1,
     title: "De Facto",
