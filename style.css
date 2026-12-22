@@ -13,7 +13,7 @@
   --serif: 'Instrument Serif', Georgia, serif;
   --display: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   --sans: 'Inter', -apple-system, sans-serif;
-  --mono: 'Space Mono', monospace;
+  --mono: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   --vinyl-size: 300px;
   --vinyl-hover-x: 42px;
   --vinyl-play-x: 110px;
@@ -52,10 +52,17 @@ html {
   scroll-behavior: smooth;
 }
 
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--display);
+}
+
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: var(--display);
   line-height: 1.65;
   transition: background-color 0.35s ease, color 0.35s ease;
   padding-bottom: 0;
@@ -146,10 +153,11 @@ a {
 }
 
 .nav-link {
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.76rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   color: var(--text-muted);
   text-decoration: none;
   transition: color 0.2s ease;
@@ -169,11 +177,13 @@ a {
   background: transparent;
   border: 1px solid var(--border);
   color: var(--text);
-  font-family: var(--mono);
-  font-size: 0.7rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.72rem;
   padding: 0.45rem 0.85rem;
   cursor: pointer;
   letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .theme-btn:hover {
@@ -209,14 +219,18 @@ a {
 }
 
 .cookie-title {
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.76rem;
   text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--accent);
   margin-bottom: 0.25rem;
 }
 
 .cookie-text {
+  font-family: var(--display);
+  font-weight: 500;
   font-size: 0.88rem;
   color: var(--text-muted);
   max-width: 62ch;
@@ -335,8 +349,9 @@ a {
 
 .btn-primary,
 .btn-secondary {
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 0.85rem 1.4rem;
@@ -466,8 +481,10 @@ a {
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-family: var(--mono);
-  font-size: 0.5rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 0.56rem;
+  letter-spacing: 0.04em;
   line-height: 1.25;
   padding: 0.4rem;
   z-index: 2;
@@ -513,8 +530,11 @@ a {
 }
 
 .vinyl-caption {
-  font-family: var(--mono);
-  font-size: 0.65rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--text-muted);
   margin-top: 0.7rem;
   text-align: center;
@@ -574,8 +594,10 @@ a {
   background: transparent;
   border: 1px solid var(--border);
   color: var(--text-muted);
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
   padding: 0.45rem 0.85rem;
   cursor: pointer;
 }
@@ -634,6 +656,7 @@ a {
   font-weight: 700;
   font-size: 0.66rem;
   letter-spacing: 0.04em;
+  text-transform: uppercase;
   padding: 0.25rem 0.55rem;
   border: 1px solid var(--border);
   z-index: 2;
@@ -758,6 +781,7 @@ a {
   font-weight: 700;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 
@@ -792,8 +816,10 @@ a {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   color: var(--text-muted);
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 0.65rem 1rem;
   cursor: pointer;
@@ -912,20 +938,23 @@ a {
   background: var(--bg);
   border: 1px solid var(--border);
   color: var(--text);
-  font-family: var(--mono);
-  font-size: 0.78rem;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 0.85rem;
 }
 
 .newsletter-note {
   display: block;
-  font-size: 0.72rem;
+  font-family: var(--display);
+  font-size: 0.74rem;
   color: var(--text-muted);
   margin-top: 0.5rem;
 }
 
 .newsletter-feedback {
-  font-family: var(--mono);
-  font-size: 0.74rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.78rem;
   color: var(--accent);
   margin-top: 0.4rem;
 }
@@ -941,8 +970,11 @@ a {
 
 .back-link {
   display: inline-block;
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--text-muted);
   text-decoration: none;
   margin-bottom: 1.5rem;
@@ -1038,6 +1070,8 @@ a {
 }
 
 .footer-tagline {
+  font-family: var(--display);
+  font-weight: 500;
   color: var(--text-muted);
   font-size: 0.9rem;
   margin-top: 0.75rem;
@@ -1046,8 +1080,11 @@ a {
 
 .footer-heading {
   display: block;
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: 0.9rem;
 }
@@ -1059,6 +1096,8 @@ a {
 }
 
 .footer-link-item {
+  font-family: var(--display);
+  font-weight: 500;
   text-decoration: none;
   font-size: 0.92rem;
 }
@@ -1073,8 +1112,9 @@ a {
   flex-wrap: wrap;
   gap: 1rem;
   padding-top: 1.4rem;
-  font-family: var(--mono);
-  font-size: 0.74rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.76rem;
   color: var(--text-muted);
 }
 
