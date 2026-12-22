@@ -617,16 +617,26 @@ a {
 
 .articles-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(340px, calc(50% - 0.58rem));
   gap: 1.15rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  padding-bottom: 0.45rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  -webkit-overflow-scrolling: touch;
 }
 
 .articles-grid.single-result {
-  grid-template-columns: minmax(0, 500px);
+  grid-auto-columns: minmax(0, 500px);
   justify-content: start;
 }
 
 .article-card {
+  scroll-snap-align: start;
   border: 1px solid var(--border);
   background: var(--bg-card);
   display: flex;
@@ -1228,9 +1238,12 @@ a {
     font-size: 104%;
   }
 
-  .articles-grid,
+  .articles-grid {
+    grid-auto-columns: minmax(82vw, 1fr);
+  }
+
   .articles-grid.single-result {
-    grid-template-columns: 1fr;
+    grid-auto-columns: minmax(0, 1fr);
   }
 
   .playlists-grid {
