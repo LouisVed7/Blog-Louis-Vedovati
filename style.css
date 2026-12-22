@@ -1189,8 +1189,13 @@ a {
   }
 
   .wave-stage {
-    height: calc(78dvh - var(--header-h));
-    min-height: 400px;
+    height: calc(100dvh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
+    max-height: none;
+  }
+
+  .wave-wordmark {
+    font-size: clamp(4.8rem, 21vw, 9.5rem);
   }
 
   .hero-grid,
@@ -1287,8 +1292,13 @@ a {
   }
 
   .wave-stage {
-    height: calc(62dvh - var(--header-h));
-    min-height: 310px;
+    height: calc(100dvh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
+    max-height: none;
+  }
+
+  .wave-wordmark {
+    font-size: clamp(4.2rem, 22vw, 7.5rem);
   }
 
   .section-block {
