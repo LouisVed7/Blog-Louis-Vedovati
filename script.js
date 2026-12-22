@@ -285,8 +285,9 @@ function initWaveBanner() {
   const waveCanvas = document.getElementById("waveCanvas");
   if (!waveStage || !waveCanvas) return;
 
-if (waveStage && waveCanvas) {
   const ctx = waveCanvas.getContext("2d");
+  if (!ctx) return;
+
   let pointer = { x: 0.5, y: 0.5, active: false };
   let smoothX = 0.5;
   let smoothY = 0.5;
@@ -304,6 +305,7 @@ if (waveStage && waveCanvas) {
 
   waveStage.addEventListener("pointermove", (e) => {
     const r = waveStage.getBoundingClientRect();
+    if (!r.width || !r.height) return;
     pointer = {
       x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)),
       y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)),
@@ -331,7 +333,7 @@ if (waveStage && waveCanvas) {
     const ampBase = 0.35 + (1 - smoothY) * 0.65;
 
     for (let i = 0; i < bars; i++) {
-      const x = (i / (bars - 1)) * w;
+      const x = bars > 1 ? (i / (bars - 1)) * w : w / 2;
       const dist = Math.abs(x - focusX) / Math.max(160, w * 0.25);
       const boost = pointer.active ? Math.max(0, 1 - dist) * 1.15 : 0;
       const wave = Math.sin(t * 1.6 + i * 0.22) * 0.5 + 0.5;
@@ -349,7 +351,7 @@ if (waveStage && waveCanvas) {
     ctx.lineWidth = 2;
     ctx.beginPath();
     for (let x = 0; x <= w; x += 8) {
-      const nx = x / w;
+      const nx = w > 0 ? x / w : 0;
       const y = h / 2 + Math.sin(nx * Math.PI * 4 + t * 2.1) * (14 + (1 - smoothY) * 26);
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
