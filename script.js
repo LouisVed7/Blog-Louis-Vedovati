@@ -287,9 +287,12 @@ function initWaveBanner() {
 
   let width = 0;
   let height = 0;
-  let pointerX = 0.5;
+  let pointerX = 0.52;
   let pointerY = 0.5;
-  let active = 0;
+  let targetX = 0.52;
+  let targetY = 0.5;
+  let energy = 0;
+  let targetEnergy = 0;
   let t = 0;
 
   function resize() {
@@ -304,54 +307,64 @@ function initWaveBanner() {
   resize();
   window.addEventListener("resize", resize);
 
-  const updatePointer = (e) => {
+  const onPointer = (e) => {
     const rect = stage.getBoundingClientRect();
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    pointerX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    pointerY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-    active = 1;
+    targetX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    targetY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+    targetEnergy = 1;
   };
 
-  stage.addEventListener("pointermove", updatePointer);
-  stage.addEventListener("pointerdown", updatePointer);
+  stage.addEventListener("pointerenter", onPointer);
+  stage.addEventListener("pointermove", onPointer);
+  stage.addEventListener("pointerdown", onPointer);
   stage.addEventListener("pointerleave", () => {
-    active = 0;
+    targetEnergy = 0;
   });
 
   function draw() {
-    t += 0.016;
-    active += (0 - active) * 0.05;
+    t += 0.028;
+
+    pointerX += (targetX - pointerX) * 0.14;
+    pointerY += (targetY - pointerY) * 0.14;
+    energy += (targetEnergy - energy) * 0.09;
 
     const isPaper = document.documentElement.getAttribute("data-theme") === "paper";
     const accent =
       getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#E84C2B";
-    const barColor = isPaper ? "rgba(20, 20, 19, 0.16)" : "rgba(242, 239, 233, 0.16)";
-    const lineColor = isPaper ? "rgba(20, 20, 19, 0.28)" : "rgba(242, 239, 233, 0.28)";
+    const baseBar = isPaper ? "rgba(20, 20, 19, 0.16)" : "rgba(242, 239, 233, 0.16)";
 
     ctx.clearRect(0, 0, width, height);
     const midY = height * 0.5;
-    const count = Math.max(70, Math.floor(width / 10));
+    const count = Math.max(72, Math.floor(width / 11));
     const step = width / count;
+
+    // Deux fuseaux larges qui suivent l'interaction et respirent en continu
+    const lobeA = pointerX - 0.16;
+    const lobeB = pointerX + 0.04;
 
     ctx.lineCap = "round";
     for (let i = 0; i < count; i++) {
       const x = (i + 0.5) * step;
       const nx = x / width;
 
-      // Enveloppes larges et arrondies (proches de ta base)
-      const left = Math.exp(-Math.pow((nx - 0.24) / 0.22, 2));
-      const right = Math.exp(-Math.pow((nx - 0.74) / 0.24, 2));
-      const hover = Math.exp(-Math.pow((nx - pointerX) / 0.18, 2)) * active;
+      const idleOuter =
+        (Math.exp(-Math.pow((nx - 0.14) / 0.12, 2)) * 0.42 +
+          Math.exp(-Math.pow((nx - 0.88) / 0.12, 2)) * 0.36) *
+        (0.82 + 0.18 * Math.sin(t * 1.9 + i * 0.38));
 
-      const baseAmp = (left * 0.72 + right * 0.92) * 0.55;
-      const amp = baseAmp + hover * 0.55;
-      const breath = 0.78 + 0.22 * Math.sin(t * 2.1 + i * 0.45);
-      const h = Math.max(4, amp * breath * height * 0.46);
+      const envA = Math.exp(-Math.pow((nx - lobeA) / 0.11, 2)) * (0.88 + 0.12 * Math.sin(t * 3.1));
+      const envB = Math.exp(-Math.pow((nx - lobeB) / 0.13, 2)) * (1.0 + 0.14 * Math.cos(t * 2.6));
+      const dualEnvelope = Math.max(envA, envB);
 
-      const touched = hover > 0.22;
-      ctx.strokeStyle = touched ? accent : barColor;
-      ctx.lineWidth = touched ? 2.2 : 1.4;
+      const breath = 0.84 + 0.16 * Math.sin(t * 3.8 + i * 0.42);
+      const activeAmp = dualEnvelope * breath * energy;
+      const h = Math.max(5, (idleOuter * 0.55 + activeAmp * 0.95) * height * 0.47);
+
+      const isOrange = energy > 0.05 && dualEnvelope > 0.24;
+      ctx.strokeStyle = isOrange ? accent : baseBar;
+      ctx.lineWidth = isOrange ? 2.6 : 1.5;
 
       ctx.beginPath();
       ctx.moveTo(x, midY - h);
@@ -359,17 +372,17 @@ function initWaveBanner() {
       ctx.stroke();
     }
 
-    // Courbe continue : discrète au repos, orange sous l'interaction
-    ctx.strokeStyle = active > 0.12 ? accent : lineColor;
-    ctx.lineWidth = active > 0.12 ? 2.2 : 1.4;
+    // Courbe orange continue traversant le bandeau
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2.1;
     ctx.beginPath();
-    for (let x = 0; x <= width; x += 5) {
+    for (let x = 0; x <= width; x += 4) {
       const nx = x / width;
-      const pull = Math.exp(-Math.pow((nx - pointerX) / 0.2, 2)) * active;
+      const pull = Math.exp(-Math.pow((nx - pointerX) / 0.2, 2)) * energy;
       const y =
         midY +
-        Math.sin(nx * Math.PI * 2 + t * 1.2) * (12 + active * 14) +
-        (pointerY - 0.5) * 32 * pull;
+        Math.sin(nx * Math.PI * 2.2 - t * 1.4) * (12 + energy * 12) +
+        (pointerY - 0.5) * 28 * pull;
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
@@ -380,6 +393,7 @@ function initWaveBanner() {
 
   draw();
 }
+
 /* =========================================================
    HERO VINYLE (DERNIER ARTICLE SORTI)
    ========================================================= */
