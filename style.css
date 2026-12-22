@@ -1195,9 +1195,21 @@ a {
 
   .hero-grid,
   .profile-grid,
-  .newsletter-card,
-  .footer-grid {
+  .newsletter-card {
     grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-tagline {
+    max-width: none;
   }
 
   .newsletter-card {
@@ -1218,6 +1230,21 @@ a {
 
   .playlists-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portrait-photo {
+    aspect-ratio: auto;
+    max-height: 360px;
+    width: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+
+  .playlist-cover {
+    aspect-ratio: auto;
+    max-height: 290px;
+    width: 100%;
+    object-fit: cover;
   }
 
   .card-footer {
@@ -1275,6 +1302,14 @@ a {
 
   .playlists-grid {
     grid-template-columns: 1fr;
+  }
+
+  .playlist-cover {
+    max-height: 240px;
+  }
+
+  .footer-grid {
+    gap: 1.25rem 1rem;
   }
 
   .newsletter-row {
