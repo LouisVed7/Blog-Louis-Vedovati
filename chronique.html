@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rites — Electric Circus · SILLON.</title>
+  <title>Chronique — SILLON.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
-  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Gestion des cookies" hidden>
-  <div class="cookie-copy">
-    <p class="cookie-title">Cookies &amp; stockage local</p>
-    <p class="cookie-text">
-      SILLON. utilise des cookies et le stockage local pour son fonctionnement. Acceptez-vous les cookies optionnels ?
-      <a href="politique-confidentialite.html">Confidentialité</a>
-    </p>
-  </div>
-  <div class="cookie-actions">
-    <button id="cookieRefuse" type="button" class="btn-secondary">Refuser</button>
-    <button id="cookieAccept" type="button" class="btn-primary">Accepter</button>
-  </div>
-</div>
-  
 <body>
   <div id="readProgress" class="read-progress" aria-hidden="true"></div>
   <div class="grain-overlay" aria-hidden="true"></div>
+
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Gestion des cookies" hidden>
+    <div class="cookie-copy">
+      <p class="cookie-title">Cookies &amp; stockage local</p>
+      <p class="cookie-text">
+        SILLON. utilise des cookies et le stockage local pour son fonctionnement. Acceptez-vous les cookies optionnels ?
+        <a href="politique-confidentialite.html">Confidentialité</a>
+      </p>
+    </div>
+    <div class="cookie-actions">
+      <button id="cookieDecline" type="button" class="btn-secondary">Refuser</button>
+      <button id="cookieAccept" type="button" class="btn-primary">Accepter</button>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="header-left">
@@ -40,7 +40,7 @@
       </a>
     </div>
 
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="Navigation principale">
       <a href="index.html#chroniques" class="nav-link active">Articles</a>
       <a href="index.html#playlists" class="nav-link">Sélections</a>
       <a href="index.html#a-propos" class="nav-link">À propos</a>
@@ -56,22 +56,21 @@
   <main class="article-page-container">
     <a href="index.html#chroniques" class="back-link">← Retour aux articles</a>
 
-    <span id="singleCat" class="article-cat-tag">JAZZ &amp; FUNK</span>
-    <h1 id="singleTitle" class="single-article-title">Electric Circus — Rites</h1>
-    <p id="singleSubtitle" class="single-article-subtitle">
-      Deuxième album du quintet turinois : un jazz-funk cinématique tendu entre claviers seventies, cuivres incisifs et respirations dub.
+    <span id="articleCatTag" class="article-cat-tag">JAZZ · FUNK</span>
+    <h1 id="singleArticleTitle" class="single-article-title">Rites</h1>
+    <p id="singleArticleSubtitle" class="single-article-subtitle">
+      Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.
     </p>
-    <p id="singleMeta" class="single-article-meta">
-      KILLER GROOVE RECORDS · SORTIE : 27 NOVEMBRE 2026 · LECTURE : 4 MIN · AJOUT : 27 NOVEMBRE 2026
+    <p id="singleArticleMeta" class="single-article-meta">
+      Electric Circus · Killer Groove Records (2026)
     </p>
 
-    <div id="singleCover" class="single-article-cover single-article-banner">
+    <div id="singleArticleCover" class="single-article-cover single-article-banner">
       <img src="images/bandeau_orange_rites_1500x500.jpg" alt="Bandeau Rites — Electric Circus">
     </div>
 
-    <div class="single-article-actions">
+    <div id="singleArticleActions" class="single-article-actions">
       <a
-        id="singlePlayLink"
         href="https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=oft8Pw0M7p_fmc2z"
         target="_blank"
         rel="noopener noreferrer"
@@ -79,34 +78,13 @@
       >
         ▶ Écouter l’album
       </a>
-      <a
-        id="singleBandcampLink"
-        href="https://www.electriccircus.it/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-secondary"
-      >
-        Site officiel ↗
-      </a>
     </div>
 
-    <article id="singleBody" class="single-article-body">
-      <p>
-        Avec <strong>Rites</strong>, le collectif turinois <strong>Electric Circus</strong> confirme qu’il ne cherche pas la nostalgie de carte postale. Là où tant de projets contemporains plaquent un vernis rétro sur des boucles figées, le groupe travaille l’album comme un rituel d’atelier : une mise en tension progressive des timbres, des espaces et des silences.
-      </p>
+    <article id="singleArticleBody" class="single-article-body"></article>
 
-      <p>
-        Paru le 27 novembre 2026 chez <strong>Killer Groove Records</strong>, le disque déplace le centre de gravité vers une écriture plus charnelle et plus cinématographique. Les guitares électriques et acoustiques, les synthés et claviers seventies, la basse souple et les percussions dessinent une architecture où chaque pupitre garde son grain — sans jamais écraser le mixage.
-      </p>
-
-      <p>
-        Ce qui frappe surtout dans <em>Rites</em>, c’est sa façon d’articuler discipline rythmique et ouverture dub. Les transitions ne cherchent pas l’effet de surprise gratuit ; elles accompagnent plutôt une dérive lente, presque documentaire, qui donne à ce deuxième album une vraie densité sur la durée.
-      </p>
-    </article>
-
-    <nav class="article-pager" aria-label="Navigation entre chroniques">
-      <a id="prevArticleLink" href="index.html#chroniques" class="btn-secondary">← Tous les articles</a>
-      <a id="nextArticleLink" href="index.html#playlists" class="btn-secondary">Sélections →</a>
+    <nav id="articlePager" class="article-pager" aria-label="Navigation entre chroniques">
+      <a href="index.html#chroniques" class="btn-secondary">← Tous les articles</a>
+      <a href="index.html#playlists" class="btn-secondary">Sélections →</a>
     </nav>
   </main>
 
