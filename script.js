@@ -336,11 +336,11 @@ function initWaveBanner() {
     const isPaper = document.documentElement.getAttribute("data-theme") === "paper";
     const accent =
       getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#E84C2B";
-    const baseBar = isPaper ? "rgba(20, 20, 19, 0.16)" : "rgba(242, 239, 233, 0.16)";
+    const baseBar = isPaper ? "rgba(20, 20, 19, 0.28)" : "rgba(242, 239, 233, 0.30)";
 
     ctx.clearRect(0, 0, width, height);
     const midY = height * 0.5;
-    const count = Math.max(72, Math.floor(width / 11));
+    const count = Math.max(96, Math.floor(width / 7));
     const step = width / count;
 
     // Deux lobes rapprochés et larges qui se rejoignent sans trou au centre
@@ -355,21 +355,21 @@ function initWaveBanner() {
       const nx = x / width;
 
       const idleOuter =
-        (Math.exp(-Math.pow((nx - 0.12) / 0.11, 2)) * 0.36 +
-          Math.exp(-Math.pow((nx - 0.88) / 0.11, 2)) * 0.34) *
+        (Math.exp(-Math.pow((nx - 0.1) / 0.12, 2)) * 0.48 +
+          Math.exp(-Math.pow((nx - 0.9) / 0.12, 2)) * 0.44) *
         (0.82 + 0.18 * Math.sin(t * 1.9 + i * 0.38));
 
-      const envA = Math.exp(-Math.pow((nx - lobeA) / 0.14, 2)) * (0.9 + 0.1 * Math.sin(t * 3.1));
-      const envB = Math.exp(-Math.pow((nx - lobeB) / 0.15, 2)) * (1.0 + 0.12 * Math.cos(t * 2.6));
-      const dualEnvelope = Math.min(1.25, Math.max(envA, envB) + Math.min(envA, envB) * 0.5);
+      const envA = Math.exp(-Math.pow((nx - lobeA) / 0.135, 2)) * (0.92 + 0.1 * Math.sin(t * 3.1));
+      const envB = Math.exp(-Math.pow((nx - lobeB) / 0.145, 2)) * (1.26 + 0.14 * Math.cos(t * 2.6));
+      const dualEnvelope = Math.min(1.42, Math.max(envA, envB) + Math.min(envA, envB) * 0.45);
 
-      const breath = 0.86 + 0.14 * Math.sin(t * 3.8 + i * 0.42);
+      const breath = 0.88 + 0.12 * Math.sin(t * 3.8 + i * 0.42);
       const activeAmp = dualEnvelope * breath * energy;
-      const h = Math.max(5, (idleOuter * 0.55 + activeAmp * 0.96) * height * 0.47);
+      const h = Math.max(6, (idleOuter * 0.62 + activeAmp * 1.04) * height * 0.54);
 
-      const isOrange = energy > 0.05 && dualEnvelope > 0.14;
+      const isOrange = energy > 0.05 && dualEnvelope > 0.13;
       ctx.strokeStyle = isOrange ? accent : baseBar;
-      ctx.lineWidth = isOrange ? 2.6 : 1.5;
+      ctx.lineWidth = isOrange ? 3 : 1.8;
 
       ctx.beginPath();
       ctx.moveTo(x, midY - h);
@@ -378,15 +378,15 @@ function initWaveBanner() {
     }
 
     ctx.strokeStyle = accent;
-    ctx.lineWidth = 2.1;
+    ctx.lineWidth = 2.4;
     ctx.beginPath();
     for (let x = 0; x <= width; x += 4) {
       const nx = x / width;
       const pull = Math.exp(-Math.pow((nx - pointerX) / 0.2, 2)) * energy;
       const y =
         midY +
-        Math.sin(nx * Math.PI * 2.2 - t * 1.4) * (12 + energy * 12) +
-        (pointerY - 0.5) * 28 * pull;
+        Math.sin(nx * Math.PI * 2.2 - t * 1.4) * (14 + energy * 14) +
+        (pointerY - 0.5) * 32 * pull;
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
