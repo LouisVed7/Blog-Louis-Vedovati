@@ -602,11 +602,11 @@ a {
 .articles-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.4rem;
+  gap: 1.15rem;
 }
 
 .articles-grid.single-result {
-  grid-template-columns: minmax(0, 560px);
+  grid-template-columns: minmax(0, 500px);
   justify-content: start;
 }
 
@@ -626,7 +626,7 @@ a {
 
 .card-cover {
   height: auto;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 2.25 / 1;
   position: relative;
   border-bottom: 1px solid var(--border);
   overflow: hidden;
@@ -643,25 +643,25 @@ a {
 
 .card-badge {
   position: absolute;
-  top: 0.85rem;
-  left: 0.85rem;
+  top: 0.7rem;
+  left: 0.7rem;
   background: var(--bg);
   color: var(--text);
   font-weight: 700;
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 0.22rem 0.5rem;
+  padding: 0.18rem 0.45rem;
   border: 1px solid var(--border);
   z-index: 2;
 }
 
 .card-play-overlay {
   position: absolute;
-  bottom: 0.85rem;
-  right: 0.85rem;
-  width: 36px;
-  height: 36px;
+  bottom: 0.7rem;
+  right: 0.7rem;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--accent);
   color: #fff;
@@ -674,11 +674,11 @@ a {
   text-decoration: none;
   line-height: 1;
   padding-left: 2px;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
 }
 
 .card-body {
-  padding: 1.25rem 1.4rem;
+  padding: 1rem 1.15rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -688,24 +688,25 @@ a {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   color: var(--text-muted);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.35rem;
 }
 
 .card-title {
-  font-size: 1.48rem;
+  font-size: 1.32rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.15;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.45rem;
 }
 
 .card-excerpt {
   font-weight: 500;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
+  line-height: 1.48;
   color: var(--text-muted);
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.9rem;
   flex: 1;
 }
 
@@ -714,10 +715,10 @@ a {
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
-  padding-top: 0.8rem;
+  padding-top: 0.65rem;
   border-top: 1px solid var(--border);
   font-weight: 600;
-  font-size: 0.68rem;
+  font-size: 0.64rem;
 }
 
 .card-footer > span {
