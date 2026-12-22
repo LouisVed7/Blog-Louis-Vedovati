@@ -12,8 +12,8 @@ const ARTICLES = [
     readTime: 4,
     date: "22 décembre 2026",
     releaseDate: "20 novembre 2026",
-    coverImage: "images/WWAT.jpg",
-    detailImage: "images/bandeau_tonique_860x412_2x.jpg",
+    coverImage: "images/bandeau_tonique_860x412_2x.jpg",
+    detailImage: "images/bandeau_tonique_1500x500.jpg",
     playUrl: "https://youtube.com/playlist?list=OLAK5uy_lB0kLJMJnT7BIf2ZJ4inWGjDDqx_PLF8Q&si=rDltC3KqfeVZdEXI",
     externalUrl: "https://www.toniqueandman.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaeZeXHK00yjOJpPfe3jkT6u_6k56yUr2cwskePUHB2iODjsFPgS1McjDrBMQg_aem_5b67zrlq-ms5SOpYwnXxOQ",
     externalLabel: "Site officiel Tonique & Man",
@@ -53,6 +53,16 @@ const ARTICLES = [
 ];
 
 const PLAYLISTS = [
+  {
+    num: "02",
+    title: "Can’t Stop",
+    artist: "Tonique & Man",
+    album: "Where We’re At",
+    duration: "03:17",
+    cover: "images/WWAT.jpg",
+    desc: "Tonique & Man — extrait de Where We’re At, entre groove nocturne et refrain entêtant.",
+    url: "https://youtu.be/NYZOIDylznA?si=uyA993LT4D8E9bIW"
+  }
   {
     num: "01",
     title: "Mutual Convenience",
