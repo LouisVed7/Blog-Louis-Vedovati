@@ -615,6 +615,18 @@ a {
   background: var(--accent-soft);
 }
 
+.articles-nav-arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.articles-nav-arrows .btn-secondary {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
 .articles-grid {
   display: grid;
   grid-auto-flow: column;
