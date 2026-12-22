@@ -289,7 +289,7 @@ function initWaveBanner() {
   let height = 0;
   let pointerX = 0.5;
   let pointerY = 0.5;
-  let active = 0.4;
+  let active = 0;
   let t = 0;
 
   function resize() {
@@ -316,48 +316,60 @@ function initWaveBanner() {
   stage.addEventListener("pointermove", updatePointer);
   stage.addEventListener("pointerdown", updatePointer);
   stage.addEventListener("pointerleave", () => {
-    active = 0.4;
+    active = 0;
   });
 
   function draw() {
     t += 0.016;
-    active += (0.4 - active) * 0.02;
+    active += (0 - active) * 0.05;
 
     const isPaper = document.documentElement.getAttribute("data-theme") === "paper";
     const accent =
       getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#E84C2B";
-    const barColor = isPaper ? "rgba(20, 20, 19, 0.14)" : "rgba(242, 239, 233, 0.14)";
+    const barColor = isPaper ? "rgba(20, 20, 19, 0.16)" : "rgba(242, 239, 233, 0.16)";
+    const lineColor = isPaper ? "rgba(20, 20, 19, 0.28)" : "rgba(242, 239, 233, 0.28)";
 
     ctx.clearRect(0, 0, width, height);
     const midY = height * 0.5;
-    const count = Math.max(60, Math.floor(width / 11));
+    const count = Math.max(70, Math.floor(width / 10));
     const step = width / count;
 
-    ctx.lineWidth = 2.1;
+    ctx.lineCap = "round";
     for (let i = 0; i < count; i++) {
       const x = (i + 0.5) * step;
       const nx = x / width;
-      const left = Math.exp(-Math.pow((nx - 0.18) / 0.17, 2));
-      const right = Math.exp(-Math.pow((nx - 0.82) / 0.17, 2));
-      const hover = Math.exp(-Math.pow((nx - pointerX) / 0.15, 2)) * active;
-      const amp = (left + right) * 0.65 + hover * 0.85;
-      const h = Math.max(6, amp * (0.65 + 0.35 * Math.sin(t * 2.1 + i * 0.55)) * height * 0.48);
 
-      ctx.strokeStyle = hover > 0.35 ? accent : barColor;
+      // Enveloppes larges et arrondies (proches de ta base)
+      const left = Math.exp(-Math.pow((nx - 0.24) / 0.22, 2));
+      const right = Math.exp(-Math.pow((nx - 0.74) / 0.24, 2));
+      const hover = Math.exp(-Math.pow((nx - pointerX) / 0.18, 2)) * active;
+
+      const baseAmp = (left * 0.72 + right * 0.92) * 0.55;
+      const amp = baseAmp + hover * 0.55;
+      const breath = 0.78 + 0.22 * Math.sin(t * 2.1 + i * 0.45);
+      const h = Math.max(4, amp * breath * height * 0.46);
+
+      const touched = hover > 0.22;
+      ctx.strokeStyle = touched ? accent : barColor;
+      ctx.lineWidth = touched ? 2.2 : 1.4;
+
       ctx.beginPath();
       ctx.moveTo(x, midY - h);
       ctx.lineTo(x, midY + h);
       ctx.stroke();
     }
 
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 2.6;
+    // Courbe continue : discrète au repos, orange sous l'interaction
+    ctx.strokeStyle = active > 0.12 ? accent : lineColor;
+    ctx.lineWidth = active > 0.12 ? 2.2 : 1.4;
     ctx.beginPath();
     for (let x = 0; x <= width; x += 5) {
       const nx = x / width;
+      const pull = Math.exp(-Math.pow((nx - pointerX) / 0.2, 2)) * active;
       const y =
         midY +
-        Math.sin(nx * Math.PI * 2 + t * 1.2) * (20 + active * 26) * (1 - pointerY * 0.35);
+        Math.sin(nx * Math.PI * 2 + t * 1.2) * (12 + active * 14) +
+        (pointerY - 0.5) * 32 * pull;
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
@@ -368,7 +380,6 @@ function initWaveBanner() {
 
   draw();
 }
-
 /* =========================================================
    HERO VINYLE (DERNIER ARTICLE SORTI)
    ========================================================= */
