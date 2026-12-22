@@ -252,7 +252,7 @@ if (vinylContainer && latestArticle) {
   );
   const sleeveImg = vinylContainer.querySelector(".sleeve-art");
   if (sleeveImg) {
-    sleeveImg.src = latestArticle.coverImage;
+    sleeveImg.src = latestArticle.sleeveImage || latestArticle.coverImage;
     sleeveImg.alt = `Pochette de l'album ${latestArticle.title} par ${latestArticle.artist}`;
   }
 }
