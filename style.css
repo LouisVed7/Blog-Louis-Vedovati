@@ -11,6 +11,7 @@
   --accent: #E84C2B;
   --accent-soft: rgba(232, 76, 43, 0.15);
   --serif: 'Instrument Serif', Georgia, serif;
+  --display: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   --sans: 'Inter', -apple-system, sans-serif;
   --mono: 'Space Mono', monospace;
   --vinyl-size: 300px;
@@ -54,7 +55,7 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: var(--sans);
+  font-family: var(--display);
   line-height: 1.65;
   transition: background-color 0.35s ease, color 0.35s ease;
   padding-bottom: 0;
@@ -287,8 +288,11 @@ a {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: 1.25rem;
 }
@@ -297,14 +301,15 @@ a {
   background: var(--accent);
   color: #fff;
   padding: 0.2rem 0.5rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .hero-title {
-  font-family: var(--serif);
-  font-size: clamp(2.5rem, 4.4vw, 4rem);
-  font-weight: 400;
-  line-height: 1.06;
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
   margin-bottom: 1.5rem;
 }
 
@@ -314,7 +319,9 @@ a {
 }
 
 .hero-lead {
+  font-family: var(--display);
   font-size: 1.05rem;
+  font-weight: 500;
   color: var(--text-muted);
   max-width: 58ch;
   margin-bottom: 2rem;
@@ -515,7 +522,7 @@ a {
 }
 
 /* =========================================================
-   SECTIONS & CHRONIQUES
+   SECTIONS & ARTICLES
    ========================================================= */
 .section-block {
   padding: 2.75rem 4vw;
@@ -532,23 +539,28 @@ a {
 }
 
 .section-num {
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--accent);
   display: block;
   margin-bottom: 0.35rem;
 }
 
 .section-title {
-  font-family: var(--serif);
-  font-size: clamp(2rem, 3vw, 2.8rem);
-  font-weight: 400;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
   line-height: 1.1;
 }
 
 .section-sub {
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
@@ -618,8 +630,10 @@ a {
   left: 0.85rem;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--mono);
-  font-size: 0.65rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
   padding: 0.25rem 0.55rem;
   border: 1px solid var(--border);
   z-index: 2;
@@ -654,22 +668,28 @@ a {
 }
 
 .card-meta {
-  font-family: var(--mono);
-  font-size: 0.68rem;
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.72rem;
   color: var(--text-muted);
   margin-bottom: 0.65rem;
 }
 
 .card-title {
-  font-family: var(--serif);
-  font-size: 1.65rem;
-  font-weight: 400;
-  line-height: 1.15;
+  font-family: var(--display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
   margin-bottom: 0.75rem;
 }
 
 .card-excerpt {
-  font-size: 0.92rem;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 0.95rem;
   color: var(--text-muted);
   margin-bottom: 1.5rem;
   flex: 1;
@@ -682,8 +702,9 @@ a {
   gap: 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
-  font-family: var(--mono);
-  font-size: 0.68rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.72rem;
 }
 
 .card-footer > span {
@@ -733,19 +754,24 @@ a {
 }
 
 .playlist-num {
-  font-family: var(--mono);
-  font-size: 0.7rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
   color: var(--accent);
 }
 
 .playlist-title {
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  font-weight: 400;
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   margin: 0.25rem 0 0.45rem;
 }
 
 .playlist-desc {
+  font-family: var(--display);
+  font-weight: 500;
   color: var(--text-muted);
   font-size: 0.9rem;
 }
@@ -797,8 +823,10 @@ a {
 }
 
 .manifeste-lead {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   line-height: 1.35;
   margin-bottom: 0.45rem;
 }
@@ -827,20 +855,24 @@ a {
 }
 
 .profile-text h3 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 2rem;
-  font-weight: 400;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   margin-bottom: 0.4rem;
 }
 
 .profile-role {
-  font-family: var(--mono);
-  font-size: 0.78rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.82rem;
   color: var(--accent);
   margin-bottom: 0.9rem;
 }
 
 .profile-text p {
+  font-family: var(--display);
+  font-weight: 500;
   margin-bottom: 0.85rem;
   color: var(--text-muted);
 }
@@ -863,6 +895,8 @@ a {
 }
 
 .newsletter-copy p:last-child {
+  font-family: var(--display);
+  font-weight: 500;
   color: var(--text-muted);
 }
 
@@ -919,29 +953,35 @@ a {
 }
 
 .article-cat-tag {
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.76rem;
   color: var(--accent);
   text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .single-article-title {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(2.4rem, 5vw, 4rem);
-  font-weight: 400;
+  font-weight: 800;
+  letter-spacing: -0.025em;
   line-height: 1.05;
   margin: 0.4rem 0 0.75rem;
 }
 
 .single-article-subtitle {
+  font-family: var(--display);
+  font-weight: 500;
   font-size: 1.15rem;
   color: var(--text-muted);
   margin-bottom: 0.75rem;
 }
 
 .single-article-meta {
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.78rem;
   color: var(--text-muted);
   margin-bottom: 2rem;
 }
@@ -967,6 +1007,8 @@ a {
 }
 
 .single-article-body p {
+  font-family: var(--display);
+  font-weight: 400;
   margin-bottom: 1.25rem;
   font-size: 1.02rem;
 }
