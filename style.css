@@ -107,10 +107,10 @@ a {
    EN-TÊTE & LOGO SVG
    ========================================================= */
 .site-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 1.25rem;
   padding: 0.95rem 4vw;
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -126,6 +126,7 @@ a {
   display: flex;
   align-items: center;
   gap: 1.25rem;
+  justify-self: start;
   flex-shrink: 0;
 }
 
@@ -158,6 +159,9 @@ a {
 
 .main-nav {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
   gap: 1.65rem;
   flex-wrap: wrap;
 }
@@ -182,6 +186,9 @@ a {
 }
 
 .header-right {
+  display: flex;
+  align-items: center;
+  justify-self: end;
   flex-shrink: 0;
 }
 
