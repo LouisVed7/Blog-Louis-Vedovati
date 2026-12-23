@@ -36,7 +36,7 @@ function parseFrenchDate(dateStr) {
 const ARTICLES = [
   {
     id: 1,
-    title: "Scandale au Paradis",
+    title: "Anaïs Rosso - Scandale au Paradis (2026)",
     subtitle: "Le 23 octobre 2026, Anaïs Rosso publiait Scandale au Paradis, son premier EP, chez NØ FØRMAT!. Sept titres, une vingtaine de minutes à peine, et une question qui traverse le disque : que faire quand la réalité ne suffit pas ?",
     artist: "Anaïs Rosso",
     label: "NØ FØRMAT!",
@@ -64,7 +64,7 @@ const ARTICLES = [
   },
   {
     id: 2,
-    title: "Calla, ou l’art de revenir sans se répéter",
+    title: "Calla - De Facto (2026)",
     subtitle: "Le 9 octobre 2026, Calla publiait De Facto, son sixième album, chez Nuevo Leon Recordings, le label de son chanteur et guitariste Aurelio Valle. Dix-neuf ans après Strength In Numbers, le groupe new-yorkais reprend le fil avec une question en toile de fond : comment revenir sans simplement rejouer le passé ?",
     artist: "Calla",
     label: "Nuevo Leon Recordings",
@@ -96,7 +96,7 @@ const ARTICLES = [
   },
   {
     id: 3,
-    title: "Tonique & Man, le temps de faire le point sans quitter la piste",
+    title: "Tonique & Man - Where We're At (2026)",
     subtitle: "Le 20 novembre 2026, Tonique & Man publiaient Where We’re At, leur deuxième album, chez Tonique Records. Douze titres, un duo français et une question qui traverse le disque : où en est-on, quand la vie change et que l’envie de créer reste là ?",
     artist: "Tonique & Man",
     label: "Tonique Records",
@@ -128,7 +128,7 @@ const ARTICLES = [
   },
   {
     id: 4,
-    title: "Electric Circus, ou l’art de faire danser les images",
+    title: "Electric Circus - Rites (2026)",
     subtitle: "Le 27 novembre 2026, Electric Circus publiait Rites, son deuxième album, chez Killer Groove Records. Neuf titres, un groupe turinois et une question qui traverse le disque : jusqu’où le groove peut-il nous emmener quand il se met à raconter des histoires ?",
     artist: "Electric Circus",
     label: "Killer Groove Records",
