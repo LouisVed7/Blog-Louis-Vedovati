@@ -64,8 +64,8 @@ const ARTICLES = [
   },
   {
     id: 2,
-    title: "De Facto",
-    subtitle: "Sixième album et retour du groupe new-yorkais dix-neuf ans après « Strength In Numbers ».",
+    title: "Calla, ou l’art de revenir sans se répéter",
+    subtitle: "Le 9 octobre 2026, Calla publiait De Facto, son sixième album, chez Nuevo Leon Recordings, le label de son chanteur et guitariste Aurelio Valle. Dix-neuf ans après Strength In Numbers, le groupe new-yorkais reprend le fil avec une question en toile de fond : comment revenir sans simplement rejouer le passé ?",
     artist: "Calla",
     label: "Nuevo Leon Recordings",
     year: 2026,
@@ -83,17 +83,21 @@ const ARTICLES = [
     externalLabel: "Site officiel Calla",
     excerpt: "Dix-neuf ans après « Strength In Numbers », Calla signe un retour sombre et théâtral entre glam, americana et reprises audacieuses.",
     body: [
-      "Dix-neuf ans après « Strength In Numbers », Calla reprend le fil. Avec « De Facto », paru le 9 octobre chez Nuevo Leon Recordings, le label de son chanteur et guitariste Aurelio Valle, le groupe new-yorkais signe son sixième album et son véritable retour.",
-      "Formé à New York en 1997, Calla s’était fait connaître par un rock atmosphérique, avant de se mettre en retrait à partir de 2007. Les premiers signes de réveil sont venus en 2024 avec « Pick Your Battles », qui ouvre aujourd’hui le disque, suivi de plusieurs titres dévoilés au fil des mois.",
-      "« De Facto » reste fidèle à cet esprit sombre et enveloppant, tout en élargissant la palette vers des touches de glam et d’americana. Le groupe s’y autorise aussi deux reprises audacieuses : « Killer On The Rampage » d’Eddy Grant et « Sinnerman », dans une version inspirée par Nina Simone. Quant à « Paralyzed », il s’agit d’une relecture de « Stand Paralyzed », un morceau présent sur l’album de 2007, comme un pont entre les deux époques.",
-      "La pochette, avec sa photographie en noir et blanc prise sur un toit et son lettrage saumon, installe d’emblée un climat étrange et un peu théâtral. Une édition vinyle était aussi annoncée pour novembre.",
-      "Ni simple exercice de nostalgie ni rupture totale, « De Facto » montre un groupe qui revient avec son identité intacte et l’envie de la déplacer. Une bonne porte d’entrée pour découvrir Calla, et des retrouvailles attendues pour celles et ceux qui le suivaient déjà."
+      "Le 9 octobre 2026, Calla publiait De Facto, son sixième album, chez Nuevo Leon Recordings, le label de son chanteur et guitariste Aurelio Valle. Dix-neuf ans après Strength In Numbers, le groupe new-yorkais reprend le fil avec une question en toile de fond : comment revenir sans simplement rejouer le passé ?",
+      "Pick Your Battles, le premier signe de réveil — Tout commence avec « Pick Your Battles ». Le morceau, apparu en 2024, ouvre aujourd’hui le disque. Avant l’album, il y a donc eu ce premier signal, suivi de plusieurs titres dévoilés au fil des mois. Calla ne réapparaît pas d’un seul coup : le groupe se rapproche peu à peu, comme une silhouette que l’on reconnaît avant même de distinguer son visage.",
+      "Pour celles et ceux qui le suivaient déjà, ces retrouvailles ont un goût particulier. Pour les autres, elles offrent une porte d’entrée vers un univers né bien avant ce nouveau chapitre.",
+      "De New York au long silence — Formé à New York en 1997, Calla s’est fait connaître par un rock atmosphérique, avant de se mettre en retrait à partir de 2007. De Facto reste fidèle à cet esprit sombre et enveloppant, mais ne s’y enferme pas. La palette s’élargit vers des touches de glam et d’americana.",
+      "Le retour prend ainsi la forme d’un déplacement. L’identité du groupe demeure, tandis que de nouvelles couleurs viennent en modifier les contours.",
+      "Des reprises et un pont entre deux époques — Calla s’autorise aussi deux reprises audacieuses. Le groupe s’empare de « Killer On The Rampage » d’Eddy Grant, puis de « Sinnerman », dans une version inspirée par Nina Simone. Deux chansons venues d’ailleurs, qui trouvent leur place dans ce nouveau récit.",
+      "Avec « Paralyzed », c’est vers sa propre histoire que la formation se tourne. Le titre est une relecture de « Stand Paralyzed », présent sur l’album de 2007. Ce qui ressemblait à une page refermée redevient une matière à travailler, comme un pont jeté entre les deux époques.",
+      "Regarder en arrière, avancer quand même — La pochette installe d’emblée un climat étrange et un peu théâtral. Sur un toit, une photographie en noir et blanc montre un personnage penché vers l’objectif, les mains ouvertes et le regard fixe. Au-dessus de lui, le nom du groupe s’étale en grandes lettres saumon. Le contraste entre l’image ancienne et cette couleur franche attire immédiatement l’œil.",
+      "De Facto n’est ni un simple exercice de nostalgie ni une rupture totale. Calla revient avec son identité intacte et l’envie de la déplacer. Ces dix-neuf années ne sont pas effacées : elles donnent du poids à chaque retrouvaille. Une fois le disque terminé, on peut choisir de remonter vers les anciens albums, ou de relancer « Pick Your Battles » pour suivre à nouveau le chemin du retour."
     ]
   },
   {
     id: 3,
-    title: "Where We're At",
-    subtitle: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
+    title: "Tonique & Man, le temps de faire le point sans quitter la piste",
+    subtitle: "Le 20 novembre 2026, Tonique & Man publiaient Where We’re At, leur deuxième album, chez Tonique Records. Douze titres, un duo français et une question qui traverse le disque : où en est-on, quand la vie change et que l’envie de créer reste là ?",
     artist: "Tonique & Man",
     label: "Tonique Records",
     year: 2026,
@@ -111,16 +115,21 @@ const ARTICLES = [
     externalLabel: "Site officiel Tonique & Man",
     excerpt: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
     body: [
-      "Avec « Where We’re At », paru le 20 novembre chez Tonique Records, Tonique & Man signent un deuxième album chaleureux, à la croisée de l’indie pop, de la soul et d’une disco tout en douceur. Le duo français formé par Jean Tonique et Mi Man reste fidèle au groove qui a fait sa signature, mais y glisse une écriture plus mûre et plus personnelle.",
-      "Ce virage tient aussi à la vie des deux musiciens : tous deux récemment devenus pères, ils regardent le chemin parcouru, ce qu’ils ont construit et ce qui les pousse encore à créer.",
-      "Enregistré au mythique Studio Ferber, à Paris, le disque réunit douze titres pour un peu moins de quarante minutes. La pochette donne le ton : les deux complices y posent en studio, micros ouverts, entourés de claviers vintage (on reconnaît un Juno-60 et un DX7), d’une guitare et de racks de machines. Côté invités, la chanteuse mexicaine Girl Ultra prête sa voix à « Sometimes », tandis que le rappeur irlandais Rejjie Snow intervient sur « Alien », deux rencontres qui apportent de nouvelles textures à l’ensemble. Mixé par Jean Tonique et masterisé par Alex Gopher, l’album avait été annoncé par les singles « All The Feels » et « Your Lovin’ ». On y croise aussi « Miracle », « Letting You Go », « FOMO » et « Come And Get It », qui referme le disque.",
-      "Entre efficacité pop et confidences, « Where We’re At » ressemble à un point d’étape : celui d’un duo qui prend le temps de dire où il en est, sans quitter la piste de danse."
+      "Le 20 novembre 2026, Tonique & Man publiaient Where We’re At, leur deuxième album, chez Tonique Records. Douze titres, un duo français et une question qui traverse le disque : où en est-on, quand la vie change et que l’envie de créer reste là ?",
+      "Le groove, un terrain familier — Jean Tonique et Mi Man ne tournent pas le dos à ce qui a fait leur signature. L’indie pop, la soul et une disco tout en douceur se croisent dans un album chaleureux, où le groove reste le point de ralliement. On retrouve un duo qui sait faire bouger, mais qui choisit aussi de se raconter un peu plus.",
+      "Car Where We’re At laisse place à une écriture plus mûre et plus personnelle. L’efficacité pop n’efface pas les confidences : elle leur offre au contraire un cadre accueillant.",
+      "Un tournant dans la vie, un tournant dans l’écriture — Ce mouvement tient aussi à la vie des deux musiciens, tous deux récemment devenus pères. De quoi regarder autrement le chemin parcouru, ce qu’ils ont construit et ce qui les pousse encore à faire de la musique.",
+      "Le titre de l’album prend alors tout son sens. Il ne s’agit ni de dresser un bilan définitif ni de tout recommencer, mais de s’arrêter un instant pour dire où l’on se trouve.",
+      "Au Studio Ferber, entre claviers et complices — Le disque a été enregistré au mythique Studio Ferber, à Paris. La pochette nous fait entrer dans les coulisses : les deux complices y posent micros ouverts, entourés d’une guitare, de racks de machines et de claviers vintage, parmi lesquels un Juno-60 et un DX7. Une image qui met à l’honneur le plaisir de jouer et de fabriquer les morceaux.",
+      "Le duo ouvre aussi sa porte. La chanteuse mexicaine Girl Ultra prête sa voix à « Sometimes », tandis que le rappeur irlandais Rejjie Snow intervient sur « Alien ». Deux rencontres qui apportent de nouvelles textures à l’ensemble. Jean Tonique signe le mixage, et Alex Gopher le mastering.",
+      "Danser, et se dire les choses — Annoncé par les singles « All The Feels » et « Your Lovin’ », l’album réunit également « Miracle », « Letting You Go », « FOMO » et « Come And Get It », chargé de refermer le voyage. En un peu moins de quarante minutes, Tonique & Man composent le portrait d’un moment de vie.",
+      "Where We’re At ressemble ainsi à un point d’étape : celui d’un duo qui accepte de grandir sans renoncer à la légèreté. La paternité, le chemin parcouru et l’envie de continuer trouvent leur place à côté du groove. Une manière de rappeler que l’on peut se confier et danser en même temps, puis relancer le disque pour prolonger la conversation."
     ]
   },
   {
     id: 4,
-    title: "Rites",
-    subtitle: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
+    title: "Electric Circus, ou l’art de faire danser les images",
+    subtitle: "Le 27 novembre 2026, Electric Circus publiait Rites, son deuxième album, chez Killer Groove Records. Neuf titres, un groupe turinois et une question qui traverse le disque : jusqu’où le groove peut-il nous emmener quand il se met à raconter des histoires ?",
     artist: "Electric Circus",
     label: "Killer Groove Records",
     year: 2026,
@@ -138,10 +147,15 @@ const ARTICLES = [
     externalLabel: "Site officiel Electric Circus",
     excerpt: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
     body: [
-      "Deuxième album d’Electric Circus, « Rites » est paru le 27 novembre chez Killer Groove Records. Le groupe turinois y mêle jazz-funk des années 70, afrobeat et psychédélisme, avec un goût prononcé pour les atmosphères de cinéma.",
-      "Après un premier disque, « Canicola », une tournée aux États-Unis et l’EP « On est ensemble », conçu avec le duo malien Sahel Roots, la formation rassemble ici ses influences en neuf titres. Né de jams nocturnes, l’album a été enregistré entre Riva del Garda et Turin : l’ossature des morceaux d’abord jouée en direct, puis enrichie de synthés, de cuivres et d’arrangements.",
-      "Le voyage commence avec « Smasher », lente virée nocturne où un groove épais croise des textures de vocodeur. « Mutual Convenience » part d’une introduction rêveuse pour basculer dans un afrobeat porté par les cuivres, tandis que « High Fever » fait monter la température avec un funk inspiré des Meters, teinté d’échos dub. En clôture, « Azazel » accueille Tom Newton.",
-      "Pianos électriques vintage, guitares funk, saxophones, percussions et section rythmique solide composent une matière dense, mais toujours tournée vers le mouvement. Avec « Rites », Electric Circus affirme son identité sans s’enfermer dans un genre. À conseiller aux amateurs de Calibro 35, de BADBADNOTGOOD ou des Heliocentrics, et à tous ceux qui aiment que le groove raconte une histoire."
+      "Le 27 novembre 2026, Electric Circus publiait Rites, son deuxième album, chez Killer Groove Records. Neuf titres, un groupe turinois et une question qui traverse le disque : jusqu’où le groove peut-il nous emmener quand il se met à raconter des histoires ?",
+      "Smasher, une entrée dans la nuit — Tout commence avec « Smasher ». Le morceau ouvre l’album comme une lente virée nocturne, où un groove épais croise des textures de vocodeur. Pas de départ en fanfare : Electric Circus prend le temps d’installer un décor, puis nous invite à y entrer.",
+      "Ce goût pour les atmosphères de cinéma donne sa couleur au disque. Les morceaux se présentent comme des scènes, avec leur lumière, leur tension et leurs changements de rythme. On n’écoute pas seulement une formation jouer : on la suit d’un lieu à un autre.",
+      "Des jams nocturnes au studio — Avant Rites, il y a eu un premier album, Canicola, une tournée aux États-Unis et l’EP On est ensemble, conçu avec le duo malien Sahel Roots. Autant d’étapes et de rencontres avant de rassembler ici les influences du groupe.",
+      "Le nouveau disque est né de jams nocturnes, puis a été enregistré entre Riva del Garda et Turin. L’ossature des morceaux a d’abord été jouée en direct, avant d’être enrichie de synthés, de cuivres et d’arrangements. Une méthode qui laisse deux dimensions cohabiter : l’élan collectif et le soin du détail.",
+      "Un voyage sans frontières de genre — Jazz-funk des années 70, afrobeat, psychédélisme : Rites circule entre ces univers sans choisir son camp. « Mutual Convenience » s’ouvre sur une introduction rêveuse avant de basculer dans un afrobeat porté par les cuivres. « High Fever » fait ensuite monter la température, avec un funk inspiré des Meters et teinté d’échos dub.",
+      "Pianos électriques vintage, guitares funk, saxophones, percussions et section rythmique solide composent une matière dense, mais toujours tournée vers le mouvement. En clôture, « Azazel » accueille Tom Newton et prolonge cette envie d’ouvrir le cercle à d’autres voix.",
+      "Le rite comme expérience collective — Chez Electric Circus, le groove ne sert pas seulement à faire danser. Il relie les musiciens, les influences et les paysages. La pochette semble d’ailleurs le dire à sa manière : des silhouettes serrées les unes contre les autres, traversées de couleurs vives et de lettres qui paraissent danser avec elles.",
+      "Avec Rites, le groupe affirme son identité sans s’enfermer dans un genre. Les amateurs de Calibro 35, de BADBADNOTGOOD ou des Heliocentrics devraient y trouver leur compte, comme toutes celles et ceux qui aiment qu’un disque les fasse voyager. Une fois « Azazel » terminé, la tentation est grande de relancer « Smasher » et de repartir dans la nuit."
     ]
   }
 ];
