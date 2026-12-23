@@ -998,6 +998,13 @@ a {
   align-items: center;
 }
 
+.newsletter-copy .section-title,
+.newsletter-copy .newsletter-title {
+  font-size: clamp(1.15rem, 1.55vw, 1.45rem);
+  line-height: 1.18;
+  margin-bottom: 0.35rem;
+}
+
 .newsletter-copy p:last-child {
   font-weight: 500;
   font-size: 0.9rem;
