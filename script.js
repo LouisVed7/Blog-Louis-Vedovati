@@ -126,7 +126,7 @@ const ALBUM_FAVORITES = [
     album: "Rites",
     duration: "04:31",
     cover: "images/circus.jpg",
-    desc: "Electric Circus — morceau favori extrait de Rites.",
+    desc: "Mutual Convenience, la musique sélection de Rites.",
     url: "https://youtu.be/VHgGfr_US8s?si=dnLyviBbAwBVP_Zn"
   },
   {
@@ -136,7 +136,7 @@ const ALBUM_FAVORITES = [
     album: "Where We're At",
     duration: "03:17",
     cover: "images/WWAT.jpg",
-    desc: "Tonique & Man — extrait de Where We're At, entre groove nocturne et refrain entêtant.",
+    desc: "Can't Stop, la musique sélection de Where We're At.",
     url: "https://youtu.be/NYZOIDylznA?si=RLq6Am23rILpSZUz"
   },
   {
@@ -146,7 +146,7 @@ const ALBUM_FAVORITES = [
     album: "De Facto",
     duration: "03:43",
     cover: "images/calla.jpg",
-    desc: "Retour sombre et théâtral entre indie rock, glam et americana.",
+    desc: "Midnight Ride, la musique sélection de Calla.",
     url: "https://youtu.be/Fj7ptrtSDDw?si=n_7-5EeQZElqcLAP"
   }
 ];
