@@ -123,11 +123,11 @@ a {
 }
 
 .header-left {
+  grid-column: 1;
+  justify-self: start;
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  justify-self: start;
-  flex-shrink: 0;
   min-width: 0;
 }
 
@@ -159,10 +159,11 @@ a {
 }
 
 .main-nav {
+  grid-column: 2;
+  justify-self: center;
   display: flex;
   align-items: center;
   justify-content: center;
-  justify-self: center;
   gap: 1.4rem;
   flex-wrap: nowrap;
   min-width: 0;
@@ -188,9 +189,10 @@ a {
 }
 
 .header-right {
+  grid-column: 3;
+  justify-self: end;
   display: flex;
   align-items: center;
-  justify-self: end;
   flex-shrink: 0;
 }
 
@@ -1248,12 +1250,14 @@ a {
 
   .header-left {
     order: 1;
+    flex: 0 1 auto;
     gap: 0.6rem;
     min-width: 0;
   }
 
   .header-right {
     order: 2;
+    flex: 0 0 auto;
     margin-left: auto;
   }
 
