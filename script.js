@@ -36,34 +36,6 @@ function parseFrenchDate(dateStr) {
 const ARTICLES = [
   {
     id: 4,
-    title: "Scandale au Paradis",
-    subtitle: "Anaïs Rosso, ou le courage de faire désordre au paradis — premier EP entre pop alternative, chanson et rythmes afro contemporains.",
-    artist: "Anaïs Rosso",
-    label: "NØ FØRMAT!",
-    year: 2026,
-    category: "pop-alternative",
-    tags: ["pop-alternative", "chanson", "afro"],
-    badge: "POP ALTERNATIVE · CHANSON",
-    readTime: 4,
-    date: "23 décembre 2026",
-    releaseDate: "23 octobre 2026",
-    coverImage: "images/rosso_860x412_2x.jpg",
-    sleeveImage: "images/scandaleauparadis.jpg",
-    detailImage: "images/rosso_1500x500.jpg",
-    playUrl: "https://youtube.com/playlist?list=OLAK5uy_n5b_uWBvyeSpZsdwMW952Vk_BnYQ2xNCY&si=Vs5br6d_MnKlvlF3",
-    externalUrl: "https://www.instagram.com/anais__rosso/",
-    externalLabel: "Instagram Anaïs Rosso",
-    excerpt: "Sept titres, une vingtaine de minutes chez NØ FØRMAT! : Anaïs Rosso bouscule les paradis factices entre Belleville, héritage et imaginaire.",
-    body: [
-      "Le 23 octobre 2026, Anaïs Rosso publiait Scandale au Paradis, son premier EP, chez NØ FØRMAT!. Sept titres, une vingtaine de minutes à peine, et une question qui traverse le disque : que faire quand la réalité ne suffit pas ?",
-      "Les Colombes, un attachement immédiat — Tout commence avec « Les Colombes ». Dévoilé dès le mois de mars, le morceau ouvre aujourd’hui l’EP et s’impose comme son grand coup de cœur. En quatre minutes, le plus long temps accordé à une chanson sur le disque, on entre dans l’univers d’une artiste qui ne contourne pas les sujets lourds. L’héritage colonial et le déracinement culturel s’invitent dans son écriture, ici comme dans « Oyoki mon appel ? », le titre qui lui succède. Ce choix d’ouverture n’a rien d’anodin. Avant de parler de paradis, Anaïs Rosso rappelle d’où l’on parle, et ce que l’on transporte avec soi quand on cherche sa place.",
-      "Un refuge sur les hauteurs de Belleville — Chanteuse, guitariste et performeuse, Anaïs Rosso a pris goût à la scène et à l’imprévu dans les jams parisiennes. Elle a ensuite installé son studio sur les hauteurs de Belleville, refuge suspendu au-dessus de la ville, où est né ce premier disque, produit avec Sutus et Clément Petit. Blues, chanson française, hip-hop, indie, électronique et rythmes afro contemporains s’y croisent sans hiérarchie, portés par un timbre singulier. Une liberté qui trouve logiquement sa place chez NØ FØRMAT!, label indépendant attaché aux voix difficiles à classer. L’artiste raconte d’ailleurs l’avoir repéré il y a des années, bien avant de se lancer dans la musique.",
-      "Un paradis à déranger — Le paradis dont il est question promet la paix, l’amour et l’ordre, à une condition : ne rien bousculer. Le scandale, ici, c’est justement d’oser être soi dans ces espaces supposés parfaits. Être présente sans se contenter de faire joli, refuser la voix décorative, mettre le feu aux paradis factices. De « Confidence » à « Asphyxie », puis de « Ziguay » à « Ovni », les titres dessinent une mythologie intime, jusqu’à l’« Interlude au paradis » qui referme le voyage. Un interlude placé à la fin, comme si l’histoire n’était pas terminée.",
-      "L’imaginaire comme liberté — Chez Anaïs Rosso, imaginer n’est pas fuir : c’est un acte de liberté. Le paradis n’est plus un décor que l’on reçoit tout fait, mais un lieu que l’on interroge, que l’on abîme un peu et que l’on reconstruit à sa mesure. On referme Scandale au Paradis avec l’envie de revenir à la première piste, et d’attendre la suite. Elle se dessine déjà : après des concerts au Brésil qui ont, selon ses mots, changé la direction de sa vie, l’artiste prévoit d’y enregistrer son premier album, attendu en 2027."
-    ]
-  },
-  {
-    id: 3,
     title: "Rites",
     subtitle: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
     artist: "Electric Circus",
@@ -90,7 +62,7 @@ const ARTICLES = [
     ]
   },
   {
-    id: 2,
+    id: 3,
     title: "Where We're At",
     subtitle: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
     artist: "Tonique & Man",
@@ -117,7 +89,7 @@ const ARTICLES = [
     ]
   },
   {
-    id: 1,
+    id: 2,
     title: "De Facto",
     subtitle: "Sixième album et retour du groupe new-yorkais dix-neuf ans après « Strength In Numbers ».",
     artist: "Calla",
@@ -143,7 +115,35 @@ const ARTICLES = [
       "La pochette, avec sa photographie en noir et blanc prise sur un toit et son lettrage saumon, installe d’emblée un climat étrange et un peu théâtral. Une édition vinyle était aussi annoncée pour novembre.",
       "Ni simple exercice de nostalgie ni rupture totale, « De Facto » montre un groupe qui revient avec son identité intacte et l’envie de la déplacer. Une bonne porte d’entrée pour découvrir Calla, et des retrouvailles attendues pour celles et ceux qui le suivaient déjà."
     ]
-  }
+  },
+  {
+    id: 1,
+    title: "Scandale au Paradis",
+    subtitle: "Anaïs Rosso, ou le courage de faire désordre au paradis — premier EP entre pop alternative, chanson et rythmes afro contemporains.",
+    artist: "Anaïs Rosso",
+    label: "NØ FØRMAT!",
+    year: 2026,
+    category: "pop-alternative",
+    tags: ["pop-alternative", "chanson", "afro"],
+    badge: "POP ALTERNATIVE · CHANSON",
+    readTime: 4,
+    date: "24 novembre 2026",
+    releaseDate: "23 octobre 2026",
+    coverImage: "images/rosso_860x412_2x.jpg",
+    sleeveImage: "images/scandaleauparadis.jpg",
+    detailImage: "images/rosso_1500x500.jpg",
+    playUrl: "https://youtube.com/playlist?list=OLAK5uy_n5b_uWBvyeSpZsdwMW952Vk_BnYQ2xNCY&si=Vs5br6d_MnKlvlF3",
+    externalUrl: "https://www.instagram.com/anais__rosso/",
+    externalLabel: "Instagram Anaïs Rosso",
+    excerpt: "Sept titres, une vingtaine de minutes chez NØ FØRMAT! : Anaïs Rosso bouscule les paradis factices entre Belleville, héritage et imaginaire.",
+    body: [
+      "Le 23 octobre 2026, Anaïs Rosso publiait Scandale au Paradis, son premier EP, chez NØ FØRMAT!. Sept titres, une vingtaine de minutes à peine, et une question qui traverse le disque : que faire quand la réalité ne suffit pas ?",
+      "Les Colombes, un attachement immédiat — Tout commence avec « Les Colombes ». Dévoilé dès le mois de mars, le morceau ouvre aujourd’hui l’EP et s’impose comme son grand coup de cœur. En quatre minutes, le plus long temps accordé à une chanson sur le disque, on entre dans l’univers d’une artiste qui ne contourne pas les sujets lourds. L’héritage colonial et le déracinement culturel s’invitent dans son écriture, ici comme dans « Oyoki mon appel ? », le titre qui lui succède. Ce choix d’ouverture n’a rien d’anodin. Avant de parler de paradis, Anaïs Rosso rappelle d’où l’on parle, et ce que l’on transporte avec soi quand on cherche sa place.",
+      "Un refuge sur les hauteurs de Belleville — Chanteuse, guitariste et performeuse, Anaïs Rosso a pris goût à la scène et à l’imprévu dans les jams parisiennes. Elle a ensuite installé son studio sur les hauteurs de Belleville, refuge suspendu au-dessus de la ville, où est né ce premier disque, produit avec Sutus et Clément Petit. Blues, chanson française, hip-hop, indie, électronique et rythmes afro contemporains s’y croisent sans hiérarchie, portés par un timbre singulier. Une liberté qui trouve logiquement sa place chez NØ FØRMAT!, label indépendant attaché aux voix difficiles à classer. L’artiste raconte d’ailleurs l’avoir repéré il y a des années, bien avant de se lancer dans la musique.",
+      "Un paradis à déranger — Le paradis dont il est question promet la paix, l’amour et l’ordre, à une condition : ne rien bousculer. Le scandale, ici, c’est justement d’oser être soi dans ces espaces supposés parfaits. Être présente sans se contenter de faire joli, refuser la voix décorative, mettre le feu aux paradis factices. De « Confidence » à « Asphyxie », puis de « Ziguay » à « Ovni », les titres dessinent une mythologie intime, jusqu’à l’« Interlude au paradis » qui referme le voyage. Un interlude placé à la fin, comme si l’histoire n’était pas terminée.",
+      "L’imaginaire comme liberté — Chez Anaïs Rosso, imaginer n’est pas fuir : c’est un acte de liberté. Le paradis n’est plus un décor que l’on reçoit tout fait, mais un lieu que l’on interroge, que l’on abîme un peu et que l’on reconstruit à sa mesure. On referme Scandale au Paradis avec l’envie de revenir à la première piste, et d’attendre la suite. Elle se dessine déjà : après des concerts au Brésil qui ont, selon ses mots, changé la direction de sa vie, l’artiste prévoit d’y enregistrer son premier album, attendu en 2027."
+    ]
+  },
 ].sort((a, b) => parseFrenchDate(b.date) - parseFrenchDate(a.date));
 
 const ALBUM_FAVORITES = [
