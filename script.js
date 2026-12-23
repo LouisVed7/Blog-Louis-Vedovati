@@ -149,16 +149,6 @@ const ARTICLES = [
 const ALBUM_FAVORITES = [
   {
     num: "01",
-    title: "Les Colombes",
-    artist: "Anaïs Rosso",
-    album: "Scandale au Paradis",
-    duration: "04:00",
-    cover: "images/scandaleauparadis.jpeg",
-    desc: "Les Colombes, la musique sélection de Scandale au Paradis.",
-    url: "https://youtu.be/B_vAjcyMv-E?si=rN6Fe19pugXt37qJ"
-  },
-  {
-    num: "02",
     title: "Mutual Convenience",
     artist: "Electric Circus",
     album: "Rites",
@@ -168,7 +158,7 @@ const ALBUM_FAVORITES = [
     url: "https://youtu.be/VHgGfr_US8s?si=dnLyviBbAwBVP_Zn"
   },
   {
-    num: "03",
+    num: "02",
     title: "Can't Stop",
     artist: "Tonique & Man",
     album: "Where We're At",
@@ -178,7 +168,7 @@ const ALBUM_FAVORITES = [
     url: "https://youtu.be/NYZOIDylznA?si=RLq6Am23rILpSZUz"
   },
   {
-    num: "04",
+    num: "03",
     title: "Midnight Ride",
     artist: "Calla",
     album: "De Facto",
@@ -186,21 +176,31 @@ const ALBUM_FAVORITES = [
     cover: "images/calla.jpg",
     desc: "Midnight Ride, la musique sélection de Calla.",
     url: "https://youtu.be/Fj7ptrtSDDw?si=n_7-5EeQZElqcLAP"
+  },
+  {
+    num: "04",
+    title: "Les Colombes",
+    artist: "Anaïs Rosso",
+    album: "Scandale au Paradis",
+    duration: "04:00",
+    cover: "images/scandaleauparadis.jpeg",
+    desc: "Les Colombes, la musique sélection de Scandale au Paradis.",
+    url: "https://youtu.be/B_vAjcyMv-E?si=rN6Fe19pugXt37qJ"
   }
 ];
 
 function getSortedArticlesByPublication() {
   return [...ARTICLES].sort(
     (a, b) =>
-      parseFrenchDate(a.date) - parseFrenchDate(b.date) ||
-      parseFrenchDate(a.releaseDate) - parseFrenchDate(b.releaseDate) ||
-      Number(a.id) - Number(b.id)
+      parseFrenchDate(b.date) - parseFrenchDate(a.date) ||
+      parseFrenchDate(b.releaseDate) - parseFrenchDate(a.releaseDate) ||
+      Number(b.id) - Number(a.id)
   );
 }
 
 function getLatestArticle() {
   const ordered = getSortedArticlesByPublication();
-  return ordered[ordered.length - 1];
+  return ordered[0];
 }
 
 function getArticlePageUrl(id) {
