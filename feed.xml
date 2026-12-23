@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SILLON.</title>
+    <link>https://louisved7.github.io/Blog-Louis-Vedovati/</link>
+    <description>Blog des musiques indépendantes en tous genres, animé par Louis Vedovati.</description>
+    <language>fr-fr</language>
+    <atom:link href="https://louisved7.github.io/Blog-Louis-Vedovati/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>Electric Circus, ou l’art de faire danser les images</title>
+      <link>https://louisved7.github.io/Blog-Louis-Vedovati/chronique.html?id=4</link>
+      <guid isPermaLink="true">https://louisved7.github.io/Blog-Louis-Vedovati/chronique.html?id=4</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0100</pubDate>
+      <description><![CDATA[Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.]]></description>
+    </item>
+
+    <item>
+      <title>Tonique &amp; Man, le temps de faire le point sans quitter la piste</title>
+      <link>https://louisved7.github.io/Blog-Louis-Vedovati/chronique.html?id=3</link>
+      <guid isPermaLink="true">https://louisved7.github.io/Blog-Louis-Vedovati/chronique.html?id=3</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 +0100</pubDate>
+      <description><![CDATA[Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.]]></description>
+    </item>
+
+    <item>
+      <title>Calla, ou l’art de revenir sans se répéter</title>
+      <link>https://louisved7.github.io/Blog-Louis-Vedovati/chronique.html?id=2</link>
+      <guid isPermaLink="true">https://louisved7.github.io/Blog-Louis-Vedovati/chronique.html?id=2</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 +0100</pubDate>
+      <description><![CDATA[Dix-neuf ans après « Strength In Numbers », Calla signe un retour sombre et théâtral entre glam, americana et reprises audacieuses.]]></description>
+    </item>
+
+    <item>
+      <title>Scandale au Paradis</title>
+      <link>https://louisved7.github.io/Blog-Louis-Vedovati/chronique.html?id=1</link>
+      <guid isPermaLink="true">https://louisved7.github.io/Blog-Louis-Vedovati/chronique.html?id=1</guid>
+      <pubDate>Sat, 24 Oct 2026 12:00:00 +0100</pubDate>
+      <description><![CDATA[Sept titres, une vingtaine de minutes chez NØ FØRMAT! : Anaïs Rosso bouscule les paradis factices entre Belleville, héritage et imaginaire.]]></description>
+    </item>
+  </channel>
+</rss>
