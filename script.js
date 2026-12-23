@@ -42,7 +42,7 @@ const ARTICLES = [
     label: "NØ FØRMAT!",
     year: 2026,
     category: "pop-alternative",
-    tags: ["pop-alternative", "afro"],
+    tags: ["pop-alternative"],
     badge: "POP ALTERNATIVE",
     readTime: 4,
     date: "24 octobre 2026",
@@ -591,7 +591,6 @@ function syncFilterBar() {
   const filters = [
     { key: "all", label: "Tout" },
     { key: "pop-alternative", label: "Pop alternative" },
-    { key: "afro", label: "Afro" },
     { key: "indie-rock", label: "Indie Rock" },
     { key: "slowcore", label: "Slowcore" },
     { key: "indie-pop", label: "Indie Pop" },
