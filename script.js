@@ -119,7 +119,7 @@ const ARTICLES = [
   {
     id: 1,
     title: "Scandale au Paradis",
-    subtitle: "Anaïs Rosso, ou le courage de faire désordre au paradis — premier EP entre pop alternative, chanson et rythmes afro contemporains.",
+    subtitle: "Le 23 octobre 2026, Anaïs Rosso publiait Scandale au Paradis, son premier EP, chez NØ FØRMAT!. Sept titres, une vingtaine de minutes à peine, et une question qui traverse le disque : que faire quand la réalité ne suffit pas ?",
     artist: "Anaïs Rosso",
     label: "NØ FØRMAT!",
     year: 2026,
@@ -366,6 +366,7 @@ function initWaveBanner() {
     const accent = styles.getPropertyValue("--accent").trim() || "#E84C2B";
     const line = styles.getPropertyValue("--border").trim() || "rgba(242,239,233,0.18)";
 
+    // Limite stricte du bandeau (0 = collé au pixel près)
     const padY = 0;
     const usableH = Math.max(1, h - padY * 2);
 
@@ -376,6 +377,7 @@ function initWaveBanner() {
 
     const bars = Math.max(40, Math.floor(w / 12));
     const focusX = smoothX * w;
+    // Curseur en haut (y = 0) => hauteur max ; en bas (y = 1) => hauteur plus calme
     const heightGain = 0.35 + (1 - smoothY) * 0.65;
 
     for (let i = 0; i < bars; i++) {
@@ -751,7 +753,16 @@ function initSingleArticlePage() {
 
   const bodyEl = document.getElementById("singleArticleBody");
   if (bodyEl && Array.isArray(article.body)) {
-    bodyEl.innerHTML = article.body.map((p) => `<p>${p}</p>`).join("");
+    const paragraphs = article.body.filter((p, idx) => !(idx === 0 && p === article.subtitle));
+    bodyEl.innerHTML = paragraphs
+      .map((p) => {
+        const match = String(p).match(/^([^—]+?)\s+—\s+(.+)$/);
+        if (match) {
+          return `<h3 class="article-subheading">${match[1].trim()}</h3><p>${match[2].trim()}</p>`;
+        }
+        return `<p>${p}</p>`;
+      })
+      .join("");
   }
 
   const pagerEl = document.getElementById("articlePager");
