@@ -328,20 +328,24 @@ function initWaveBanner() {
     const accent = styles.getPropertyValue("--accent").trim() || "#E84C2B";
     const line = styles.getPropertyValue("--border").trim() || "rgba(242,239,233,0.18)";
 
-    const verticalMargin = Math.max(18, h * 0.08);
-    const usableH = Math.max(40, h - verticalMargin * 2);
+    // Hauteur totale du bandeau (mets 0 si tu veux coller aux bords)
+    const padY = Math.max(8, h * 0.02);
+    const usableH = Math.max(40, h - padY * 2);
+
     const bars = Math.max(40, Math.floor(w / 12));
     const focusX = smoothX * w;
-    const ampBase = 0.35 + (1 - smoothY) * 0.65;
+    // Curseur en haut (y = 0) => hauteur max ; en bas (y = 1) => hauteur plus calme
+    const heightGain = 0.35 + (1 - smoothY) * 0.65;
 
     for (let i = 0; i < bars; i++) {
       const x = bars > 1 ? (i / (bars - 1)) * w : w / 2;
       const dist = Math.abs(x - focusX) / Math.max(160, w * 0.25);
-      const boost = pointer.active ? Math.max(0, 1 - dist) * 1.15 : 0;
+      const boost = pointer.active ? Math.max(0, 1 - dist) : 0;
+
       const wave = Math.sin(t * 1.6 + i * 0.22) * 0.5 + 0.5;
-      const maxBar = Math.min(usableH * 0.65, 360);
-      const rawBarH = (20 + wave * maxBar * ampBase) * (1 + boost * 0.65);
-      const barH = Math.min(usableH, rawBarH);
+      const rawRatio = (0.18 + wave * 0.55) * heightGain + boost * (0.28 + (1 - smoothY) * 0.32);
+      const ratio = Math.min(1, rawRatio);
+      const barH = usableH * ratio;
 
       const isAccent = boost > 0.32;
       ctx.fillStyle = isAccent ? accent : line;
@@ -353,7 +357,7 @@ function initWaveBanner() {
     ctx.strokeStyle = accent;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    const waveAmp = Math.min(usableH * 0.14, 14 + (1 - smoothY) * 24);
+    const waveAmp = usableH * (0.06 + (1 - smoothY) * 0.16);
     for (let x = 0; x <= w; x += 8) {
       const nx = w > 0 ? x / w : 0;
       const y = h / 2 + Math.sin(nx * Math.PI * 4 + t * 2.1) * waveAmp;
