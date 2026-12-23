@@ -15,40 +15,39 @@
   <div class="grain-overlay" aria-hidden="true"></div>
 
   <header class="site-header">
-  <div class="header-left">
-    <a class="brand-logo" href="index.html">
-      <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2.2" />
-        <circle
-          cx="16"
-          cy="16"
-          r="8.2"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-dasharray="3.2 3.2"
-          stroke-linecap="round"
-        />
-        <circle cx="16" cy="16" r="3.6" fill="var(--accent)" />
-      </svg>
-      <span class="brand-text">SILLON<span class="dot">.</span></span>
-    </a>
-  </div>
+    <div class="header-left">
+      <a class="brand-logo" href="index.html">
+        <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2.2" />
+          <circle
+            cx="16"
+            cy="16"
+            r="8.2"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-dasharray="3.2 3.2"
+            stroke-linecap="round"
+          />
+          <circle cx="16" cy="16" r="3.6" fill="var(--accent)" />
+        </svg>
+        <span class="brand-text">SILLON<span class="dot">.</span></span>
+      </a>
+    </div>
 
-  <nav class="main-nav" aria-label="Navigation principale">
-    <a href="index.html#chroniques" class="nav-link active">Articles</a>
-    <a href="index.html#playlists" class="nav-link">Sélections</a>
-    <a href="index.html#a-propos" class="nav-link">À propos</a>
-    <a href="index.html#newsletter" class="nav-link">Newsletter</a>
-  </nav>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html#chroniques" class="nav-link active">Articles</a>
+      <a href="index.html#playlists" class="nav-link">Sélections</a>
+      <a href="index.html#a-propos" class="nav-link">À propos</a>
+      <a href="index.html#newsletter" class="nav-link">Newsletter</a>
+    </nav>
 
-  <div class="header-right">
-    <button id="themeToggle" class="theme-btn" type="button" aria-label="Changer de thème">
-      <span class="mode-indicator"></span>
-      <span id="themeLabel">MODE JOUR</span>
-    </button>
-  </div>
-</header>
-
+    <div class="header-right">
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Changer de thème">
+        <span class="mode-indicator"></span>
+        <span id="themeLabel">MODE JOUR</span>
+      </button>
+    </div>
+  </header>
 
   <section class="sillon-wave-intro" aria-label="Bandeau interactif d'onde sonore SILLON">
     <div class="wave-stage" id="waveStage">
@@ -74,7 +73,7 @@
       </div>
 
       <div class="hero-vinyl-stage">
-        <a id="vinylContainer" href="chronique.html?id=1" class="vinyl-container" aria-label="Lire la chronique de De Facto — Calla">
+        <a id="vinylContainer" href="chronique.html?id=4" class="vinyl-container" aria-label="Lire la chronique de Rites — Electric Circus">
           <div class="vinyl-disc">
             <div class="vinyl-grooves"></div>
             <div class="vinyl-label">
@@ -84,7 +83,7 @@
             <div class="vinyl-spindle"></div>
           </div>
           <div class="album-sleeve">
-            <img id="heroSleeveImage" src="images/calla.jpg" alt="Pochette de l'album De Facto par Calla" class="sleeve-art">
+            <img id="heroSleeveImage" src="images/circus.jpg" alt="Pochette de l'album Rites par Electric Circus" class="sleeve-art">
           </div>
         </a>
 
@@ -104,6 +103,8 @@
         </div>
         <div id="filterBar" class="filter-bar" role="group" aria-label="Filtrer les articles">
           <button class="filter-btn active" data-filter="all" type="button">Tout</button>
+          <button class="filter-btn" data-filter="pop-alternative" type="button">Pop alternative</button>
+          <button class="filter-btn" data-filter="afro" type="button">Afro</button>
           <button class="filter-btn" data-filter="indie-rock" type="button">Indie Rock</button>
           <button class="filter-btn" data-filter="slowcore" type="button">Slowcore</button>
           <button class="filter-btn" data-filter="jazz" type="button">Jazz</button>
