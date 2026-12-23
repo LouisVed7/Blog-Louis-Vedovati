@@ -354,16 +354,17 @@ function initWaveBanner() {
     }
 
     ctx.globalAlpha = 0.9;
+    ctx.globalAlpha = 0.72;
     ctx.strokeStyle = accent;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
-    const waveAmp = usableH * (0.06 + (1 - smoothY) * 0.16);
-    for (let x = 0; x <= w; x += 8) {
-      const nx = w > 0 ? x / w : 0;
-      const y = h / 2 + Math.sin(nx * Math.PI * 4 + t * 2.1) * waveAmp;
-      if (x === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
+     const waveAmp = usableH * (0.06 + (1 - smoothY) * 0.16);
+     for (let x = 0; x <= w; x += 8) {
+     const nx = w > 0 ? x / w : 0;
+     const y = h / 2 + Math.sin(nx * Math.PI * 4 + t * 2.1) * waveAmp;
+     if (x === 0) ctx.moveTo(x, y);
+     else ctx.lineTo(x, y);
+     }
     ctx.stroke();
     ctx.globalAlpha = 1;
 
