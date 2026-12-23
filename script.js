@@ -128,7 +128,7 @@ const ARTICLES = [
   },
   {
     id: 4,
-    title: "Electric Circus",
+    title: "Rites",
     subtitle: "Le 27 novembre 2026, Electric Circus publiait Rites, son deuxième album, chez Killer Groove Records. Neuf titres, un groupe turinois et une question qui traverse le disque : jusqu’où le groove peut-il nous emmener quand il se met à raconter des histoires ?",
     artist: "Electric Circus",
     label: "Killer Groove Records",
