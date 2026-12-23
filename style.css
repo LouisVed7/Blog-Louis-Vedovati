@@ -182,9 +182,9 @@ a {
 .wave-stage {
   position: relative;
   width: 100%;
-  height: calc(108dvh - var(--header-h));
-  min-height: 520px;
-  max-height: 960px;
+  height: calc(100dvh - var(--header-h));
+  min-height: 460px;
+  max-height: 860px;
   display: flex;
   align-items: center;
   justify-content: center;
