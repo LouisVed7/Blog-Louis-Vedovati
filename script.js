@@ -428,11 +428,14 @@ function enableArticlesWheelScroll() {
     },
     { passive: false }
   );
-   
-  const wrapper = grid.parentElement;
-  if (!wrapper || wrapper.querySelector(".articles-nav-arrows")) return;
 
-  wrapper.style.position = "relative";
+  const parent = grid.parentElement;
+  if (!parent || parent.querySelector(".articles-nav-arrows")) return;
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "articles-carousel-wrap";
+  parent.insertBefore(wrapper, grid);
+  wrapper.appendChild(grid);
 
   const nav = document.createElement("div");
   nav.className = "articles-nav-arrows";
@@ -442,57 +445,30 @@ function enableArticlesWheelScroll() {
   `;
   wrapper.insertBefore(nav, grid);
 
+  const prevBtn = nav.querySelector(".articles-prev");
+  const nextBtn = nav.querySelector(".articles-next");
   const step = () => Math.max(320, grid.clientWidth * 0.85);
-  nav.querySelector(".articles-prev")?.addEventListener("click", () => {
+
+  const syncArrows = () => {
+    const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+    const hasOverflow = maxScroll > 4;
+    if (prevBtn) prevBtn.hidden = !hasOverflow || grid.scrollLeft <= 2;
+    if (nextBtn) nextBtn.hidden = !hasOverflow || grid.scrollLeft >= maxScroll - 2;
+  };
+
+  prevBtn?.addEventListener("click", () => {
     grid.scrollBy({ left: -step(), behavior: "smooth" });
   });
-  nav.querySelector(".articles-next")?.addEventListener("click", () => {
+  nextBtn?.addEventListener("click", () => {
     grid.scrollBy({ left: step(), behavior: "smooth" });
   });
-}
 
-function renderArticles(filter = "all") {
-  const grid = document.getElementById("articlesGrid");
-  const countEl = document.getElementById("articlesCount");
-  if (!grid) return;
+  grid.addEventListener("scroll", syncArrows, { passive: true });
+  window.addEventListener("resize", syncArrows, { passive: true });
 
-  const sorted = [...ARTICLES].sort((a, b) => parseFrenchDate(b.date) - parseFrenchDate(a.date));
-  const filtered =
-    filter === "all"
-      ? sorted
-      : sorted.filter((a) => a.category === filter || (a.tags && a.tags.includes(filter)));
-
-  if (countEl) {
-    countEl.textContent = `${filtered.length} ${filtered.length > 1 ? "articles" : "article"}`;
-  }
-
-  grid.classList.toggle("single-result", filtered.length === 1);
-
-  grid.innerHTML = filtered
-    .map((article) => {
-      const articleUrl = getArticlePageUrl(article.id);
-      return `
-        <article class="article-card">
-          <div class="card-cover">
-            <img src="${article.coverImage}" alt="${article.artist} — ${article.title}" loading="lazy" onerror="this.style.opacity='0.15'">
-            <span class="card-badge">${article.badge}</span>
-            <a class="card-play-overlay" href="${article.playUrl}" target="_blank" rel="noopener noreferrer" aria-label="Écouter ${article.title}">▶</a>
-          </div>
-          <div class="card-body">
-            <div class="card-meta">${article.artist} · ${article.label} (${article.year})</div>
-            <h3 class="card-title">${article.title}</h3>
-            <p class="card-excerpt">${article.excerpt}</p>
-            <div class="card-footer">
-              <span>LECTURE · ${article.readTime} MIN · AJOUT · ${article.date.toUpperCase()}</span>
-              <a class="read-page-link" href="${articleUrl}">Lire la page →</a>
-            </div>
-          </div>
-        </article>
-      `;
-    })
-    .join("");
-
-  grid.scrollLeft = 0;
+  const observer = new MutationObserver(syncArrows);
+  observer.observe(grid, { childList: true });
+  syncArrows();
 }
 
 function updateFilterCounts() {
