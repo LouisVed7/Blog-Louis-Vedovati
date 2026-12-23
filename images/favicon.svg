@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <style>
+    .ring {
+      stroke: #141413; /* Noir/anthracite sur navigateur clair */
+    }
+    .dot {
+      fill: #E84C2B;
+    }
+    @media (prefers-color-scheme: dark) {
+      .ring {
+        stroke: #F2EFE9; /* Crème sur navigateur sombre */
+      }
+    }
+  </style>
+
+  <circle class="ring" cx="32" cy="32" r="26" fill="none" stroke-width="4.4" />
+  <circle class="ring" cx="32" cy="32" r="16.4" fill="none" stroke-width="3.6" stroke-dasharray="6.4 6.4" stroke-linecap="round" />
+  <circle class="dot" cx="32" cy="32" r="7.2" />
+</svg>
