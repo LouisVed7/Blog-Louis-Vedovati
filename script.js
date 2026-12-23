@@ -328,9 +328,14 @@ function initWaveBanner() {
     const accent = styles.getPropertyValue("--accent").trim() || "#E84C2B";
     const line = styles.getPropertyValue("--border").trim() || "rgba(242,239,233,0.18)";
 
-    // Hauteur totale du bandeau (0 = collé aux bords haut et bas)
-     const padY = 0;
-     const usableH = Math.max(1, h);
+    // Limite stricte du bandeau (0 = collé au pixel près)
+    const padY = 0;
+    const usableH = Math.max(1, h - padY * 2);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, w, h);
+    ctx.clip();
 
     const bars = Math.max(40, Math.floor(w / 12));
     const focusX = smoothX * w;
@@ -344,29 +349,31 @@ function initWaveBanner() {
 
       const wave = Math.sin(t * 1.6 + i * 0.22) * 0.5 + 0.5;
       const rawRatio = (0.2 + wave * 0.58) * heightGain + boost * (0.3 + (1 - smoothY) * 0.35);
-       const ratio = Math.min(1, rawRatio);
-       const barH = usableH * ratio;
+      const ratio = Math.min(1, rawRatio);
+      const barH = Math.min(usableH, usableH * ratio);
+      const barTop = Math.max(padY, h / 2 - barH / 2);
 
       const isAccent = boost > 0.32;
       ctx.fillStyle = isAccent ? accent : line;
       ctx.globalAlpha = isAccent ? 0.88 : 0.52;
-      ctx.fillRect(x - 2, h / 2 - barH / 2, 4, barH);
+      ctx.fillRect(x - 2, barTop, 4, Math.min(barH, h - padY - barTop));
     }
 
-    ctx.globalAlpha = 0.9;
     ctx.globalAlpha = 0.72;
     ctx.strokeStyle = accent;
     ctx.lineWidth = 1.4;
     ctx.beginPath();
-     const waveAmp = usableH * (0.06 + (1 - smoothY) * 0.16);
-     for (let x = 0; x <= w; x += 8) {
-     const nx = w > 0 ? x / w : 0;
-     const y = h / 2 + Math.sin(nx * Math.PI * 4 + t * 2.1) * waveAmp;
-     if (x === 0) ctx.moveTo(x, y);
-     else ctx.lineTo(x, y);
-     }
+    const maxWaveAmp = Math.max(0, usableH / 2 - 2);
+    const waveAmp = Math.min(maxWaveAmp, usableH * (0.04 + (1 - smoothY) * 0.1));
+    for (let x = 0; x <= w; x += 8) {
+      const nx = w > 0 ? x / w : 0;
+      const rawY = h / 2 + Math.sin(nx * Math.PI * 4 + t * 2.1) * waveAmp;
+      const y = Math.max(padY, Math.min(h - padY, rawY));
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
     ctx.stroke();
-    ctx.globalAlpha = 1;
+    ctx.restore();
 
     t += 0.020;
     requestAnimationFrame(drawWave);
