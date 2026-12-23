@@ -127,7 +127,7 @@ const ARTICLES = [
     tags: ["pop-alternative", "chanson", "afro"],
     badge: "POP ALTERNATIVE · CHANSON",
     readTime: 4,
-    date: "24 novembre 2026",
+    date: "23 décembre 2026",
     releaseDate: "23 octobre 2026",
     coverImage: "images/rosso_860x412_2x.jpg",
     sleeveImage: "images/scandaleauparadis.jpg",
@@ -143,22 +143,12 @@ const ARTICLES = [
       "Un paradis à déranger — Le paradis dont il est question promet la paix, l’amour et l’ordre, à une condition : ne rien bousculer. Le scandale, ici, c’est justement d’oser être soi dans ces espaces supposés parfaits. Être présente sans se contenter de faire joli, refuser la voix décorative, mettre le feu aux paradis factices. De « Confidence » à « Asphyxie », puis de « Ziguay » à « Ovni », les titres dessinent une mythologie intime, jusqu’à l’« Interlude au paradis » qui referme le voyage. Un interlude placé à la fin, comme si l’histoire n’était pas terminée.",
       "L’imaginaire comme liberté — Chez Anaïs Rosso, imaginer n’est pas fuir : c’est un acte de liberté. Le paradis n’est plus un décor que l’on reçoit tout fait, mais un lieu que l’on interroge, que l’on abîme un peu et que l’on reconstruit à sa mesure. On referme Scandale au Paradis avec l’envie de revenir à la première piste, et d’attendre la suite. Elle se dessine déjà : après des concerts au Brésil qui ont, selon ses mots, changé la direction de sa vie, l’artiste prévoit d’y enregistrer son premier album, attendu en 2027."
     ]
-  },
+  }
 ].sort((a, b) => parseFrenchDate(b.date) - parseFrenchDate(a.date));
 
 const ALBUM_FAVORITES = [
   {
     num: "01",
-    title: "Les Colombes",
-    artist: "Anaïs Rosso",
-    album: "Scandale au Paradis",
-    duration: "04:00",
-    cover: "images/scandaleauparadis.jpg",
-    desc: "Les Colombes, la musique sélection de Scandale au Paradis.",
-    url: "https://youtu.be/B_vAjcyMv-E?si=rN6Fe19pugXt37qJ"
-  },
-  {
-    num: "02",
     title: "Mutual Convenience",
     artist: "Electric Circus",
     album: "Rites",
@@ -168,7 +158,7 @@ const ALBUM_FAVORITES = [
     url: "https://youtu.be/VHgGfr_US8s?si=dnLyviBbAwBVP_Zn"
   },
   {
-    num: "03",
+    num: "02",
     title: "Can't Stop",
     artist: "Tonique & Man",
     album: "Where We're At",
@@ -178,7 +168,7 @@ const ALBUM_FAVORITES = [
     url: "https://youtu.be/NYZOIDylznA?si=RLq6Am23rILpSZUz"
   },
   {
-    num: "04",
+    num: "03",
     title: "Midnight Ride",
     artist: "Calla",
     album: "De Facto",
@@ -186,6 +176,16 @@ const ALBUM_FAVORITES = [
     cover: "images/calla.jpg",
     desc: "Midnight Ride, la musique sélection de Calla.",
     url: "https://youtu.be/Fj7ptrtSDDw?si=n_7-5EeQZElqcLAP"
+  },
+  {
+    num: "04",
+    title: "Les Colombes",
+    artist: "Anaïs Rosso",
+    album: "Scandale au Paradis",
+    duration: "04:00",
+    cover: "images/scandaleauparadis.jpg",
+    desc: "Les Colombes, la musique sélection de Scandale au Paradis.",
+    url: "https://youtu.be/B_vAjcyMv-E?si=rN6Fe19pugXt37qJ"
   }
 ];
 
@@ -366,7 +366,6 @@ function initWaveBanner() {
     const accent = styles.getPropertyValue("--accent").trim() || "#E84C2B";
     const line = styles.getPropertyValue("--border").trim() || "rgba(242,239,233,0.18)";
 
-    // Limite stricte du bandeau (0 = collé au pixel près)
     const padY = 0;
     const usableH = Math.max(1, h - padY * 2);
 
@@ -377,7 +376,6 @@ function initWaveBanner() {
 
     const bars = Math.max(40, Math.floor(w / 12));
     const focusX = smoothX * w;
-    // Curseur en haut (y = 0) => hauteur max ; en bas (y = 1) => hauteur plus calme
     const heightGain = 0.35 + (1 - smoothY) * 0.65;
 
     for (let i = 0; i < bars; i++) {
