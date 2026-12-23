@@ -43,9 +43,9 @@ const ARTICLES = [
     year: 2026,
     category: "pop-alternative",
     tags: ["pop-alternative", "afro"],
-    badge: "POP ALTERNATIVE · CHANSON",
+    badge: "POP ALTERNATIVE",
     readTime: 4,
-    date: "23 décembre 2026",
+    date: "24 octobre 2026",
     releaseDate: "23 octobre 2026",
     coverImage: "images/rosso_860x412_2x.jpg",
     sleeveImage: "images/scandaleauparadis.jpeg",
@@ -189,8 +189,18 @@ const ALBUM_FAVORITES = [
   }
 ];
 
+function getSortedArticlesByPublication() {
+  return [...ARTICLES].sort(
+    (a, b) =>
+      parseFrenchDate(a.date) - parseFrenchDate(b.date) ||
+      parseFrenchDate(a.releaseDate) - parseFrenchDate(b.releaseDate) ||
+      Number(a.id) - Number(b.id)
+  );
+}
+
 function getLatestArticle() {
-  return ARTICLES[ARTICLES.length - 1];
+  const ordered = getSortedArticlesByPublication();
+  return ordered[ordered.length - 1];
 }
 
 function getArticlePageUrl(id) {
@@ -506,7 +516,7 @@ function enableArticlesWheelScroll() {
 
   const prevBtn = nav.querySelector(".articles-prev");
   const nextBtn = nav.querySelector(".articles-next");
-  const step = () => Math.max(320, grid.clientWidth * 0.85);
+  const step = () => Math.max(360, grid.clientWidth * 0.9);
 
   const syncArrows = () => {
     const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
@@ -535,10 +545,11 @@ function renderArticles(filter = "all") {
   const countEl = document.getElementById("articlesCount");
   if (!grid) return;
 
+  const ordered = getSortedArticlesByPublication();
   const filtered =
     filter === "all"
-      ? ARTICLES
-      : ARTICLES.filter((a) => a.category === filter || (a.tags && a.tags.includes(filter)));
+      ? ordered
+      : ordered.filter((a) => a.category === filter || (a.tags && a.tags.includes(filter)));
 
   if (countEl) {
     countEl.textContent = `${filtered.length} ${filtered.length > 1 ? "articles" : "article"}`;
@@ -573,40 +584,42 @@ function renderArticles(filter = "all") {
   grid.scrollLeft = 0;
 }
 
-function updateFilterCounts() {
+function syncFilterBar() {
   const bar = document.getElementById("filterBar");
   if (!bar) return;
 
-  const labels = {
-    all: "Tout",
-    "pop-alternative": "Pop alternative",
-    afro: "Afro",
-    "indie-rock": "Indie Rock",
-    slowcore: "Slowcore",
-    "indie-pop": "Indie Pop",
-    soul: "Soul",
-    disco: "Disco",
-    jazz: "Jazz",
-    funk: "Funk"
-  };
+  const filters = [
+    { key: "all", label: "Tout" },
+    { key: "pop-alternative", label: "Pop alternative" },
+    { key: "afro", label: "Afro" },
+    { key: "indie-rock", label: "Indie Rock" },
+    { key: "slowcore", label: "Slowcore" },
+    { key: "indie-pop", label: "Indie Pop" },
+    { key: "soul", label: "Soul" },
+    { key: "disco", label: "Disco" },
+    { key: "jazz", label: "Jazz" },
+    { key: "funk", label: "Funk" }
+  ];
 
-  const buttons = bar.querySelectorAll(".filter-btn");
-  buttons.forEach((btn) => {
-    const filter = (btn.dataset.filter || btn.getAttribute("data-filter") || "all").trim();
-    const total =
-      filter === "all"
-        ? ARTICLES.length
-        : ARTICLES.filter((a) => a.category === filter || (a.tags && a.tags.includes(filter))).length;
-    const baseLabel = labels[filter] || btn.textContent.replace(/\s*\(\d+\)\s*$/, "").trim();
-    btn.textContent = `${baseLabel} (${total})`;
-  });
+  const activeFilter = bar.querySelector(".filter-btn.active")?.dataset.filter || "all";
+
+  bar.innerHTML = filters
+    .map(({ key, label }) => {
+      const total =
+        key === "all"
+          ? ARTICLES.length
+          : ARTICLES.filter((a) => a.category === key || (a.tags && a.tags.includes(key))).length;
+      const isActive = key === activeFilter ? " active" : "";
+      return `<button type="button" class="filter-btn${isActive}" data-filter="${key}">${label} (${total})</button>`;
+    })
+    .join("");
 }
 
 function initArticleFilters() {
   const bar = document.getElementById("filterBar");
   if (!bar) return;
 
-  updateFilterCounts();
+  syncFilterBar();
 
   const buttons = bar.querySelectorAll(".filter-btn");
   buttons.forEach((btn) => {
@@ -763,9 +776,10 @@ function initSingleArticlePage() {
 
   const pagerEl = document.getElementById("articlePager");
   if (pagerEl) {
-    const idx = ARTICLES.findIndex((a) => Number(a.id) === Number(article.id));
-    const prev = idx > 0 ? ARTICLES[idx - 1] : null;
-    const next = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
+    const ordered = getSortedArticlesByPublication();
+    const idx = ordered.findIndex((a) => Number(a.id) === Number(article.id));
+    const prev = idx > 0 ? ordered[idx - 1] : null;
+    const next = idx < ordered.length - 1 ? ordered[idx + 1] : null;
 
     pagerEl.innerHTML = `
       <div class="pager-left">
