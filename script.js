@@ -520,7 +520,7 @@ function renderArticles(filter = "all") {
             <p class="card-excerpt">${article.excerpt}</p>
             <div class="card-footer">
               <span>LECTURE · ${article.readTime} MIN · AJOUT · ${article.date.toUpperCase()}</span>
-              <a class="read-page-link" href="${articleUrl}">Lire la page →</a>
+              <a class="read-page-link" href="${articleUrl}">Lire l'article →</a>
             </div>
           </div>
         </article>
