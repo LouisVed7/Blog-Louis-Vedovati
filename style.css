@@ -403,6 +403,7 @@ a {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  overflow: hidden;
 }
 
 .vinyl-container {
@@ -1351,9 +1352,9 @@ a {
   }
 
   .single-article-body p {
-  text-align: left;
-  hyphens: none;
-}
+    text-align: left;
+    hyphens: none;
+  }
 }
 
 @media (max-width: 540px) {
