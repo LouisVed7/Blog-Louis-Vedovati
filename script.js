@@ -141,13 +141,13 @@ const ALBUM_FAVORITES = [
   },
   {
     num: "03",
-    title: "De Facto",
+    title: "Midnight Ride",
     artist: "Calla",
     album: "De Facto",
-    duration: "Album · 2026",
+    duration: "03:43",
     cover: "images/calla.jpg",
     desc: "Retour sombre et théâtral entre indie rock, glam et americana.",
-    url: "https://youtube.com/playlist?list=OLAK5uy_kSe39Ku7bkrKNDwijDlhFPEdmRuLPeS1I&si=R48JM6BNTciy7n_J"
+    url: "https://youtu.be/Fj7ptrtSDDw?si=n_7-5EeQZElqcLAP"
   }
 ];
 
