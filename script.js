@@ -35,57 +35,31 @@ function parseFrenchDate(dateStr) {
 
 const ARTICLES = [
   {
-    id: 4,
-    title: "Rites",
-    subtitle: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
-    artist: "Electric Circus",
-    label: "Killer Groove Records",
+    id: 1,
+    title: "Scandale au Paradis",
+    subtitle: "Le 23 octobre 2026, Anaïs Rosso publiait Scandale au Paradis, son premier EP, chez NØ FØRMAT!. Sept titres, une vingtaine de minutes à peine, et une question qui traverse le disque : que faire quand la réalité ne suffit pas ?",
+    artist: "Anaïs Rosso",
+    label: "NØ FØRMAT!",
     year: 2026,
-    category: "jazz",
-    tags: ["jazz", "funk"],
-    badge: "JAZZ · FUNK",
+    category: "pop-alternative",
+    tags: ["pop-alternative", "afro"],
+    badge: "POP ALTERNATIVE · CHANSON",
     readTime: 4,
-    date: "29 novembre 2026",
-    releaseDate: "27 novembre 2026",
-    coverImage: "images/bandeau_rites_860x412@2x.jpg",
-    sleeveImage: "images/circus.jpg",
-    detailImage: "images/bandeau_orange_rites_1500x500.jpg",
-    playUrl: "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=aNr1FizznaxiJgdL",
-    externalUrl: "https://www.electriccircus.it/",
-    externalLabel: "Site officiel Electric Circus",
-    excerpt: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
+    date: "23 décembre 2026",
+    releaseDate: "23 octobre 2026",
+    coverImage: "images/rosso_860x412_2x.jpg",
+    sleeveImage: "images/scandaleauparadis.jpeg",
+    detailImage: "images/rosso_1500x500.jpg",
+    playUrl: "https://youtube.com/playlist?list=OLAK5uy_n5b_uWBvyeSpZsdwMW952Vk_BnYQ2xNCY&si=Vs5br6d_MnKlvlF3",
+    externalUrl: "https://www.instagram.com/anais__rosso/",
+    externalLabel: "Instagram Anaïs Rosso",
+    excerpt: "Sept titres, une vingtaine de minutes chez NØ FØRMAT! : Anaïs Rosso bouscule les paradis factices entre Belleville, héritage et imaginaire.",
     body: [
-      "Deuxième album d’Electric Circus, « Rites » est paru le 27 novembre chez Killer Groove Records. Le groupe turinois y mêle jazz-funk des années 70, afrobeat et psychédélisme, avec un goût prononcé pour les atmosphères de cinéma.",
-      "Après un premier disque, « Canicola », une tournée aux États-Unis et l’EP « On est ensemble », conçu avec le duo malien Sahel Roots, la formation rassemble ici ses influences en neuf titres. Né de jams nocturnes, l’album a été enregistré entre Riva del Garda et Turin : l’ossature des morceaux d’abord jouée en direct, puis enrichie de synthés, de cuivres et d’arrangements.",
-      "Le voyage commence avec « Smasher », lente virée nocturne où un groove épais croise des textures de vocodeur. « Mutual Convenience » part d’une introduction rêveuse pour basculer dans un afrobeat porté par les cuivres, tandis que « High Fever » fait monter la température avec un funk inspiré des Meters, teinté d’échos dub. En clôture, « Azazel » accueille Tom Newton.",
-      "Pianos électriques vintage, guitares funk, saxophones, percussions et section rythmique solide composent une matière dense, mais toujours tournée vers le mouvement. Avec « Rites », Electric Circus affirme son identité sans s’enfermer dans un genre. À conseiller aux amateurs de Calibro 35, de BADBADNOTGOOD ou des Heliocentrics, et à tous ceux qui aiment que le groove raconte une histoire."
-    ]
-  },
-  {
-    id: 3,
-    title: "Where We're At",
-    subtitle: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
-    artist: "Tonique & Man",
-    label: "Tonique Records",
-    year: 2026,
-    category: "indie-pop",
-    tags: ["indie-pop", "soul", "disco"],
-    badge: "INDIE POP · SOUL · DISCO",
-    readTime: 4,
-    date: "27 novembre 2026",
-    releaseDate: "20 novembre 2026",
-    coverImage: "images/bandeau_tonique_860x412_2x.jpg",
-    sleeveImage: "images/WWAT.jpg",
-    detailImage: "images/bandeau_tonique_1500x500.jpg",
-    playUrl: "https://youtube.com/playlist?list=OLAK5uy_lB0kLJMJnT7BIf2ZJ4inWGjDDqx_PLF8Q&si=Z6VJW-NtsEqMMz1M",
-    externalUrl: "https://toniqueandman.com/",
-    externalLabel: "Site officiel Tonique & Man",
-    excerpt: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
-    body: [
-      "Avec « Where We’re At », paru le 20 novembre chez Tonique Records, Tonique & Man signent un deuxième album chaleureux, à la croisée de l’indie pop, de la soul et d’une disco tout en douceur. Le duo français formé par Jean Tonique et Mi Man reste fidèle au groove qui a fait sa signature, mais y glisse une écriture plus mûre et plus personnelle.",
-      "Ce virage tient aussi à la vie des deux musiciens : tous deux récemment devenus pères, ils regardent le chemin parcouru, ce qu’ils ont construit et ce qui les pousse encore à créer.",
-      "Enregistré au mythique Studio Ferber, à Paris, le disque réunit douze titres pour un peu moins de quarante minutes. La pochette donne le ton : les deux complices y posent en studio, micros ouverts, entourés de claviers vintage (on reconnaît un Juno-60 et un DX7), d’une guitare et de racks de machines. Côté invités, la chanteuse mexicaine Girl Ultra prête sa voix à « Sometimes », tandis que le rappeur irlandais Rejjie Snow intervient sur « Alien », deux rencontres qui apportent de nouvelles textures à l’ensemble. Mixé par Jean Tonique et masterisé par Alex Gopher, l’album avait été annoncé par les singles « All The Feels » et « Your Lovin’ ». On y croise aussi « Miracle », « Letting You Go », « FOMO » et « Come And Get It », qui referme le disque.",
-      "Entre efficacité pop et confidences, « Where We’re At » ressemble à un point d’étape : celui d’un duo qui prend le temps de dire où il en est, sans quitter la piste de danse."
+      "Le 23 octobre 2026, Anaïs Rosso publiait Scandale au Paradis, son premier EP, chez NØ FØRMAT!. Sept titres, une vingtaine de minutes à peine, et une question qui traverse le disque : que faire quand la réalité ne suffit pas ?",
+      "Les Colombes, un attachement immédiat — Tout commence avec « Les Colombes ». Dévoilé dès le mois de mars, le morceau ouvre aujourd’hui l’EP et s’impose comme son grand coup de cœur. En quatre minutes, le plus long temps accordé à une chanson sur le disque, on entre dans l’univers d’une artiste qui ne contourne pas les sujets lourds. L’héritage colonial et le déracinement culturel s’invitent dans son écriture, ici comme dans « Oyoki mon appel ? », le titre qui lui succède. Ce choix d’ouverture n’a rien d’anodin. Avant de parler de paradis, Anaïs Rosso rappelle d’où l’on parle, et ce que l’on transporte avec soi quand on cherche sa place.",
+      "Un refuge sur les hauteurs de Belleville — Chanteuse, guitariste et performeuse, Anaïs Rosso a pris goût à la scène et à l’imprévu dans les jams parisiennes. Elle a ensuite installé son studio sur les hauteurs de Belleville, refuge suspendu au-dessus de la ville, où est né ce premier disque, produit avec Sutus et Clément Petit. Blues, chanson française, hip-hop, indie, électronique et rythmes afro contemporains s’y croisent sans hiérarchie, portés par un timbre singulier. Une liberté qui trouve logiquement sa place chez NØ FØRMAT!, label indépendant attaché aux voix difficiles à classer. L’artiste raconte d’ailleurs l’avoir repéré il y a des années, bien avant de se lancer dans la musique.",
+      "Un paradis à déranger — Le paradis dont il est question promet la paix, l’amour et l’ordre, à une condition : ne rien bousculer. Le scandale, ici, c’est justement d’oser être soi dans ces espaces supposés parfaits. Être présente sans se contenter de faire joli, refuser la voix décorative, mettre le feu aux paradis factices. De « Confidence » à « Asphyxie », puis de « Ziguay » à « Ovni », les titres dessinent une mythologie intime, jusqu’à l’« Interlude au paradis » qui referme le voyage. Un interlude placé à la fin, comme si l’histoire n’était pas terminée.",
+      "L’imaginaire comme liberté — Chez Anaïs Rosso, imaginer n’est pas fuir : c’est un acte de liberté. Le paradis n’est plus un décor que l’on reçoit tout fait, mais un lieu que l’on interroge, que l’on abîme un peu et que l’on reconstruit à sa mesure. On referme Scandale au Paradis avec l’envie de revenir à la première piste, et d’attendre la suite. Elle se dessine déjà : après des concerts au Brésil qui ont, selon ses mots, changé la direction de sa vie, l’artiste prévoit d’y enregistrer son premier album, attendu en 2027."
     ]
   },
   {
@@ -117,38 +91,74 @@ const ARTICLES = [
     ]
   },
   {
-    id: 1,
-    title: "Scandale au Paradis",
-    subtitle: "Le 23 octobre 2026, Anaïs Rosso publiait Scandale au Paradis, son premier EP, chez NØ FØRMAT!. Sept titres, une vingtaine de minutes à peine, et une question qui traverse le disque : que faire quand la réalité ne suffit pas ?",
-    artist: "Anaïs Rosso",
-    label: "NØ FØRMAT!",
+    id: 3,
+    title: "Where We're At",
+    subtitle: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
+    artist: "Tonique & Man",
+    label: "Tonique Records",
     year: 2026,
-    category: "pop-alternative",
-    tags: ["pop-alternative", "chanson", "afro"],
-    badge: "POP ALTERNATIVE · CHANSON",
+    category: "indie-pop",
+    tags: ["indie-pop", "soul", "disco"],
+    badge: "INDIE POP · SOUL · DISCO",
     readTime: 4,
-    date: "23 décembre 2026",
-    releaseDate: "23 octobre 2026",
-    coverImage: "images/rosso_860x412_2x.jpg",
-    sleeveImage: "images/scandaleauparadis.jpg",
-    detailImage: "images/rosso_1500x500.jpg",
-    playUrl: "https://youtube.com/playlist?list=OLAK5uy_n5b_uWBvyeSpZsdwMW952Vk_BnYQ2xNCY&si=Vs5br6d_MnKlvlF3",
-    externalUrl: "https://www.instagram.com/anais__rosso/",
-    externalLabel: "Instagram Anaïs Rosso",
-    excerpt: "Sept titres, une vingtaine de minutes chez NØ FØRMAT! : Anaïs Rosso bouscule les paradis factices entre Belleville, héritage et imaginaire.",
+    date: "27 novembre 2026",
+    releaseDate: "20 novembre 2026",
+    coverImage: "images/bandeau_tonique_860x412_2x.jpg",
+    sleeveImage: "images/WWAT.jpg",
+    detailImage: "images/bandeau_tonique_1500x500.jpg",
+    playUrl: "https://youtube.com/playlist?list=OLAK5uy_lB0kLJMJnT7BIf2ZJ4inWGjDDqx_PLF8Q&si=Z6VJW-NtsEqMMz1M",
+    externalUrl: "https://toniqueandman.com/",
+    externalLabel: "Site officiel Tonique & Man",
+    excerpt: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
     body: [
-      "Le 23 octobre 2026, Anaïs Rosso publiait Scandale au Paradis, son premier EP, chez NØ FØRMAT!. Sept titres, une vingtaine de minutes à peine, et une question qui traverse le disque : que faire quand la réalité ne suffit pas ?",
-      "Les Colombes, un attachement immédiat — Tout commence avec « Les Colombes ». Dévoilé dès le mois de mars, le morceau ouvre aujourd’hui l’EP et s’impose comme son grand coup de cœur. En quatre minutes, le plus long temps accordé à une chanson sur le disque, on entre dans l’univers d’une artiste qui ne contourne pas les sujets lourds. L’héritage colonial et le déracinement culturel s’invitent dans son écriture, ici comme dans « Oyoki mon appel ? », le titre qui lui succède. Ce choix d’ouverture n’a rien d’anodin. Avant de parler de paradis, Anaïs Rosso rappelle d’où l’on parle, et ce que l’on transporte avec soi quand on cherche sa place.",
-      "Un refuge sur les hauteurs de Belleville — Chanteuse, guitariste et performeuse, Anaïs Rosso a pris goût à la scène et à l’imprévu dans les jams parisiennes. Elle a ensuite installé son studio sur les hauteurs de Belleville, refuge suspendu au-dessus de la ville, où est né ce premier disque, produit avec Sutus et Clément Petit. Blues, chanson française, hip-hop, indie, électronique et rythmes afro contemporains s’y croisent sans hiérarchie, portés par un timbre singulier. Une liberté qui trouve logiquement sa place chez NØ FØRMAT!, label indépendant attaché aux voix difficiles à classer. L’artiste raconte d’ailleurs l’avoir repéré il y a des années, bien avant de se lancer dans la musique.",
-      "Un paradis à déranger — Le paradis dont il est question promet la paix, l’amour et l’ordre, à une condition : ne rien bousculer. Le scandale, ici, c’est justement d’oser être soi dans ces espaces supposés parfaits. Être présente sans se contenter de faire joli, refuser la voix décorative, mettre le feu aux paradis factices. De « Confidence » à « Asphyxie », puis de « Ziguay » à « Ovni », les titres dessinent une mythologie intime, jusqu’à l’« Interlude au paradis » qui referme le voyage. Un interlude placé à la fin, comme si l’histoire n’était pas terminée.",
-      "L’imaginaire comme liberté — Chez Anaïs Rosso, imaginer n’est pas fuir : c’est un acte de liberté. Le paradis n’est plus un décor que l’on reçoit tout fait, mais un lieu que l’on interroge, que l’on abîme un peu et que l’on reconstruit à sa mesure. On referme Scandale au Paradis avec l’envie de revenir à la première piste, et d’attendre la suite. Elle se dessine déjà : après des concerts au Brésil qui ont, selon ses mots, changé la direction de sa vie, l’artiste prévoit d’y enregistrer son premier album, attendu en 2027."
+      "Avec « Where We’re At », paru le 20 novembre chez Tonique Records, Tonique & Man signent un deuxième album chaleureux, à la croisée de l’indie pop, de la soul et d’une disco tout en douceur. Le duo français formé par Jean Tonique et Mi Man reste fidèle au groove qui a fait sa signature, mais y glisse une écriture plus mûre et plus personnelle.",
+      "Ce virage tient aussi à la vie des deux musiciens : tous deux récemment devenus pères, ils regardent le chemin parcouru, ce qu’ils ont construit et ce qui les pousse encore à créer.",
+      "Enregistré au mythique Studio Ferber, à Paris, le disque réunit douze titres pour un peu moins de quarante minutes. La pochette donne le ton : les deux complices y posent en studio, micros ouverts, entourés de claviers vintage (on reconnaît un Juno-60 et un DX7), d’une guitare et de racks de machines. Côté invités, la chanteuse mexicaine Girl Ultra prête sa voix à « Sometimes », tandis que le rappeur irlandais Rejjie Snow intervient sur « Alien », deux rencontres qui apportent de nouvelles textures à l’ensemble. Mixé par Jean Tonique et masterisé par Alex Gopher, l’album avait été annoncé par les singles « All The Feels » et « Your Lovin’ ». On y croise aussi « Miracle », « Letting You Go », « FOMO » et « Come And Get It », qui referme le disque.",
+      "Entre efficacité pop et confidences, « Where We’re At » ressemble à un point d’étape : celui d’un duo qui prend le temps de dire où il en est, sans quitter la piste de danse."
+    ]
+  },
+  {
+    id: 4,
+    title: "Rites",
+    subtitle: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
+    artist: "Electric Circus",
+    label: "Killer Groove Records",
+    year: 2026,
+    category: "jazz",
+    tags: ["jazz", "funk"],
+    badge: "JAZZ · FUNK",
+    readTime: 4,
+    date: "29 novembre 2026",
+    releaseDate: "27 novembre 2026",
+    coverImage: "images/bandeau_rites_860x412@2x.jpg",
+    sleeveImage: "images/circus.jpg",
+    detailImage: "images/bandeau_orange_rites_1500x500.jpg",
+    playUrl: "https://youtube.com/playlist?list=OLAK5uy_mGVKiF-fSEZ9DANdsX2dAzQdQLd1kjSOk&si=aNr1FizznaxiJgdL",
+    externalUrl: "https://www.electriccircus.it/",
+    externalLabel: "Site officiel Electric Circus",
+    excerpt: "Jazz-funk cinématique, claviers seventies et échos dub : le deuxième album du quintet turinois.",
+    body: [
+      "Deuxième album d’Electric Circus, « Rites » est paru le 27 novembre chez Killer Groove Records. Le groupe turinois y mêle jazz-funk des années 70, afrobeat et psychédélisme, avec un goût prononcé pour les atmosphères de cinéma.",
+      "Après un premier disque, « Canicola », une tournée aux États-Unis et l’EP « On est ensemble », conçu avec le duo malien Sahel Roots, la formation rassemble ici ses influences en neuf titres. Né de jams nocturnes, l’album a été enregistré entre Riva del Garda et Turin : l’ossature des morceaux d’abord jouée en direct, puis enrichie de synthés, de cuivres et d’arrangements.",
+      "Le voyage commence avec « Smasher », lente virée nocturne où un groove épais croise des textures de vocodeur. « Mutual Convenience » part d’une introduction rêveuse pour basculer dans un afrobeat porté par les cuivres, tandis que « High Fever » fait monter la température avec un funk inspiré des Meters, teinté d’échos dub. En clôture, « Azazel » accueille Tom Newton.",
+      "Pianos électriques vintage, guitares funk, saxophones, percussions et section rythmique solide composent une matière dense, mais toujours tournée vers le mouvement. Avec « Rites », Electric Circus affirme son identité sans s’enfermer dans un genre. À conseiller aux amateurs de Calibro 35, de BADBADNOTGOOD ou des Heliocentrics, et à tous ceux qui aiment que le groove raconte une histoire."
     ]
   }
-].sort((a, b) => parseFrenchDate(b.date) - parseFrenchDate(a.date));
+];
 
 const ALBUM_FAVORITES = [
   {
     num: "01",
+    title: "Les Colombes",
+    artist: "Anaïs Rosso",
+    album: "Scandale au Paradis",
+    duration: "04:00",
+    cover: "images/scandaleauparadis.jpeg",
+    desc: "Les Colombes, la musique sélection de Scandale au Paradis.",
+    url: "https://youtu.be/B_vAjcyMv-E?si=rN6Fe19pugXt37qJ"
+  },
+  {
+    num: "02",
     title: "Mutual Convenience",
     artist: "Electric Circus",
     album: "Rites",
@@ -158,7 +168,7 @@ const ALBUM_FAVORITES = [
     url: "https://youtu.be/VHgGfr_US8s?si=dnLyviBbAwBVP_Zn"
   },
   {
-    num: "02",
+    num: "03",
     title: "Can't Stop",
     artist: "Tonique & Man",
     album: "Where We're At",
@@ -168,7 +178,7 @@ const ALBUM_FAVORITES = [
     url: "https://youtu.be/NYZOIDylznA?si=RLq6Am23rILpSZUz"
   },
   {
-    num: "03",
+    num: "04",
     title: "Midnight Ride",
     artist: "Calla",
     album: "De Facto",
@@ -176,21 +186,11 @@ const ALBUM_FAVORITES = [
     cover: "images/calla.jpg",
     desc: "Midnight Ride, la musique sélection de Calla.",
     url: "https://youtu.be/Fj7ptrtSDDw?si=n_7-5EeQZElqcLAP"
-  },
-  {
-    num: "04",
-    title: "Les Colombes",
-    artist: "Anaïs Rosso",
-    album: "Scandale au Paradis",
-    duration: "04:00",
-    cover: "images/scandaleauparadis.jpg",
-    desc: "Les Colombes, la musique sélection de Scandale au Paradis.",
-    url: "https://youtu.be/B_vAjcyMv-E?si=rN6Fe19pugXt37qJ"
   }
 ];
 
 function getLatestArticle() {
-  return [...ARTICLES].sort((a, b) => parseFrenchDate(b.date) - parseFrenchDate(a.date))[0];
+  return ARTICLES[ARTICLES.length - 1];
 }
 
 function getArticlePageUrl(id) {
@@ -366,7 +366,6 @@ function initWaveBanner() {
     const accent = styles.getPropertyValue("--accent").trim() || "#E84C2B";
     const line = styles.getPropertyValue("--border").trim() || "rgba(242,239,233,0.18)";
 
-    // Limite stricte du bandeau (0 = collé au pixel près)
     const padY = 0;
     const usableH = Math.max(1, h - padY * 2);
 
@@ -377,7 +376,6 @@ function initWaveBanner() {
 
     const bars = Math.max(40, Math.floor(w / 12));
     const focusX = smoothX * w;
-    // Curseur en haut (y = 0) => hauteur max ; en bas (y = 1) => hauteur plus calme
     const heightGain = 0.35 + (1 - smoothY) * 0.65;
 
     for (let i = 0; i < bars; i++) {
@@ -537,11 +535,10 @@ function renderArticles(filter = "all") {
   const countEl = document.getElementById("articlesCount");
   if (!grid) return;
 
-  const sorted = [...ARTICLES].sort((a, b) => parseFrenchDate(b.date) - parseFrenchDate(a.date));
   const filtered =
     filter === "all"
-      ? sorted
-      : sorted.filter((a) => a.category === filter || (a.tags && a.tags.includes(filter)));
+      ? ARTICLES
+      : ARTICLES.filter((a) => a.category === filter || (a.tags && a.tags.includes(filter)));
 
   if (countEl) {
     countEl.textContent = `${filtered.length} ${filtered.length > 1 ? "articles" : "article"}`;
@@ -583,7 +580,6 @@ function updateFilterCounts() {
   const labels = {
     all: "Tout",
     "pop-alternative": "Pop alternative",
-    chanson: "Chanson",
     afro: "Afro",
     "indie-rock": "Indie Rock",
     slowcore: "Slowcore",
@@ -767,10 +763,9 @@ function initSingleArticlePage() {
 
   const pagerEl = document.getElementById("articlePager");
   if (pagerEl) {
-    const sorted = [...ARTICLES].sort((a, b) => parseFrenchDate(b.date) - parseFrenchDate(a.date));
-    const idx = sorted.findIndex((a) => Number(a.id) === Number(article.id));
-    const prev = idx > 0 ? sorted[idx - 1] : null;
-    const next = idx < sorted.length - 1 ? sorted[idx + 1] : null;
+    const idx = ARTICLES.findIndex((a) => Number(a.id) === Number(article.id));
+    const prev = idx > 0 ? ARTICLES[idx - 1] : null;
+    const next = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
 
     pagerEl.innerHTML = `
       <div class="pager-left">
