@@ -328,6 +328,8 @@ function initWaveBanner() {
     const accent = styles.getPropertyValue("--accent").trim() || "#E84C2B";
     const line = styles.getPropertyValue("--border").trim() || "rgba(242,239,233,0.18)";
 
+    const verticalMargin = Math.max(18, h * 0.08);
+    const usableH = Math.max(40, h - verticalMargin * 2);
     const bars = Math.max(40, Math.floor(w / 12));
     const focusX = smoothX * w;
     const ampBase = 0.35 + (1 - smoothY) * 0.65;
@@ -337,8 +339,9 @@ function initWaveBanner() {
       const dist = Math.abs(x - focusX) / Math.max(160, w * 0.25);
       const boost = pointer.active ? Math.max(0, 1 - dist) * 1.15 : 0;
       const wave = Math.sin(t * 1.6 + i * 0.22) * 0.5 + 0.5;
-      const maxBar = Math.min(400, h * 0.62);
-      const barH = Math.min(h * 0.88, (24 + wave * maxBar * ampBase) * (1 + boost));
+      const maxBar = Math.min(usableH * 0.65, 360);
+      const rawBarH = (20 + wave * maxBar * ampBase) * (1 + boost * 0.65);
+      const barH = Math.min(usableH, rawBarH);
 
       const isAccent = boost > 0.32;
       ctx.fillStyle = isAccent ? accent : line;
@@ -350,9 +353,10 @@ function initWaveBanner() {
     ctx.strokeStyle = accent;
     ctx.lineWidth = 2;
     ctx.beginPath();
+    const waveAmp = Math.min(usableH * 0.14, 14 + (1 - smoothY) * 24);
     for (let x = 0; x <= w; x += 8) {
       const nx = w > 0 ? x / w : 0;
-      const y = h / 2 + Math.sin(nx * Math.PI * 4 + t * 2.1) * (14 + (1 - smoothY) * 26);
+      const y = h / 2 + Math.sin(nx * Math.PI * 4 + t * 2.1) * waveAmp;
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
