@@ -61,7 +61,7 @@ const ARTICLES = [
       "Pianos électriques vintage, guitares funk, saxophones, percussions et section rythmique solide composent une matière dense, mais toujours tournée vers le mouvement. Avec « Rites », Electric Circus affirme son identité sans s’enfermer dans un genre. À conseiller aux amateurs de Calibro 35, de BADBADNOTGOOD ou des Heliocentrics, et à tous ceux qui aiment que le groove raconte une histoire."
     ]
   },
-   {
+  {
     id: 2,
     title: "Where We're At",
     subtitle: "Deuxième album chaleureux entre indie pop, soul et soft disco, enregistré au Studio Ferber avec Girl Ultra et Rejjie Snow.",
@@ -87,7 +87,7 @@ const ARTICLES = [
       "Enregistré au mythique Studio Ferber, à Paris, le disque réunit douze titres pour un peu moins de quarante minutes. La pochette donne le ton : les deux complices y posent en studio, micros ouverts, entourés de claviers vintage (on reconnaît un Juno-60 et un DX7), d’une guitare et de racks de machines. Côté invités, la chanteuse mexicaine Girl Ultra prête sa voix à « Sometimes », tandis que le rappeur irlandais Rejjie Snow intervient sur « Alien », deux rencontres qui apportent de nouvelles textures à l’ensemble. Mixé par Jean Tonique et masterisé par Alex Gopher, l’album avait été annoncé par les singles « All The Feels » et « Your Lovin’ ». On y croise aussi « Miracle », « Letting You Go », « FOMO » et « Come And Get It », qui referme le disque.",
       "Entre efficacité pop et confidences, « Where We’re At » ressemble à un point d’étape : celui d’un duo qui prend le temps de dire où il en est, sans quitter la piste de danse."
     ]
-   },
+  },
   {
     id: 1,
     title: "De Facto",
@@ -395,14 +395,21 @@ function initHeroVinyl() {
   setText("vinylLabelSub", featured.artist.toUpperCase());
   setText("vinylCaption", `${featured.artist} — ${featured.title} (${featured.year})`);
 
+  let isSynthPlaying = false;
+  const syncVinylState = () => {
+    container?.classList.toggle("playing", isSynthPlaying);
+    viz?.classList.toggle("active", isSynthPlaying);
+  };
+  syncVinylState();
+
   container?.addEventListener("click", (e) => {
     if (!e || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const href = container.getAttribute("href");
     if (!href) return;
 
     e.preventDefault();
-    container.classList.add("playing");
-    viz?.classList.add("active");
+    isSynthPlaying = true;
+    syncVinylState();
 
     window.setTimeout(() => {
       window.location.href = href;
@@ -469,6 +476,50 @@ function enableArticlesWheelScroll() {
   const observer = new MutationObserver(syncArrows);
   observer.observe(grid, { childList: true });
   syncArrows();
+}
+
+function renderArticles(filter = "all") {
+  const grid = document.getElementById("articlesGrid");
+  const countEl = document.getElementById("articlesCount");
+  if (!grid) return;
+
+  const sorted = [...ARTICLES].sort((a, b) => parseFrenchDate(b.date) - parseFrenchDate(a.date));
+  const filtered =
+    filter === "all"
+      ? sorted
+      : sorted.filter((a) => a.category === filter || (a.tags && a.tags.includes(filter)));
+
+  if (countEl) {
+    countEl.textContent = `${filtered.length} ${filtered.length > 1 ? "articles" : "article"}`;
+  }
+
+  grid.classList.toggle("single-result", filtered.length === 1);
+
+  grid.innerHTML = filtered
+    .map((article) => {
+      const articleUrl = getArticlePageUrl(article.id);
+      return `
+        <article class="article-card">
+          <div class="card-cover">
+            <img src="${article.coverImage}" alt="${article.artist} — ${article.title}" loading="lazy" onerror="this.style.opacity='0.15'">
+            <span class="card-badge">${article.badge}</span>
+            <a class="card-play-overlay" href="${article.playUrl}" target="_blank" rel="noopener noreferrer" aria-label="Écouter ${article.title}">▶</a>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">${article.artist} · ${article.label} (${article.year})</div>
+            <h3 class="card-title">${article.title}</h3>
+            <p class="card-excerpt">${article.excerpt}</p>
+            <div class="card-footer">
+              <span>LECTURE · ${article.readTime} MIN · AJOUT · ${article.date.toUpperCase()}</span>
+              <a class="read-page-link" href="${articleUrl}">Lire la page →</a>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  grid.scrollLeft = 0;
 }
 
 function updateFilterCounts() {
