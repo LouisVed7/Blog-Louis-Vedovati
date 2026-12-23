@@ -36,7 +36,7 @@ function parseFrenchDate(dateStr) {
 const ARTICLES = [
   {
     id: 1,
-    title: "Anaïs Rosso - Scandale au Paradis (2026)",
+    title: "Scandale au Paradis",
     subtitle: "Le 23 octobre 2026, Anaïs Rosso publiait Scandale au Paradis, son premier EP, chez NØ FØRMAT!. Sept titres, une vingtaine de minutes à peine, et une question qui traverse le disque : que faire quand la réalité ne suffit pas ?",
     artist: "Anaïs Rosso",
     label: "NØ FØRMAT!",
@@ -64,7 +64,7 @@ const ARTICLES = [
   },
   {
     id: 2,
-    title: "Calla - De Facto (2026)",
+    title: "De Facto",
     subtitle: "Le 9 octobre 2026, Calla publiait De Facto, son sixième album, chez Nuevo Leon Recordings, le label de son chanteur et guitariste Aurelio Valle. Dix-neuf ans après Strength In Numbers, le groupe new-yorkais reprend le fil avec une question en toile de fond : comment revenir sans simplement rejouer le passé ?",
     artist: "Calla",
     label: "Nuevo Leon Recordings",
@@ -96,7 +96,7 @@ const ARTICLES = [
   },
   {
     id: 3,
-    title: "Tonique & Man - Where We're At (2026)",
+    title: "Where We're At",
     subtitle: "Le 20 novembre 2026, Tonique & Man publiaient Where We’re At, leur deuxième album, chez Tonique Records. Douze titres, un duo français et une question qui traverse le disque : où en est-on, quand la vie change et que l’envie de créer reste là ?",
     artist: "Tonique & Man",
     label: "Tonique Records",
