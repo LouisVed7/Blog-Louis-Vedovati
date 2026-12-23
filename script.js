@@ -328,9 +328,9 @@ function initWaveBanner() {
     const accent = styles.getPropertyValue("--accent").trim() || "#E84C2B";
     const line = styles.getPropertyValue("--border").trim() || "rgba(242,239,233,0.18)";
 
-    // Hauteur totale du bandeau (mets 0 si tu veux coller aux bords)
-    const padY = Math.max(8, h * 0.02);
-    const usableH = Math.max(40, h - padY * 2);
+    // Hauteur totale du bandeau (0 = collé aux bords haut et bas)
+     const padY = 0;
+     const usableH = Math.max(1, h);
 
     const bars = Math.max(40, Math.floor(w / 12));
     const focusX = smoothX * w;
@@ -343,9 +343,9 @@ function initWaveBanner() {
       const boost = pointer.active ? Math.max(0, 1 - dist) : 0;
 
       const wave = Math.sin(t * 1.6 + i * 0.22) * 0.5 + 0.5;
-      const rawRatio = (0.18 + wave * 0.55) * heightGain + boost * (0.28 + (1 - smoothY) * 0.32);
-      const ratio = Math.min(1, rawRatio);
-      const barH = usableH * ratio;
+      const rawRatio = (0.2 + wave * 0.58) * heightGain + boost * (0.3 + (1 - smoothY) * 0.35);
+       const ratio = Math.min(1, rawRatio);
+       const barH = usableH * ratio;
 
       const isAccent = boost > 0.32;
       ctx.fillStyle = isAccent ? accent : line;
@@ -367,7 +367,7 @@ function initWaveBanner() {
     ctx.stroke();
     ctx.globalAlpha = 1;
 
-    t += 0.025;
+    t += 0.020;
     requestAnimationFrame(drawWave);
   }
   drawWave();
