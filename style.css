@@ -646,6 +646,10 @@ a {
   justify-content: center;
 }
 
+.articles-nav-arrows .btn-secondary[hidden] {
+  display: none;
+}
+
 .articles-nav-arrows .articles-prev {
   left: 10px;
 }
