@@ -82,100 +82,64 @@
     </article>
   </main>
 
-  <!-- Pied de page éditorial -->
-  <footer class="site-footer">
+ <footer class="site-footer">
     <div class="footer-grid">
-      <div class="footer-col-brand">
+      <div>
         <a href="index.html" class="brand-logo">
-          <svg class="logo-mark" width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 2"/>
-            <circle cx="18" cy="18" r="4.5" fill="var(--accent)"/>
-            <circle cx="18" cy="18" r="1.5" fill="var(--bg)"/>
-          </svg>
           <span class="brand-text">SILLON<span class="dot">.</span></span>
         </a>
-        <p class="footer-tagline">BLOG INDÉPENDANT DE CRITIQUE MUSICALE.</p>
+        <p class="footer-tagline">
+          Le blog des musiques indépendantes animées par Louis Vedovati.
+        </p>
       </div>
 
-      <div class="footer-col">
-        <span class="footer-heading">RÉSEAUX PERSO</span>
+      <div>
+        <span class="footer-heading">NAVIGATION</span>
         <ul class="footer-list">
-          <li>
-            <a
-              href="https://www.linkedin.com/in/louis-vedovati-45810b1bb/?isSelfProfile=true"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer-link-item"
-            >
-              <span>LinkedIn</span>
-              <span class="arrow">↗</span>
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://www.instagram.com/louisvedovati/?hl=fr"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer-link-item"
-            >
-              <span>Instagram</span>
-              <span class="arrow">↗</span>
-            </a>
-          </li>
+          <li><a href="#chroniques" class="footer-link-item">Articles <span class="arrow">↗</span></a></li>
+          <li><a href="#playlists" class="footer-link-item">Sélections <span class="arrow">↗</span></a></li>
+          <li><a href="#a-propos" class="footer-link-item">À propos <span class="arrow">↗</span></a></li>
+          <li><a href="#newsletter" class="footer-link-item">Newsletter <span class="arrow">↗</span></a></li>
         </ul>
       </div>
 
-      <div class="footer-col">
-        <span class="footer-heading">INFORMATIONS LÉGALES</span>
+      <div>
+        <span class="footer-heading">INFORMATIONS</span>
         <ul class="footer-list">
-          <li>
-            <a href="mentions-legales.html" class="footer-link-item">
-              <span>Mentions légales</span>
-              <span class="arrow">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="politique-confidentialite.html" class="footer-link-item">
-              <span>Politique de confidentialité</span>
-              <span class="arrow">→</span>
-            </a>
-          </li>
+          <li><a href="mentions-legales.html" class="footer-link-item">Mentions légales <span class="arrow">↗</span></a></li>
+          <li><a href="politique-confidentialite.html" class="footer-link-item">Confidentialité <span class="arrow">↗</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="footer-heading">RÉSEAUX</span>
+        <ul class="footer-list">
+          <li><a href="https://www.instagram.com/louisvedovati/" target="_blank" rel="noopener noreferrer" class="footer-link-item">Instagram <span class="arrow">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/louis-vedovati-45810b1bb" target="_blank" rel="noopener noreferrer" class="footer-link-item">LinkedIn <span class="arrow">↗</span></a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 SILLON — LOUIS VEDOVATI</span>
+      <span>© 2026 SILLON. — Louis Vedovati</span>
       <div class="footer-bottom-links">
-        <a href="https://louisved7.github.io/louis-vedovati/">PORTFOLIO PRINCIPAL ↗</a>
-        <a href="index.html">ACCUEIL ↑</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="politique-confidentialite.html">Confidentialité</a>
       </div>
     </div>
   </footer>
 
-  <!-- Lecteur Audio Persistant -->
-  <div class="audio-dock" id="audioDock">
-    <div class="dock-track">
-      <div class="dock-disc" id="dockDisc"></div>
-      <div class="dock-info">
-        <span class="dock-label" id="dockCategory">SYNTHÈSE AMBIENT</span>
-        <strong class="dock-title" id="dockTitle">Études pour Béton &amp; Mer — Klein / Vedovati</strong>
-      </div>
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Gestion des cookies" hidden>
+    <div class="cookie-copy">
+      <p class="cookie-title">Cookies &amp; stockage local</p>
+      <p class="cookie-text">
+        SILLON. utilise des cookies et le stockage local pour son fonctionnement. Acceptez-vous les cookies optionnels ?
+        <a href="politique-confidentialite.html">Confidentialité</a>
+      </p>
     </div>
-
-    <div class="dock-controls">
-      <button class="dock-btn" id="prevTrackBtn" title="Piste précédente">⏮</button>
-      <button class="dock-btn play-main" id="dockPlayBtn" title="Lecture / Pause">▶</button>
-      <button class="dock-btn" id="nextTrackBtn" title="Piste suivante">⏭</button>
-    </div>
-
-    <div class="dock-progress-wrap">
-      <span class="time-code" id="currentTime">00:00</span>
-      <div class="progress-bar" id="progressBar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <span class="time-code" id="totalTime">03:42</span>
+    <div class="cookie-actions">
+      <button id="cookieDecline" type="button" class="btn-secondary">Refuser</button>
+      <button id="cookieAccept" type="button" class="btn-primary">Accepter</button>
     </div>
   </div>
 
